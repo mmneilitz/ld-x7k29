@@ -122,6 +122,10 @@
   #lt-root .lt-navcard-sub { font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--dim); }
   #lt-root .lt-navcard-sub.warn { color: var(--rust); }
   #lt-root .lt-subhead { display: flex; align-items: center; gap: 10px; padding: 16px; border-bottom: 1px solid var(--hair); background: var(--bg); }
+  #lt-root details.lt-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+  #lt-root details.lt-fold > summary::-webkit-details-marker { display: none; }
+  #lt-root details.lt-fold > summary::after { content: "▸"; color: var(--dim); font-size: 16px; }
+  #lt-root details.lt-fold[open] > summary::after { content: "▾"; }
   #lt-root .lt-back-btn { background: none; border: none; color: var(--amber); font-size: 14px; font-weight: 800; padding: 0; flex-shrink: 0; }
   #lt-root .lt-subhead-title { font-size: 17px; font-weight: 800; }
   #lt-root .lt-timebox { display: flex; align-items: center; gap: 5px; }
@@ -1018,7 +1022,7 @@
         '<div class="lt-bar"><i style="width:'+Math.min(100,100*res.overall/res.max)+'%"></i></div>' +
         '<div class="lt-hero-sub">7-day avg '+(a7===null?"—":fmt(a7)+"%")+' · 30-day avg '+(a30===null?"—":fmt(a30)+"%")+'</div></div>' + workMiniHtml(res) + '</div>' +
       '<div class="lt-pgrid">'+pcards+'</div>' +
-      capturePanelHtml() + missedPanelHtml() + workPlanPanelHtml() + homeAtWorkPanelHtml() +
+      capturePanelHtml() + missedPanelHtml() + workPlanPanelHtml() + homeAtWorkPanelHtml() + homeWeekendPanelHtml() +
     routineLinksHtml() + '</main>';
   }
   function renderOpenAllBody(){
@@ -1810,8 +1814,7 @@
 
   function renderSettings(){
     var t = state.targets;
-    return '<main>' +
-      '<div class="lt-panel" style="margin-top:12px">' +
+    var P_T = '<div class="lt-panel">' +
         '<div class="lt-panel-head"><h2>Daily Targets</h2></div>' +
         '<div class="lt-panel-body">' +
           '<div class="lt-set-row"><label>Calories</label><input id="lt-s-cal" inputmode="numeric" value="'+t.calories+'"></div>' +
@@ -1823,8 +1826,8 @@
           '<button class="lt-add-btn" style="margin-top:12px" onclick="LT.saveTargets()">Save Targets</button>' +
           '<div class="lt-save-msg" id="lt-save-msg"></div>' +
         '</div>' +
-      '</div>' +
-      '<div class="lt-panel"><div class="lt-panel-head"><h2>Food Library</h2></div>' +
+      '</div>';
+    var P_F = '<div class="lt-panel"><div class="lt-panel-head"><h2>Food Library</h2></div>' +
       '<div class="lt-panel-body">' +
         '<div style="font-size:12px;color:var(--dim);line-height:1.5;margin-bottom:10px">Foods you can search and add on the Food screen, with a quantity multiplier. Add new ones here as you eat things not yet on the list.</div>' +
         (state.savedMeals.length===0 ? '<div class="lt-empty">No foods yet</div>' :
@@ -1846,8 +1849,8 @@
           '</div>' +
           '<button class="lt-add-btn" onclick="LT.addSavedMeal()">+ Add Food to Library</button>' +
         '</div>' +
-      '</div></div>' +
-      alertSettingsHtml() + (window.LTSync ? LTSync.html() : '') + '<div class="lt-panel"><div class="lt-panel-head"><h2>Backup / Restore</h2></div>' +
+      '</div></div>';
+    var P_B = '<div class="lt-panel" style="margin-top:12px"><div class="lt-panel-head"><h2>Backup / Restore</h2></div>' +
       '<div class="lt-panel-body">' +
         '<div style="font-size:12px;color:var(--dim);line-height:1.5;margin-bottom:10px">Your data lives only in this browser on this device.</div>' +
         '<button class="lt-export-btn" onclick="LT.exportData()">⬇ Export Backup File</button>' +
@@ -1855,9 +1858,20 @@
           '1. Export Backup File<br>2. Download<br>3. Open In<br>4. Click on file, then Share<br>5. Email it to yourself' +
         '</div>' +
         '<label class="lt-export-btn" style="display:block;text-align:center;cursor:pointer">⬆ Restore From Backup File<input type="file" accept="application/json" style="display:none" onchange="LT.importData(this.files[0])"></label>' +
+        '<label class="lt-export-btn" style="display:block;text-align:center;cursor:pointer;margin-top:8px">⬆ Replace Everything From Backup File<input type="file" accept="application/json" style="display:none" onchange="LT.importData(this.files[0], true)"></label>' +
         '<div class="lt-save-msg" id="lt-backup-msg"></div>' +
-      '</div></div>' +
-    '</main>';
+      '</div></div>';
+    return '<main>' + P_B + weekendSettingsHtml() + fold(alertSettingsHtml0(), "times") + fold(P_T, "targets") + fold(P_F, "foods") + (window.LTSync ? LTSync.html() : '') + '</main>';
+  }
+
+  /* roll-up panel: turns a panel's heading into a tap-to-open header */
+  function fold(html, id){
+    state.fold = state.fold || {};
+    var m = /^<div class="lt-panel"([^>]*)><div class="lt-panel-head"><h2>([\s\S]*?)<\/h2><\/div>/.exec(html);
+    if (!m) return html;
+    var rest = html.slice(m[0].length);
+    rest = rest.replace(/<\/div>$/, "");
+    return '<div class="lt-panel"' + m[1] + '><details class="lt-fold"' + (state.fold[id] ? " open" : "") + ' ontoggle="LT.setFold(\'' + id + '\',this.open)"><summary class="lt-panel-head"><h2>' + m[2] + '</h2></summary>' + rest + '</details></div>';
   }
 
   function renderNav(){
@@ -1922,8 +1936,8 @@
      PHASE 2: capture boxes, inboxes, Home task buckets, Work Projects,
      Work daily plan (70 pts + two 15-pt reviews), Missed Tasks
      =================================================================== */
-  var ALERT_DEFAULTS = { vmorn:"09:00", verse:"19:00", wk_meallist:"19:00", wk_shopping:"16:00", wk_mealprep:"10:00", wk_export:"09:00", wk_church:"08:00", wkstart:"07:00", wkend:"16:30", wake:"06:00", mv:"06:00", apollo:"06:00", w1:"06:00", w2:"08:00", w3:"10:00", w4:"14:00", s1:"09:00", s2:"16:00", meds:"13:00", nap:"13:00", mind:"19:00" };
-  var ALERT_FIELDS = [["wkstart","Work view starts"],["wkend","Work view ends"],["wake","Wake up details by"],["mv","Squat and stretch start (1 min per hour)"],["apollo","Feed Apollo by"],["w1","Water: 1 bottle by"],["w2","Water: 2 bottles by"],["w3","Water: 3 bottles by"],["w4","Water: 4 bottles by"],["s1","Smoothie 1 by"],["s2","Smoothie 2 by"],["meds","Medications by"],["nap","Nap by"],["mind","Mind items by"],["vmorn","Morning verse review by"],["verse","Daytime verse reviews by"],["wk_meallist","Weekly: meal list (Thu) by"],["wk_shopping","Weekly: food shopping (Fri) by"],["wk_mealprep","Weekly: meal prep (Sat) by"],["wk_export","Weekly: data export (Sat) by"],["wk_church","Weekly: church and worship (Sun) by"]];
+  var ALERT_DEFAULTS = { vmorn:"09:00", verse:"19:00", wk_meallist:"19:00", wk_shopping:"16:00", wk_mealprep:"10:00", wk_export:"09:00", wk_church:"08:00", wkstart:"07:00", wkend:"16:30", wehome:"05:00", wake:"06:00", mv:"06:00", apollo:"06:00", w1:"06:00", w2:"08:00", w3:"10:00", w4:"14:00", s1:"09:00", s2:"16:00", meds:"13:00", nap:"13:00", mind:"19:00" };
+  var ALERT_FIELDS = [["wkstart","Work view starts"],["wkend","Work view ends"],["wehome","Weekend: home tasks start"],["wake","Wake up details by"],["mv","Squat and stretch start (1 min per hour)"],["apollo","Feed Apollo by"],["w1","Water: 1 bottle by"],["w2","Water: 2 bottles by"],["w3","Water: 3 bottles by"],["w4","Water: 4 bottles by"],["s1","Smoothie 1 by"],["s2","Smoothie 2 by"],["meds","Medications by"],["nap","Nap by"],["mind","Mind items by"],["vmorn","Morning verse review by"],["verse","Daytime verse reviews by"],["wk_meallist","Weekly: meal list (Thu) by"],["wk_shopping","Weekly: food shopping (Fri) by"],["wk_mealprep","Weekly: meal prep (Sat) by"],["wk_export","Weekly: data export (Sat) by"],["wk_church","Weekly: church and worship (Sun) by"]];
   var BUCKETS = [["atwork","At work"],["athome","At home"],["weekend","Weekend"],["someday","Someday"]];
   var WORK_PTS = 90;
 
@@ -2308,6 +2322,21 @@
     }
     return '<div class="lt-tasks-home p-mind"><div class="lt-open-h"><h2>Home tasks today</h2><button class="lt-seeall mind" onclick="LT.goTo(\'tasks\')">All home tasks ›</button></div>' +
       (workViewNow() ? grp("atwork", "At work", 5) : "") + grp("athome", "At home", 10) + '</div>';
+  }
+  function homeWeekendPanelHtml(){
+    var key = dateKey(state.dateObj), isT = key === realToday(), n = timeToMin(nowHHMM()), show;
+    if (isWorkDay(key)) show = isT && n > timeToMin(state.alerts.wkend);
+    else show = !isT || n >= timeToMin(state.alerts.wehome || "05:00");
+    if (!show) return "";
+    var all = hAll("athome"), open = all.filter(function(t){ return !t.done; }), done = all.filter(function(t){ return t.done; });
+    var rows = open.concat(done).map(function(t){ return trow(t, "home", "", true); }).join("");
+    return '<div class="lt-tasks-home p-mind"><div class="lt-open-h"><h2>Home tasks at home</h2><button class="lt-seeall mind" onclick="LT.goTo(\'tasks\')">' + done.length + ' / ' + all.length + ' done · 10 pts ›</button></div>' +
+      (rows || '<div class="lt-empty" style="padding:6px 0">Nothing sorted for home</div>') + '</div>';
+  }
+  function weekendSettingsHtml(){
+    var key = realToday(), on = !isWorkDay(key);
+    return '<div class="lt-panel"><div class="lt-panel-body" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:15px">Weekend day</b>' +
+      '<div class="lt-seg" style="width:200px;margin:0"><button class="' + (!on ? "on" : "") + '" onclick="LT.setWeekendToday(false)">Off</button><button class="' + (on ? "on" : "") + '" onclick="LT.setWeekendToday(true)">On</button></div></div></div>';
   }
   function homeAtWorkPanelHtml(){
     if (!workViewNow()) return "";
@@ -2958,12 +2987,12 @@
   /* ---------- Settings: reminder times ---------- */
   function alertSettingsHtml0(){
     return '<div class="lt-panel"><div class="lt-panel-head"><h2>Times</h2></div><div class="lt-panel-body">' +
-      '<div style="font-size:12px;color:var(--dim);line-height:1.5;margin-bottom:10px">Work view: on work days between the first two times, the Today page shows the Work plan and the At work home tasks. Outside them (and on weekends or work-off days) it shows At home only. Below that, after each time (4 digits, 0000 to 2359, like 1300) an unfinished item shows under Missed tasks on the Today page. Water needs 1, 2, 3 and 4 bottles by the times shown.</div>' +
+      '<div style="font-size:12px;color:var(--dim);line-height:1.5;margin-bottom:10px">Work days: from the first time to the second, Today shows the Work plan and At work home tasks. After the second time it shows At home only. Weekends and weekend-days: no Work plan, and At home shows from the weekend start time all day. Below that, after each time (4 digits, 0000 to 2359, like 1300) an unfinished item shows under Missed tasks on the Today page. Water needs 1, 2, 3 and 4 bottles by the times shown.</div>' +
       ALERT_FIELDS.map(function(f){ return '<div class="lt-set-row"><label>' + f[1] + '</label><input id="lt-al-' + f[0] + '" inputmode="numeric" maxlength="4" placeholder="HHMM" value="' + to4(state.alerts[f[0]]) + '"></div>'; }).join("") +
       '<button class="lt-add-btn" style="margin-top:12px" onclick="LT.saveAlerts()">Save times</button><div class="lt-save-msg" id="lt-al-msg"></div></div></div>';
   }
 
-  function alertSettingsHtml(){ return alertSettingsHtml0() + verseSettingsHtml(); }
+  function alertSettingsHtml(){ return weekendSettingsHtml() + alertSettingsHtml0() + verseSettingsHtml(); }
 
   /* ---------- API ---------- */
   var P2API = {
@@ -3527,6 +3556,12 @@
       if (wantOn === def) delete p.off; else p.off = !wantOn;
       savePlan(key, p); render();
     },
+    setFold: function(id, open){ state.fold = state.fold || {}; state.fold[id] = !!open; },
+    setWeekendToday: function(wk){
+      var key = realToday(), p = planOf(key), wd = keyDate(key).getDay(), def = wd >= 1 && wd <= 5;
+      if (wk === !def) delete p.off; else p.off = wk;
+      savePlan(key, p); try{ activateFuture(); }catch(e){} render();
+    },
     saveAlerts: function(){
       var out = {}, bad = false;
       ALERT_FIELDS.forEach(function(f){
@@ -3961,12 +3996,27 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     },
-    importData: function(file){
+    importData: function(file, replace){
       if (!file) return;
       var reader = new FileReader();
       reader.onload = function(e){
         try {
           var data = JSON.parse(e.target.result);
+          if (replace && !data.__confirmed) {
+            uiDialog("This erases ALL current data on this device and replaces it with the backup file. Export a backup first if you need the current data.", { ok: "Replace everything", danger: true, onOk: function(){
+              var del = [];
+              for (var i = 0; i < localStorage.length; i++) { var kk = localStorage.key(i); if (kk && kk.indexOf("lt:") === 0) del.push(kk); }
+              del.forEach(function(kk){ localStorage.removeItem(kk); });
+              data.__confirmed = true; applyBackup(data);
+            } });
+            return;
+          }
+          applyBackup(data);
+        } catch(err){
+          var msg2 = document.getElementById("lt-backup-msg");
+          if (msg2) msg2.textContent = "Could not read that file.";
+        }
+        function applyBackup(data){ try {
           for (var k in data){ if (k.indexOf("lt:")===0) localStorage.setItem(k, data[k]); }
           state.targets = getTargets();
           state.savedMeals = getSavedMeals();
@@ -3976,9 +4026,9 @@
           if (msg) msg.textContent = "Restored successfully.";
           render();
         } catch(err){
-          var msg2 = document.getElementById("lt-backup-msg");
-          if (msg2) msg2.textContent = "Could not read that file.";
-        }
+          var msg3 = document.getElementById("lt-backup-msg");
+          if (msg3) msg3.textContent = "Could not read that file.";
+        } }
       };
       reader.readAsText(file);
     }
@@ -3997,6 +4047,16 @@
   }, 60000);
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) { state.tick = 1; render(); } });
 
+  /* Hide the big Back button while any field is focused so it never covers the time box or the keyboard. */
+  (function(){
+    var st = document.createElement("style");
+    st.textContent = "body.lt-typing .lt-big-back{display:none !important}";
+    document.head.appendChild(st);
+    var tm = null;
+    function isF(el){ return el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName); }
+    document.addEventListener("focusin", function(e){ if (isF(e.target)) { clearTimeout(tm); document.body.classList.add("lt-typing"); } });
+    document.addEventListener("focusout", function(){ clearTimeout(tm); tm = setTimeout(function(){ if (!isF(document.activeElement)) document.body.classList.remove("lt-typing"); }, 150); });
+  })();
   if (window.visualViewport){
     window.visualViewport.addEventListener('resize', function(){
       var btn = document.querySelector('.lt-big-back');
