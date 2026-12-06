@@ -529,7 +529,10 @@
       var ver = +(g("ltsync:ver") || 0), isDirty = g("ltsync:dirty") === "1";
       if (!rem) { return writeRemote(); }
       if (rem.savedAt > ver) {
-        if (!isDirty && (ver > 0 || !hasLocal())) { applyRemote(rem); say("Loaded newer data " + hhmm(new Date(rem.savedAt))); if (!typing() || manual) location.reload(); return; }
+        if (!isDirty && (ver > 0 || !hasLocal())) {
+          if (!manual && (typing() || document.getElementById("lt-dlg"))) { say("Newer data waiting"); return; }
+          applyRemote(rem); say("Loaded newer data " + hhmm(new Date(rem.savedAt))); location.reload(); return;
+        }
         return new Promise(function(res){
           ask("Cloud data (saved " + hhmm(new Date(rem.savedAt)) + " " + new Date(rem.savedAt).toLocaleDateString() + ") differs from this device. Which one do you want to keep?",
             "Use cloud data", "Use this device's data", function(c){
@@ -587,6 +590,8 @@
     else sync(false);
   });
   window.addEventListener("online", function(){ if (on()) sync(false); });
+  // while the page stays open and visible, look for newer data every 2 minutes
+  setInterval(function(){ if (on() && !document.hidden) sync(false); }, 120000);
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { try { navigator.serviceWorker.register("sw.js").catch(function(){}); } catch(e){} }
 })();
 
@@ -1960,7 +1965,7 @@
         '<label class="lt-export-btn" style="display:block;text-align:center;cursor:pointer;margin-top:8px">＋ Add Tasks From File<input type="file" accept="application/json" style="display:none" onchange="LT.importTasks(this.files[0])"></label>' +
         '<div class="lt-save-msg" id="lt-backup-msg"></div>' +
       '</div></div>';
-    return '<main>' + P_B + weekendSettingsHtml() + fold(alertSettingsHtml0(), "times") + fold(P_T, "targets") + fold(P_F, "foods") + fold(dlogPanel(), "dlog") + (window.LTSync ? LTSync.html() : '') + '</main>';
+    return '<main><div style="height:12px"></div>' + (window.LTSync ? LTSync.html() : '') + P_B.replace(' style="margin-top:12px"', '') + weekendSettingsHtml() + fold(alertSettingsHtml0(), "times") + fold(P_T, "targets") + fold(P_F, "foods") + fold(dlogPanel(), "dlog") + '</main>';
   }
 
   /* roll-up panel: turns a panel's heading into a tap-to-open header */
@@ -4416,11 +4421,20 @@
   render();
 
   Object.assign(window.LT, P2API);
+  var loadedDay = realToday();
+  function newDayCheck(){
+    if (realToday() === loadedDay) return;
+    var a = document.activeElement, dirty = false;
+    try { dirty = !!(window.LTSync && LTSync.isOn()) && localStorage.getItem("ltsync:dirty") === "1"; } catch(e){}
+    if ((a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || document.getElementById("lt-dlg") || dirty) return;
+    location.reload();
+  }
   setInterval(function(){
+    newDayCheck();
     var a = document.activeElement;
     if (state.tab === "today" && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) render();
   }, 60000);
-  document.addEventListener("visibilitychange", function(){ if (!document.hidden) { state.tick = 1; render(); } });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) { newDayCheck(); state.tick = 1; render(); } });
 
   /* Hide the big Back button while any field is focused so it never covers the time box or the keyboard. */
   (function(){
