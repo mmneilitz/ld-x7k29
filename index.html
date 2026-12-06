@@ -150,7 +150,9 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 12px center !important; }
   #lt-root .lt-edit-block .lt-edit-btns select option { background: #ffffff; color: #1c1b19; }
   #lt-root .lt-task-row[data-rk] { flex-wrap: wrap; row-gap: 6px; }
+  #lt-root .lt-task-row.lt-ibx-row[data-rk] { flex-wrap: nowrap; }
   #lt-root .lt-task-row[data-rk] .lt-task-text { flex: 1 1 140px; min-width: 140px; overflow-wrap: anywhere; }
+  #lt-root .lt-task-row.lt-ibx-row[data-rk] .lt-task-text { flex: 1 1 0; min-width: 0; overflow: hidden; overflow-wrap: normal; }
   #lt-root .lt-rank { flex: none; min-width: 30px; height: 28px; border-radius: 14px; border: 1px solid var(--hair); background: var(--panel-2); color: var(--dim); font-size: 12px; font-weight: 700; padding: 0 6px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
   #lt-root .lt-proj.lt-drop-proj { outline: 2px solid var(--amber); outline-offset: -2px; border-radius: 8px; }
   #lt-root .lt-task-row.lt-dragging { pointer-events: none; position: relative; z-index: 5; background: var(--panel); box-shadow: 0 6px 18px rgba(0,0,0,0.35); opacity: 0.95; }
@@ -402,6 +404,14 @@
   #lt-root .lt-tk-inbox .lt-panel-head h2 { font-size: 16px; }
   #lt-root .lt-proj { border-top: 1px solid var(--grid); padding: 4px 0 8px; }
   #lt-root .lt-proj:first-of-type { border-top: 0; }
+  #lt-root .lt-proj.lt-panel { border: 1px solid var(--hair); padding: 0; margin: 10px 0; }
+  #lt-root .lt-proj-hd { cursor: pointer; gap: 8px; }
+  #lt-root .lt-proj.lt-panel > .lt-panel-body { padding: 4px 6px 8px; }
+  #lt-root .lt-proj .lt-ibx-row .lt-task-row, #lt-root .lt-proj .lt-task-row.lt-ibx-row { gap: 6px; }
+  #lt-root .lt-proj-hd h2 { font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--text); display: flex; align-items: center; min-width: 0; flex: 1; }
+  #lt-root .lt-proj-hd .lt-coll-arrow { margin-right: 8px; flex: none; }
+  #lt-root .lt-proj-hd .lt-tag { font-size: 24px; font-weight: 800; line-height: 1; padding: 8px 16px; border-radius: 999px; background: var(--panel-2); color: var(--dim); flex: none; }
+  #lt-root .lt-proj-hd.has .lt-tag { background: #d0352b; color: #fff; }
   #lt-root .lt-proj-h { display: flex; align-items: center; gap: 8px; }
   #lt-root .lt-proj-name .lt-coll-arrow { display: inline-block; margin-right: 8px; }
   #lt-root .lt-proj-name { flex: 1; min-width: 0; text-align: left; background: none; border: none; font-size: 15px; font-weight: 800; color: var(--text); padding: 8px 0; }
@@ -1928,7 +1938,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 5, 8:25 PM";
+  var APP_BUILD = "Dec 5, 9:40 PM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2401,7 +2411,7 @@
       var more = mv + (noDelete ? "" : '<button class="lt-rt-btn lt-rm" style="color:var(--rust)" onclick="LT.saveTask(' + t.id + ',true);' + tcall("tDel", kind, t.id) + '">Delete</button>');
       return editRow(t, more.replace(/<button class="lt-task-later[^>]*>[\s\S]*?<\/button>/g, function(m){ return m; }));
     }
-    return '<div class="lt-task-row"' + (rk ? ' data-rk="1" data-tid="' + t.id + '"' : '') + '>' + (rk ? '<button class="lt-rank" data-pid="' + (rk.pid || 0) + '" data-lk="' + (rk.lk || "") + '" data-tid="' + t.id + '" aria-label="Drag to reorder, or tap to type a position">' + rk.rank + '</button>' : '') + '<div class="lt-check' + (t.done ? " done" : "") + '" onclick="' + tcall("tToggle", kind, t.id) + '">' + (t.done ? "✓" : "") + '</div>' +
+    return '<div class="lt-task-row' + (rk && rk.pid ? ' lt-ibx-row' : '') + '"' + (rk ? ' data-rk="1" data-tid="' + t.id + '"' : '') + '>' + (rk ? '<button class="lt-rank" data-pid="' + (rk.pid || 0) + '" data-lk="' + (rk.lk || "") + '" data-tid="' + t.id + '" aria-label="Drag to reorder, or tap to type a position">' + rk.rank + '</button>' : '') + '<div class="lt-check' + (t.done ? " done" : "") + '" onclick="' + tcall("tToggle", kind, t.id) + '">' + (t.done ? "✓" : "") + '</div>' +
       '<span class="lt-task-text' + (t.done ? " done" : "") + '" onclick="' + tcall("editTask", kind, t.id) + '">' + linkify(t.text) + ftag(t) + (t.rep ? ' <span class="lt-rt-sub">\u21BB ' + repName(t.rep) + '</span>' : '') + (t.waiting ? ' <span class="lt-rt-sub">waiting</span>' : '') + '</span>' +
       detBtn(t, kind) + (extra || "") +
       (noDelete ? "" : '<button class="lt-task-del" onclick="' + tcall("tDel", kind, t.id) + '" aria-label="Delete">✕</button>') + '</div>' + detPanel(t, kind);
@@ -2755,10 +2765,9 @@
         var o = '<option value="">Move…</option>' + todayOpts + '<option value="inbox">Back to inbox</option><option value="__sched">Schedule…</option><option value="__wait">' + (x.waiting ? "Not waiting" : "Mark waiting") + '</option>' + pOpts(active, p.id);
         return '<select class="lt-mv" onchange="LT.moveFromProj(' + p.id + ',' + x.id + ',this.value)">' + o + '</select>';
       }
-      var head = '<div class="lt-proj-h"><button class="lt-proj-name" onclick="LT.toggleSec(\'' + sid + '\',false)"><span class="lt-coll-arrow">' + (isOpen ? "▾" : "▸") + '</span>' + esc(p.name) + ' <span class="lt-rt-sub">' + open.length + ' open</span></button>' +
-        '<button class="lt-rt-btn" onclick="LT.openProject(' + p.id + ')">Edit</button></div>';
+      var head = '<div class="lt-panel-head lt-proj-hd' + (open.length ? " has" : "") + '" onclick="LT.toggleSec(\'' + sid + '\',false)"><h2><span class="lt-coll-arrow">' + (isOpen ? "▾" : "▸") + '</span>' + esc(p.name) + '</h2><span class="lt-tag">' + open.length + '</span></div>';
       var body = isOpen ? ((open.map(function(x, i){ return trow(x, pk, mvp(x), false, { pid: p.id, rank: i + 1 }); }).join("") + done.map(function(x){ return trow(x, pk, ""); }).join("")) || '<div class="lt-empty" style="padding:6px 0">No tasks yet</div>') : "";
-      return '<div class="lt-proj" data-pid="' + p.id + '">' + head + body + '</div>';
+      return '<div class="lt-proj lt-panel" data-pid="' + p.id + '">' + head + (isOpen ? '<div class="lt-panel-body">' + body + '</div>' : '') + '</div>';
     }).join("");
     var pins = "";
     if (home) {
@@ -2778,6 +2787,13 @@
         return '<div class="lt-task-row"><span class="lt-task-text">' + esc(p.name) + ' <span class="lt-rt-sub">' + p.tasks.filter(function(x){ return !x.done; }).length + ' open</span></span><button class="lt-rt-btn" onclick="LT.openProject(' + p.id + ')">Edit</button></div>';
       }).join("");
     }
+    function mgrRows(){
+      return projs.map(function(p){
+        var st = p.status || "active";
+        return '<div class="lt-task-row"><span class="lt-task-text" onclick="LT.openProject(' + p.id + ')" style="cursor:pointer;text-decoration:underline">' + esc(p.name) + '</span>' +
+          '<select class="lt-mv" style="max-width:120px" onchange="LT.projStatus(' + p.id + ',this.value)">' + PSTAT.map(function(x){ return '<option value="' + x[0] + '"' + (st === x[0] ? " selected" : "") + '>' + x[1] + '</option>'; }).join("") + '</select></div>';
+      }).join("");
+    }
     return '<main><div class="lt-panel lt-tk-cap" style="margin-top:12px"><div class="lt-panel-body">' + capRow(kind, home ? "Capture for home..." : "Capture for work...") + '</div></div>' +
       panelSec("Inbox", inboxItems.length ? inboxItems.length + " to sort" : "clear ✓", inboxBody, "lt-tk-inbox" + (inboxItems.length ? " lt-alert" : "")) +
       review +
@@ -2785,6 +2801,7 @@
       panelSec("Scheduled", fUpcoming().filter(function(f){ return f.kind === kind; }).length, scheduledBody(kind), "lt-tk-sched") +
       (hold.length ? collSec(home ? "hhold" : "hold", "On hold", hold.length, function(){ return plist(hold); }, false) : "") +
       (arch.length ? collSec(home ? "harch" : "arch", "Archived", arch.length, function(){ return plist(arch); }, false) : "") +
+      (projs.length ? collSec(home ? "hmgr" : "mgr", "Manage projects (status, rename, delete)", projs.length, mgrRows, false) : "") +
       '<div class="lt-panel" style="margin-top:18px"><div class="lt-panel-body"><div class="lt-cap-row ' + kind + '"><input id="' + (home ? "lt-newhproj" : "lt-newproj") + '" maxlength="120" placeholder="' + (home ? "New home project name..." : "New project name...") + '" onkeydown="if(event.key===\'Enter\'){LT.' + (home ? "hProjAdd" : "projAdd") + '()}"><button onclick="LT.' + (home ? "hProjAdd" : "projAdd") + '()" aria-label="Add">+</button></div></div></div></main>';
   }
   function renderHomeTasksBody(){ return tasksScreenHtml(true); }
@@ -2826,10 +2843,13 @@
     var p = projById(state.projId);
     if (!p) return '<main><div class="lt-empty">Project not found.</div></main>';
     var open = p.tasks.filter(function(t){ return !t.done; }), done = p.tasks.filter(function(t){ return t.done; }), kind = "p:" + p.id;
-    function wait(t){ return '<button class="lt-task-later' + (t.waiting ? " on" : "") + '" onclick="LT.pWaiting(' + t.id + ')">' + (t.waiting ? "Waiting" : "Wait") + '</button>' + '<button class="lt-task-edit" onclick="LT.scheduleTask(\'p\',' + p.id + ',' + t.id + ')" aria-label="Schedule">📅</button>'; }
     var sibs = (isHomeProj(p.id) ? state.hprojects : state.projects).filter(function(x){ return (x.status || "active") === "active"; });
-    var wait0 = wait;
-    wait = function(t){ return wait0(t) + (sibs.length > 1 ? '<select class="lt-mv" onchange="LT.moveFromProj(' + p.id + ',' + t.id + ',this.value)"><option value="">Move…</option><option value="inbox">Back to inbox</option>' + pOpts(sibs, p.id) + '</select>' : ''); };
+    var homeP = isHomeProj(p.id), wdP = isWorkDay(dateKey(state.dateObj));
+    var todayOpts1 = homeP ? '<option value="atwork">Today at Work</option><option value="athome">Today at Home</option>' : (wdP ? '<option value="__plan">Today’s plan</option>' : "");
+    function wait(t){
+      return '<select class="lt-mv" onchange="LT.moveFromProj(' + p.id + ',' + t.id + ',this.value)"><option value="">Move…</option>' + todayOpts1 +
+        '<option value="inbox">Back to inbox</option><option value="__sched">Schedule…</option><option value="__wait">' + (t.waiting ? "Not waiting" : "Mark waiting") + '</option>' + pOpts(sibs, p.id) + '</select>';
+    }
     var stat = PSTAT.map(function(s){ return '<option value="' + s[0] + '"' + ((p.status || "active") === s[0] ? " selected" : "") + '>' + s[1] + '</option>'; }).join("");
     return '<main><div class="lt-panel" style="margin-top:12px"><div class="lt-panel-body">' +
       '<div class="lt-field"><label>Project name</label><input value="' + escA(p.name) + '" maxlength="120" onchange="LT.projSet(\'name\',this.value)"></div>' +
@@ -3787,6 +3807,7 @@
       p[field] = val; saveProj();
       if (field === "status" || field === "name") render();
     },
+    projStatus: function(id, val){ var p = projById(id); if (!p) return; p.status = val; saveProj(); render(); },
     projDelete: function(){
       var p = projById(state.projId); if (!p) return;
       uiDialog("Delete \"" + p.name + "\" and its " + p.tasks.length + " tasks? This can’t be undone. (Setting it to Archived keeps the history.)", { ok: "Delete", danger: true, onOk: function(){
