@@ -141,6 +141,14 @@
   #lt-root .lt-link-add { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   #lt-root .lt-link-add button { align-self: flex-start; }
   #lt-root textarea.lt-notes { width: 100%; font-size: 16px; min-height: 90px; resize: vertical; }
+  #lt-root .lt-edit-block .lt-edit-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  #lt-root .lt-edit-block .lt-edit-btns button, #lt-root .lt-edit-block .lt-edit-btns select, #lt-root .lt-edit-block .lt-edit-btns select.lt-mv {
+    width: 100% !important; max-width: none !important; height: 46px; box-sizing: border-box; margin: 0 !important; padding: 0 12px !important;
+    background: #1f6fe5 !important; color: #ffffff !important; border: none !important; border-radius: 10px !important;
+    font-size: 15px !important; font-weight: 800 !important; letter-spacing: 0.02em; text-transform: none !important; text-align: center; text-align-last: center; }
+  #lt-root .lt-edit-block .lt-edit-btns select, #lt-root .lt-edit-block .lt-edit-btns select.lt-mv { -webkit-appearance: none !important; appearance: none !important; padding-right: 26px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 12px center !important; }
+  #lt-root .lt-edit-block .lt-edit-btns select option { background: #ffffff; color: #1c1b19; }
   #lt-root .lt-task-row[data-rk] { flex-wrap: wrap; row-gap: 6px; }
   #lt-root .lt-task-row[data-rk] .lt-task-text { flex: 1 1 140px; min-width: 140px; overflow-wrap: anywhere; }
   #lt-root .lt-rank { flex: none; min-width: 30px; height: 28px; border-radius: 14px; border: 1px solid var(--hair); background: var(--panel-2); color: var(--dim); font-size: 12px; font-weight: 700; padding: 0 6px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
@@ -389,6 +397,9 @@
   #lt-root .lt-coll-h .lt-tag { color: var(--dim); font-size: 12px; font-weight: 600; }
   #lt-root .lt-coll-arrow { width: 14px; color: var(--dim); font-size: 14px; }
   #lt-root .lt-panel.lt-alert .lt-tag { color: var(--deepred); font-weight: 800; }
+  #lt-root .lt-tk-inbox .lt-panel-head .lt-tag { font-size: 24px; font-weight: 800; line-height: 1; padding: 8px 16px; border-radius: 999px; background: var(--panel-2); color: var(--dim); }
+  #lt-root .lt-tk-inbox.lt-alert .lt-panel-head .lt-tag { background: #d0352b; color: #ffffff; }
+  #lt-root .lt-tk-inbox .lt-panel-head h2 { font-size: 16px; }
   #lt-root .lt-proj { border-top: 1px solid var(--grid); padding: 4px 0 8px; }
   #lt-root .lt-proj:first-of-type { border-top: 0; }
   #lt-root .lt-proj-h { display: flex; align-items: center; gap: 8px; }
