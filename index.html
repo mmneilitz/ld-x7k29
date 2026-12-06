@@ -141,6 +141,8 @@
   #lt-root .lt-link-add { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   #lt-root .lt-link-add button { align-self: flex-start; }
   #lt-root textarea.lt-notes { width: 100%; font-size: 16px; min-height: 90px; resize: vertical; }
+  #lt-root .lt-task-row[data-rk] { flex-wrap: wrap; row-gap: 6px; }
+  #lt-root .lt-task-row[data-rk] .lt-task-text { flex: 1 1 140px; min-width: 140px; overflow-wrap: anywhere; }
   #lt-root .lt-rank { flex: none; min-width: 30px; height: 28px; border-radius: 14px; border: 1px solid var(--hair); background: var(--panel-2); color: var(--dim); font-size: 12px; font-weight: 700; padding: 0 6px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
   #lt-root .lt-proj.lt-drop-proj { outline: 2px solid var(--amber); outline-offset: -2px; border-radius: 8px; }
   #lt-root .lt-task-row.lt-dragging { pointer-events: none; position: relative; z-index: 5; background: var(--panel); box-shadow: 0 6px 18px rgba(0,0,0,0.35); opacity: 0.95; }
@@ -2338,9 +2340,10 @@
   function subTitle(t){ return t === "project" ? esc(projName()) : (t === "logentry" ? ((LOG_TYPES[state.ltype] || {}).one || "Entry") + (state.lid === "new" ? " · new" : "") : SUBSCREEN_TITLE[t]); }
 
   /* ---------- shared row helpers ---------- */
-  function editRow(t){
-    return '<div class="lt-edit-block"><textarea id="lt-edit-task-input" rows="3" maxlength="200" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();LT.saveTask('+t.id+')}"></textarea>' +
-      '<div class="lt-edit-btns"><button class="lt-btn-sm" onclick="LT.saveTask(' + t.id + ')">Save</button><button class="lt-rt-btn" onclick="LT.cancelEditTask()">Cancel</button></div></div>';
+  function editRow(t, more){
+    return '<div class="lt-edit-block"><textarea id="lt-edit-task-input" rows="' + ((t.text || "").length > 110 ? 6 : 3) + '" maxlength="200" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();LT.saveTask('+t.id+')}"></textarea>' +
+      '<div class="lt-edit-btns"><button class="lt-btn-sm" onclick="LT.saveTask(' + t.id + ')">Save</button><button class="lt-rt-btn" onclick="LT.cancelEditTask()">Cancel</button></div>' +
+      (more ? '<div class="lt-edit-btns" style="margin-top:10px">' + more + '</div>' : '') + '</div>';
   }
   /* ---- subtasks + notes: stored on the task itself as t.subs [{id,text,done}] and t.notes ---- */
   function carry(from, to){ if (from.notes) to.notes = from.notes; if (from.subs && from.subs.length) to.subs = from.subs; if (from.links && from.links.length) to.links = from.links; return to; }
@@ -2381,14 +2384,21 @@
   }
   function isEditing(t, kind){ return state.editTaskId === t.id && state.editKind === kind; }
   function trow(t, kind, extra, noDelete, rk){
-    if (isEditing(t, kind)) return editRow(t);
+    if (isEditing(t, kind)) {
+      var mv = String(extra || "").replace(/onchange="/g, 'onchange="LT.saveTask(' + t.id + ',true);');
+      var more = mv + (noDelete ? "" : '<button class="lt-rt-btn lt-rm" style="color:var(--rust)" onclick="LT.saveTask(' + t.id + ',true);' + tcall("tDel", kind, t.id) + '">Delete</button>');
+      return editRow(t, more.replace(/<button class="lt-task-later[^>]*>[\s\S]*?<\/button>/g, function(m){ return m; }));
+    }
     return '<div class="lt-task-row"' + (rk ? ' data-rk="1" data-tid="' + t.id + '"' : '') + '>' + (rk ? '<button class="lt-rank" data-pid="' + rk.pid + '" data-tid="' + t.id + '" aria-label="Drag to reorder, or tap to type a position">' + rk.rank + '</button>' : '') + '<div class="lt-check' + (t.done ? " done" : "") + '" onclick="' + tcall("tToggle", kind, t.id) + '">' + (t.done ? "✓" : "") + '</div>' +
       '<span class="lt-task-text' + (t.done ? " done" : "") + '" onclick="' + tcall("editTask", kind, t.id) + '">' + linkify(t.text) + ftag(t) + (t.rep ? ' <span class="lt-rt-sub">\u21BB ' + repName(t.rep) + '</span>' : '') + (t.waiting ? ' <span class="lt-rt-sub">waiting</span>' : '') + '</span>' +
       detBtn(t, kind) + (extra || "") +
       (noDelete ? "" : '<button class="lt-task-del" onclick="' + tcall("tDel", kind, t.id) + '" aria-label="Delete">✕</button>') + '</div>' + detPanel(t, kind);
   }
   function ibxItem(t, kind, ctl){
-    if (isEditing(t, kind)) return editRow(t);
+    if (isEditing(t, kind)) {
+      var mv = String(ctl).replace(/onchange="/g, 'onchange="LT.saveTask(' + t.id + ',true);');
+      return editRow(t, mv + '<button class="lt-rt-btn lt-rm" style="color:var(--rust)" onclick="LT.saveTask(' + t.id + ',true);' + tcall("tDel", kind, t.id) + '">Delete</button>');
+    }
     return '<div class="lt-task-row lt-ibx-row"><span class="lt-task-text" onclick="' + tcall("editTask", kind, t.id) + '">' + linkify(t.text) + '</span>' + ctl +
       '<button class="lt-task-del" onclick="' + tcall("tDel", kind, t.id) + '" aria-label="Delete">\u2715</button></div>';
   }
