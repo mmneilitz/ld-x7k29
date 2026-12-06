@@ -2176,10 +2176,24 @@
   function hAll(b){ return state.h.filter(function(t){ return t.bucket === b; }); }
   function homeFlags(){ return { i: hOpen("inbox").length === 0, w: hOpen("atwork").length === 0, h: hOpen("athome").length === 0 }; }
   function rolloverHome(){
-    var t = realToday(), ch = false;
+    var t = realToday(), ch = false, back = {}, backAny = false;
     state.h.forEach(function(x){
-      if ((x.bucket === "atwork" || x.bucket === "athome") && !x.done && x.bDate && x.bDate < t) { x.bucket = "inbox"; delete x.bDate; ch = true; }
+      if ((x.bucket === "atwork" || x.bucket === "athome") && !x.done && x.bDate && x.bDate < t) {
+        var p = x.fromPid ? projById(x.fromPid) : null;
+        if (p && isHomeProj(p.id)) { (back[p.id] = back[p.id] || []).push(x); backAny = true; x._ret = 1; }
+        else { x.bucket = "inbox"; delete x.bDate; delete x.fromPid; }
+        ch = true;
+      }
     });
+    if (backAny) {
+      Object.keys(back).forEach(function(pid){
+        var p = projById(+pid), items = back[pid];
+        items.forEach(function(x){ delete x.bucket; delete x.bDate; delete x.fromPid; delete x._ret; });
+        p.tasks = items.concat(p.tasks);
+      });
+      state.h = state.h.filter(function(x){ return !x._ret && x.bucket; });
+      saveProj();
+    }
     if (ch) saveH();
   }
 
@@ -2195,7 +2209,7 @@
     state.f.forEach(function(f){
       if (f.kind === "home" && !f.activated && f.due <= tk) {
         var dd = f.due >= tk ? f.due : tk;
-        state.h.push(carry(f, { id: uid(), text: f.text, bucket: ((f.bucket === "atwork" && !isWorkDay(dd)) ? "athome" : (f.bucket || "athome")), done: false, bDate: dd, fid: f.id, ftime: f.time || "", fdate: dd, rep: f.rep || undefined }));
+        state.h.push(carry(f, { id: uid(), text: f.text, bucket: ((f.bucket === "atwork" && !isWorkDay(dd)) ? "athome" : (f.bucket || "athome")), done: false, bDate: dd, fid: f.id, ftime: f.time || "", fdate: dd, rep: f.rep || undefined, fromPid: f.fromPid || undefined }));
         f.activated = true; ch = true; chH = true;
       } else if (f.kind === "work" && !f.rolled && !f.done && f.due < tk) {
         state.wi.push(carry(f, { id: uid(), text: f.text }));
@@ -3271,6 +3285,7 @@
       if (state.fsrc) {
         var sr = state.fsrc;
         if (sr.extra) carry(sr.extra, f);
+        if (sr.pid) f.fromPid = sr.pid;
         if (sr.t === "p") { var sp = projById(sr.a); if (sp) { sp.tasks = sp.tasks.filter(function(y){ return y.id !== sr.b; }); saveProj(); } }
         else if (sr.t === "home") { state.h = state.h.filter(function(y){ return y.id !== sr.a; }); saveH(); }
         else if (sr.t === "wi") { state.wi = state.wi.filter(function(y){ return y.id !== sr.a; }); saveWI(); }
@@ -3301,7 +3316,7 @@
         var w = state.wi.filter(function(y){ return y.id === a; })[0]; if (!w) return;
         text = w.text; srcObj = w; fk = "work"; label = "the Work inbox";
       }
-      state.fsrc = { t: kind, a: a, b: b, label: label, extra: carry(srcObj, {}) };
+      state.fsrc = { t: kind, a: a, b: b, label: label, extra: carry(srcObj, {}), pid: (kind === "p" && isHomeProj(a)) ? a : null };
       state.fk = fk; state.fb = fb; state.fedit = null;
       state.fdraft = { text: text, date: shiftKey(realToday(), 1), time: "" };
       state.fback = state.tab; state.returnTo = { screen: "future", to: state.tab };
@@ -3359,7 +3374,7 @@
         tp.tasks.push(carry(x, { id: uid(), text: x.text, done: !!x.done }));
       } else if (home) {
         var nt = carry(x, { id: uid(), text: x.text, bucket: dest, done: false });
-        if (dest === "atwork" || dest === "athome") nt.bDate = realToday();
+        if (dest === "atwork" || dest === "athome") { nt.bDate = realToday(); nt.fromPid = p.id; }
         state.h.push(nt); saveH();
       } else if (dest === "inbox") {
         state.wi.push(carry(x, { id: uid(), text: x.text })); saveWI();
@@ -3636,7 +3651,7 @@
       }
       var t = state.h.filter(function(x){ return x.id === id; })[0]; if (!t) return;
       t.bucket = b; t.done = false;
-      if (b === "atwork" || b === "athome") t.bDate = realToday(); else delete t.bDate;
+      if (b === "atwork" || b === "athome") t.bDate = realToday(); else { delete t.bDate; delete t.fromPid; }
       saveH(); render();
     },
     setHTab: function(b){ state.htab = b; render(); },
