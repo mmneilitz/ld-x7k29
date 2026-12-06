@@ -126,6 +126,21 @@
   #lt-root details.lt-fold > summary::-webkit-details-marker { display: none; }
   #lt-root details.lt-fold > summary::after { content: "▸"; color: var(--dim); font-size: 16px; }
   #lt-root details.lt-fold[open] > summary::after { content: "▾"; }
+  #lt-root .lt-det-btn { flex: none; background: none; border: 1px solid var(--hair); border-radius: 12px; color: var(--dim); font-size: 12px; padding: 3px 8px; min-width: 30px; }
+  #lt-root .lt-det-btn.on { color: var(--amber); border-color: var(--amber); }
+  #lt-root .lt-det { margin: 0 0 8px 30px; padding: 8px 10px; background: var(--panel-2); border: 1px solid var(--hair); border-radius: 8px; }
+  #lt-root .lt-sub-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
+  #lt-root .lt-sub-text { flex: 1; min-width: 0; font-size: 13.5px; }
+  #lt-root .lt-sub-text.done { color: var(--dim-2); text-decoration: line-through; }
+  #lt-root .lt-sub-in { flex: 1; min-width: 0; font-size: 16px; }
+  #lt-root .lt-sub-add { display: flex; gap: 6px; margin: 6px 0 10px; }
+  #lt-root .lt-sub-add button { flex: none; width: 40px; }
+  #lt-root textarea.lt-notes { width: 100%; font-size: 16px; min-height: 90px; resize: vertical; }
+  #lt-root .lt-rank { flex: none; min-width: 30px; height: 28px; border-radius: 14px; border: 1px solid var(--hair); background: var(--panel-2); color: var(--dim); font-size: 12px; font-weight: 700; padding: 0 6px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  #lt-root .lt-proj.lt-drop-proj { outline: 2px solid var(--amber); outline-offset: -2px; border-radius: 8px; }
+  #lt-root .lt-task-row.lt-dragging { pointer-events: none; position: relative; z-index: 5; background: var(--panel); box-shadow: 0 6px 18px rgba(0,0,0,0.35); opacity: 0.95; }
+  #lt-root .lt-task-row.lt-drop-before { box-shadow: 0 -3px 0 var(--amber); }
+  #lt-root .lt-task-row.lt-drop-after { box-shadow: 0 3px 0 var(--amber); }
   #lt-root .lt-back-btn { background: none; border: none; color: var(--amber); font-size: 14px; font-weight: 800; padding: 0; flex-shrink: 0; }
   #lt-root .lt-subhead-title { font-size: 17px; font-weight: 800; }
   #lt-root .lt-timebox { display: flex; align-items: center; gap: 5px; }
@@ -578,8 +593,8 @@
   var MIDDAY_ITEMS = [];
   var SMOOTHIE_ITEMS = [["Smoothie 1","smoothie_0800"],["Smoothie 2","smoothie_1100"],["Smoothie 3 (bonus)","smoothie_1500"]];
   var DEFAULT_TARGETS = { calories: 2400, protein: 180, carbs: 220, fat: 80, waterBottles: 6, bottleOz: 20 };
-  var SUBSCREEN_PARENT = { food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
-  var SUBSCREEN_TITLE = { food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
+  var SUBSCREEN_PARENT = { search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
+  var SUBSCREEN_TITLE = { search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
   var MOOD_OPTIONS = ["Happy","Neutral","Stressed / nervous","Sad","Frustrated","Excited","Other"];
 
   var state = {
@@ -887,7 +902,7 @@
   var PILLARS = [{id:"body",name:"Body"},{id:"mind",name:"Mind"},{id:"soul",name:"Soul"},{id:"spirit",name:"Spirit"}];
   var MEAL_SLOTS = [["Breakfast","07:00"],["Lunch","11:00"],["Dinner","16:00"],["Snack","18:00"]];
   var SECTION_SCREENS = ["wakeup","food","morningwarmup","workout","water","evening","midday"];
-  var SCREEN_PILLAR = { wakeup:"body", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
+  var SCREEN_PILLAR = { search: "mind", wakeup:"body", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
   function hasv(v){ return v!==undefined && v!==null && v!==""; }
   function clampN(v,a,b){ return Math.max(a, Math.min(b, v)); }
   function r1d(v){ return Math.round(v*10)/10; }
@@ -1024,6 +1039,47 @@
       '<div class="lt-pgrid">'+pcards+'</div>' +
       capturePanelHtml() + missedPanelHtml() + workPlanPanelHtml() + homeAtWorkPanelHtml() + homeWeekendPanelHtml() +
     routineLinksHtml() + '</main>';
+  }
+  /* ---- search across every task: names, notes and steps ---- */
+  function searchHits(){
+    var q = String(state.sq || "").toLowerCase().split(/\s+/).filter(Boolean), out = [];
+    if (!q.length) return out;
+    function match(t){
+      var hay = (t.text + " " + (t.notes || "") + " " + (t.subs || []).map(function(x){ return x.text; }).join(" ")).toLowerCase();
+      return q.every(function(w){ return hay.indexOf(w) >= 0; });
+    }
+    function add(t, where, code){ if (!match(t)) return; if (t.done && !state.sdone) return; out.push({ t: t, where: where, code: code }); }
+    var hpn = {}; (state.hprojects || []).forEach(function(p){ hpn[String(p.id)] = p.name; });
+    state.h.forEach(function(t){
+      var b = t.bucket, w = b === "inbox" ? "Home inbox" : b === "atwork" ? "Home · today at work" : b === "athome" ? "Home · today at home" : (hpn[String(b)] ? "Home · " + hpn[String(b)] : "Home");
+      add(t, w, "h|" + b);
+    });
+    (state.hprojects || []).forEach(function(p){ p.tasks.forEach(function(t){ add(t, "Home · " + p.name, "p|" + p.id); }); });
+    state.projects.forEach(function(p){ p.tasks.forEach(function(t){ add(t, "Work · " + p.name, "p|" + p.id); }); });
+    state.wi.forEach(function(t){ add(t, "Work inbox", "wi|0"); });
+    state.f.forEach(function(f){ if (!f.done && !f.rolled && !(f.kind === "home" && f.activated)) add(f, "Scheduled · " + fLabel(f.due), "f|0"); });
+    return out;
+  }
+  function searchResultsHtml(){
+    var q = String(state.sq || "").trim();
+    if (!q) return '<div class="lt-empty">Type to search task names, notes and steps.</div>';
+    var hits = searchHits();
+    if (!hits.length) return '<div class="lt-empty">Nothing found.</div>';
+    var w0 = q.toLowerCase().split(/\s+/)[0];
+    return '<div class="lt-rt-sub" style="margin:0 2px 8px">' + hits.length + ' found' + (hits.length > 100 ? ", showing the first 100" : "") + '</div>' + hits.slice(0, 100).map(function(h){
+      var t = h.t, extra = [];
+      if (t.notes && t.notes.toLowerCase().indexOf(w0) >= 0) extra.push("in notes");
+      var sm = (t.subs || []).filter(function(x){ return x.text.toLowerCase().indexOf(w0) >= 0; })[0];
+      if (sm) extra.push("step: " + sm.text);
+      return '<div class="lt-task-row" style="cursor:pointer" onclick="LT.searchGo(\'' + h.code + '\')"><span class="lt-task-text' + (t.done ? " done" : "") + '">' + esc(t.text) +
+        ' <span class="lt-rt-sub">' + esc(h.where) + (extra.length ? " · " + esc(extra.join(", ")) : "") + '</span></span><span class="lt-rt-sub">›</span></div>';
+    }).join("");
+  }
+  function renderSearchBody(){
+    return '<main><div class="lt-panel" style="margin-top:12px"><div class="lt-panel-body">' +
+      '<input id="lt-search-q" maxlength="120" placeholder="Search all tasks..." autocomplete="off" value="' + escA(state.sq || "") + '" oninput="LT.searchSet(this.value)" style="width:100%;font-size:16px">' +
+      '<label style="display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:13px;color:var(--dim)"><input type="checkbox" ' + (state.sdone ? "checked" : "") + ' onchange="LT.searchDone(this.checked)" style="width:auto"> Include completed</label>' +
+      '</div></div><div class="lt-panel"><div class="lt-panel-body" id="lt-search-res">' + searchResultsHtml() + '</div></div></main>';
   }
   function renderOpenAllBody(){
     var open = openRowsSorted(state.res);
@@ -1189,8 +1245,8 @@
     return state.work;
   }
   function saveWork(){ try { localStorage.setItem("lt:worktasks", JSON.stringify(workList())); } catch(e){} }
-  function listOf(kind){ if (kind === "home") return state.h; if (kind === "wi") return state.wi; if (String(kind).indexOf("p:") === 0) { var pp = projById(+String(kind).slice(2)); return pp ? pp.tasks : []; } return []; }
-  function saveList(kind){ if (kind === "home") saveH(); else if (kind === "wi") saveWI(); else if (String(kind).indexOf("p:") === 0) saveProj(); }
+  function listOf(kind){ if (String(kind).indexOf("plan:") === 0) { state._pl = state._pl || {}; state._pl[kind] = planOf(String(kind).slice(5)); return state._pl[kind].items; } if (kind === "home") return state.h; if (kind === "wi") return state.wi; if (String(kind).indexOf("p:") === 0) { var pp = projById(+String(kind).slice(2)); return pp ? pp.tasks : []; } return []; }
+  function saveList(kind){ if (String(kind).indexOf("plan:") === 0) { var pk0 = String(kind).slice(5); savePlan(pk0, (state._pl && state._pl[kind]) || planOf(pk0)); } else if (kind === "home") saveH(); else if (kind === "wi") saveWI(); else if (String(kind).indexOf("p:") === 0) saveProj(); }
   function findTask(kind, id){ return listOf(kind).filter(function(t){ return t.id === id; })[0]; }
   function tcall(fn, kind, id){ return "LT." + fn + "('" + kind + "'," + id + ")"; }
   function taskRowHtml(t, withDelete, kind){
@@ -1859,6 +1915,7 @@
         '</div>' +
         '<label class="lt-export-btn" style="display:block;text-align:center;cursor:pointer">⬆ Restore From Backup File<input type="file" accept="application/json" style="display:none" onchange="LT.importData(this.files[0])"></label>' +
         '<label class="lt-export-btn" style="display:block;text-align:center;cursor:pointer;margin-top:8px">⬆ Replace Everything From Backup File<input type="file" accept="application/json" style="display:none" onchange="LT.importData(this.files[0], true)"></label>' +
+        '<label class="lt-export-btn" style="display:block;text-align:center;cursor:pointer;margin-top:8px">＋ Add Tasks From File<input type="file" accept="application/json" style="display:none" onchange="LT.importTasks(this.files[0])"></label>' +
         '<div class="lt-save-msg" id="lt-backup-msg"></div>' +
       '</div></div>';
     return '<main>' + P_B + weekendSettingsHtml() + fold(alertSettingsHtml0(), "times") + fold(P_T, "targets") + fold(P_F, "foods") + (window.LTSync ? LTSync.html() : '') + '</main>';
@@ -1895,7 +1952,7 @@
     var t = state.tab;
     document.getElementById("lt-root").className = SCREEN_PILLAR[t] ? "p-"+SCREEN_PILLAR[t] : "";
     if (SUBSCREEN_PARENT.hasOwnProperty(t)) {
-      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, verse: renderVerseBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
+      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, verse: renderVerseBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
       var parentTab = (state.returnTo && state.returnTo.screen === t) ? state.returnTo.to : SUBSCREEN_PARENT[t];
       var sec = state.res.sec[t];
       var strip = (SECTION_SCREENS.indexOf(t) >= 0 && sec) ? '<div class="lt-ptsstrip">Points on this screen: <b>'+fmt(sec.gain)+' / '+fmt(sec.max)+'</b></div>' : '';
@@ -1964,7 +2021,7 @@
     var wrap = document.createElement("div");
     wrap.id = "lt-dlg"; wrap.className = "lt-dlg";
     wrap.innerHTML = '<div class="lt-dlg-box"><div class="lt-dlg-msg">' + esc(message) + '</div>' +
-      (opts.input ? '<input id="lt-dlg-in" maxlength="120" autocomplete="off" placeholder="' + escA(opts.placeholder || "") + '">' : '') +
+      (opts.input ? '<input id="lt-dlg-in" maxlength="120" autocomplete="off"' + (opts.numeric ? ' inputmode="numeric"' : '') + ' placeholder="' + escA(opts.placeholder || "") + '">' : '') +
       '<div class="lt-dlg-btns">' + (opts.cancel === false ? '' : '<button class="lt-dlg-cancel" type="button">Cancel</button>') +
       '<button class="lt-dlg-ok' + (opts.danger ? ' danger' : '') + '" type="button">' + esc(opts.ok || "OK") + '</button></div></div>';
     document.body.appendChild(wrap);
@@ -2079,16 +2136,61 @@
     state.f.forEach(function(f){
       if (f.kind === "home" && !f.activated && f.due <= tk) {
         var dd = f.due >= tk ? f.due : tk;
-        state.h.push({ id: uid(), text: f.text, bucket: ((f.bucket === "atwork" && !isWorkDay(dd)) ? "athome" : (f.bucket || "athome")), done: false, bDate: dd, fid: f.id, ftime: f.time || "", fdate: dd });
+        state.h.push(carry(f, { id: uid(), text: f.text, bucket: ((f.bucket === "atwork" && !isWorkDay(dd)) ? "athome" : (f.bucket || "athome")), done: false, bDate: dd, fid: f.id, ftime: f.time || "", fdate: dd, rep: f.rep || undefined }));
         f.activated = true; ch = true; chH = true;
       } else if (f.kind === "work" && !f.rolled && !f.done && f.due < tk) {
-        state.wi.push({ id: uid(), text: f.text });
+        state.wi.push(carry(f, { id: uid(), text: f.text }));
         f.rolled = true; ch = true; chW = true;
       }
     });
     if (ch) saveF();
     if (chH) saveH();
     if (chW) saveWI();
+  }
+  /* ---- repeating tasks: a scheduled task can repeat; checking it done schedules the next one ---- */
+  var REPS = [["", "Does not repeat"], ["daily", "Every day"], ["weekdays", "Every weekday"], ["weekly", "Every week"], ["biweekly", "Every 2 weeks"], ["monthly", "Every month"]];
+  function repName(r){ var m = REPS.filter(function(x){ return x[0] === r; })[0]; return m && m[0] ? m[1].replace("Every ", "every ").toLowerCase() : ""; }
+  function repStep(key, rep){
+    var d = keyDate(key);
+    if (rep === "daily") d.setDate(d.getDate() + 1);
+    else if (rep === "weekdays") { do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6); }
+    else if (rep === "weekly") d.setDate(d.getDate() + 7);
+    else if (rep === "biweekly") d.setDate(d.getDate() + 14);
+    else if (rep === "monthly") { var day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + 1); var dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(day, dim)); }
+    else d.setDate(d.getDate() + 1);
+    return dateKey(d);
+  }
+  function repNext(due, rep){ var tk = realToday(), n = repStep(due, rep), g = 0; while (n <= tk && g++ < 800) n = repStep(n, rep); return n; }
+  function resetSubs(subs){ return (subs || []).map(function(x){ return { id: uid(), text: x.text, done: false }; }); }
+  /* called whenever a scheduled task (fid) is checked or unchecked; src = the live task object (has notes/subs) */
+  function repHook(fid, done, src){
+    var f = state.f.filter(function(x){ return x.id === fid; })[0];
+    if (!f || !f.rep) return;
+    if (done) {
+      if (f.nextId) return;
+      var nd = repNext(f.due, f.rep);
+      var nf = { id: uid(), done: false, text: f.text, kind: f.kind, bucket: f.bucket, due: nd, time: f.time || "", activated: false, rolled: false, rep: f.rep };
+      var from = src || f;
+      if (from.notes) nf.notes = from.notes;
+      if (from.subs && from.subs.length) nf.subs = resetSubs(from.subs);
+      state.f.push(nf); f.nextId = nf.id;
+      if (nf.kind === "work") {
+        var pl = planOf(nd), pts = 0;
+        if (src && src.pts != null) pts = +src.pts || 0;
+        var it = { id: uid(), pid: null, tid: null, text: nf.text, proj: "Scheduled", pts: pts, done: false, fid: nf.id, ftime: nf.time, fdate: nd };
+        if (nf.notes) it.notes = nf.notes;
+        if (nf.subs) it.subs = nf.subs;
+        pl.items.push(it); savePlan(nd, pl);
+      }
+      saveF(); activateFuture();
+    } else if (f.nextId) {
+      var nx = state.f.filter(function(x){ return x.id === f.nextId; })[0];
+      if (nx && !nx.activated) {
+        if (nx.kind === "work") { var pl2 = planOf(nx.due); pl2.items = pl2.items.filter(function(i){ return i.fid !== nx.id; }); savePlan(nx.due, pl2); }
+        state.f = state.f.filter(function(x){ return x.id !== nx.id; });
+      }
+      delete f.nextId; saveF();
+    }
   }
   function ftag(t){
     if (!t.ftime) return "";
@@ -2122,7 +2224,8 @@
   }
   function saveFDraft(){
     var g = function(id){ var e = document.getElementById(id); return e ? e.value : undefined; };
-    var d = state.fdraft || {}, a = g("lt-f-text"), b = g("lt-f-date"), c = g("lt-f-time");
+    var d = state.fdraft || {}, a = g("lt-f-text"), b = g("lt-f-date"), c = g("lt-f-time"), rp = g("lt-f-rep");
+    if (rp !== undefined) d.rep = rp;
     if (a !== undefined) d.text = a;
     if (b !== undefined) { d.dateRaw = b; d.date = mmddToKey(b) || ""; }
     if (c !== undefined) d.time = c;
@@ -2164,13 +2267,42 @@
     return '<div class="lt-edit-block"><textarea id="lt-edit-task-input" rows="3" maxlength="200" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();LT.saveTask('+t.id+')}"></textarea>' +
       '<div class="lt-edit-btns"><button class="lt-btn-sm" onclick="LT.saveTask(' + t.id + ')">Save</button><button class="lt-rt-btn" onclick="LT.cancelEditTask()">Cancel</button></div></div>';
   }
+  /* ---- subtasks + notes: stored on the task itself as t.subs [{id,text,done}] and t.notes ---- */
+  function carry(from, to){ if (from.notes) to.notes = from.notes; if (from.subs && from.subs.length) to.subs = from.subs; return to; }
+  function detId(kind, id){ return String(kind).replace(/\W/g, "_") + "_" + id; }
+  function detOpen(kind, id){ return !!(state.det && state.det[kind + "|" + id]); }
+  function detBtn(t, kind){
+    var subs = t.subs || [], dn = subs.filter(function(x){ return x.done; }).length, op = detOpen(kind, t.id);
+    var lbl = (subs.length ? dn + "/" + subs.length + " " : "") + (t.notes ? "\uD83D\uDCDD " : "") + (op ? "\u25BE" : (subs.length || t.notes ? "\u25B8" : "\uFF0B"));
+    return '<button class="lt-det-btn' + (op ? " on" : "") + '" onclick="LT.detToggle(\'' + kind + '\',' + t.id + ')" aria-label="Steps and notes">' + lbl + '</button>';
+  }
+  function detPanel(t, kind){
+    if (!detOpen(kind, t.id)) return "";
+    var subs = t.subs || [], k = "\'" + kind + "\'," + t.id, did = detId(kind, t.id);
+    var open = subs.filter(function(x){ return !x.done; }), done = subs.filter(function(x){ return x.done; });
+    function row(x){
+      var ed = state.subEdit === did + "_" + x.id;
+      return '<div class="lt-sub-row"><div class="lt-check' + (x.done ? " done" : "") + '" onclick="LT.subToggle(' + k + ',' + x.id + ')">' + (x.done ? "\u2713" : "") + '</div>' +
+        (ed ? '<input id="lt-sub-edit" class="lt-sub-in" maxlength="200" value="' + escA(x.text) + '" onkeydown="if(event.key===\'Enter\'){this.blur()}" onblur="LT.subSave(' + k + ',' + x.id + ',this.value)">'
+            : '<span class="lt-sub-text' + (x.done ? " done" : "") + '" onclick="LT.subEdit(' + k + ',' + x.id + ')">' + esc(x.text) + '</span>') +
+        '<button class="lt-task-del" onclick="LT.subDel(' + k + ',' + x.id + ')" aria-label="Delete step">\u2715</button></div>';
+    }
+    return '<div class="lt-det">' +
+      open.map(row).join("") + done.map(row).join("") +
+      '<div class="lt-sub-add"><input id="lt-sub-add-' + did + '" class="lt-sub-in" maxlength="200" placeholder="Add a step" onkeydown="if(event.key===\'Enter\'){LT.subAdd(' + k + ')}"><button onclick="LT.subAdd(' + k + ')" aria-label="Add step">+</button></div>' +
+      '<textarea class="lt-notes" rows="4" placeholder="Notes" oninput="LT.notesSet(' + k + ',this.value)">' + escT(t.notes || "") + '</textarea></div>';
+  }
+  function planDet(i, key){
+    var kind = (i.pid && i.tid) ? "p:" + i.pid : "plan:" + key, id = (i.pid && i.tid) ? i.tid : i.id, t = findTask(kind, id);
+    return t ? { btn: detBtn(t, kind), panel: detPanel(t, kind) } : { btn: "", panel: "" };
+  }
   function isEditing(t, kind){ return state.editTaskId === t.id && state.editKind === kind; }
-  function trow(t, kind, extra, noDelete){
+  function trow(t, kind, extra, noDelete, rk){
     if (isEditing(t, kind)) return editRow(t);
-    return '<div class="lt-task-row"><div class="lt-check' + (t.done ? " done" : "") + '" onclick="' + tcall("tToggle", kind, t.id) + '">' + (t.done ? "✓" : "") + '</div>' +
-      '<span class="lt-task-text' + (t.done ? " done" : "") + '" onclick="' + tcall("editTask", kind, t.id) + '">' + esc(t.text) + ftag(t) + (t.waiting ? ' <span class="lt-rt-sub">waiting</span>' : '') + '</span>' +
-      (extra || "") +
-      (noDelete ? "" : '<button class="lt-task-del" onclick="' + tcall("tDel", kind, t.id) + '" aria-label="Delete">✕</button>') + '</div>';
+    return '<div class="lt-task-row"' + (rk ? ' data-rk="1" data-tid="' + t.id + '"' : '') + '>' + (rk ? '<button class="lt-rank" data-pid="' + rk.pid + '" data-tid="' + t.id + '" aria-label="Drag to reorder, or tap to type a position">' + rk.rank + '</button>' : '') + '<div class="lt-check' + (t.done ? " done" : "") + '" onclick="' + tcall("tToggle", kind, t.id) + '">' + (t.done ? "✓" : "") + '</div>' +
+      '<span class="lt-task-text' + (t.done ? " done" : "") + '" onclick="' + tcall("editTask", kind, t.id) + '">' + esc(t.text) + ftag(t) + (t.rep ? ' <span class="lt-rt-sub">\u21BB ' + repName(t.rep) + '</span>' : '') + (t.waiting ? ' <span class="lt-rt-sub">waiting</span>' : '') + '</span>' +
+      detBtn(t, kind) + (extra || "") +
+      (noDelete ? "" : '<button class="lt-task-del" onclick="' + tcall("tDel", kind, t.id) + '" aria-label="Delete">✕</button>') + '</div>' + detPanel(t, kind);
   }
   function ibxItem(t, kind, ctl){
     if (isEditing(t, kind)) return editRow(t);
@@ -2225,6 +2357,7 @@
       capRow("home", "Home capture", true) +
       capRow("work", "Work capture", true) +
       '<button class="lt-cap-link" onclick="LT.goTo(\'future\')" style="padding:10px 2px 0">Future tasks · ' + (fu ? fu + " scheduled" : "none") + ' ›</button>' +
+      '<button class="lt-cap-link" onclick="LT.goTo(\'search\')" style="padding:10px 2px 0">Search tasks ›</button>' +
       '</div></div>';
   }
   function missedList(){
@@ -2351,9 +2484,10 @@
     var p = planOf(key), tot = planPts(p), done = planDone(p), nd = nextWorkDay(key);
     var shown = force ? p.items : p.items.filter(function(i){ return !i.done; });
     var rows = shown.map(function(i){
+      var dd = planDet(i, key);
       return '<div class="lt-task-row"><div class="lt-check' + (i.done ? " done" : "") + '" onclick="LT.planToggle(\'' + key + '\',' + i.id + ')">' + (i.done ? "✓" : "") + '</div>' +
-        '<span class="lt-task-text' + (i.done ? " done" : "") + '">' + esc(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' +
-        '<span class="lt-pts' + (i.done ? " full" : "") + '">' + (+i.pts || 0) + ' pts</span></div>';
+        '<span class="lt-task-text' + (i.done ? " done" : "") + '">' + esc(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' + dd.btn +
+        '<span class="lt-pts' + (i.done ? " full" : "") + '">' + (+i.pts || 0) + ' pts</span></div>' + dd.panel;
     }).join("") || '<div class="lt-empty">' + (p.items.length ? "All planned tasks done ✓" : "No plan for this day yet. Use the morning review to plan it.") + '</div>';
     return '<div class="lt-tasks-home work"><div class="lt-open-h"><h2>Work plan</h2><button class="lt-seeall work" onclick="LT.goTo(\'pillar_work\')">' + fmt(done) + ' / ' + tot + ' pts ›</button></div>' + rows +
       (tot !== WORK_PTS && p.items.length ? '<div class="lt-warn">Plan adds up to ' + tot + ', not ' + WORK_PTS + '.</div>' : '') +
@@ -2441,7 +2575,7 @@
   }
   function futureRow(f){
     var where = f.kind === "work" ? "Work" : (f.bucket === "atwork" ? "Home, at work" : "Home, at home");
-    return '<div class="lt-task-row"><span class="lt-task-text" onclick="LT.futureEdit(' + f.id + ')">' + esc(f.text) + ' <span class="lt-rt-sub">' + fLabel(f.due) + (f.time ? " " + f.time : "") + ' · ' + where + '</span></span>' +
+    return '<div class="lt-task-row"><span class="lt-task-text" onclick="LT.futureEdit(' + f.id + ')">' + esc(f.text) + ' <span class="lt-rt-sub">' + fLabel(f.due) + (f.time ? " " + f.time : "") + ' · ' + where + (f.rep ? ' · \u21BB ' + repName(f.rep) : '') + '</span></span>' +
       '<button class="lt-task-del" onclick="LT.futureDel(' + f.id + ')" aria-label="Delete">✕</button></div>';
   }
   function scheduledBody(kind){
@@ -2483,10 +2617,11 @@
   function planProjBody(key){
     var pl = planOf(key), tot = planPts(pl);
     var rows = pl.items.map(function(i){
+      var dd = planDet(i, key);
       return '<div class="lt-task-row"><div class="lt-check' + (i.done ? " done" : "") + '" onclick="LT.planToggle(\'' + key + '\',' + i.id + ')">' + (i.done ? "✓" : "") + '</div>' +
-        '<span class="lt-task-text' + (i.done ? " done" : "") + '">' + esc(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' +
+        '<span class="lt-task-text' + (i.done ? " done" : "") + '">' + esc(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' + dd.btn +
         '<span class="lt-pts' + (i.done ? " full" : "") + '">' + (+i.pts || 0) + ' pts</span>' +
-        '<button class="lt-task-del" onclick="LT.planRemove(' + i.id + ')" aria-label="Delete">✕</button></div>';
+        '<button class="lt-task-del" onclick="LT.planRemove(' + i.id + ')" aria-label="Delete">✕</button></div>' + dd.panel;
     }).join("");
     return (rows || '<div class="lt-empty" style="padding:6px 0">Nothing planned yet. Use Move… → Today’s plan on a task.</div>') +
       (tot !== WORK_PTS && pl.items.length ? '<div class="lt-warn">Plan adds up to ' + tot + ', not ' + WORK_PTS + '. Set points in the morning review.</div>' : '');
@@ -2508,15 +2643,15 @@
     var pj = active.map(function(p){
       var open = p.tasks.filter(function(x){ return !x.done; }), done = p.tasks.filter(function(x){ return x.done; }), pk = "p:" + p.id;
       openTotal += open.length;
-      var sid = (home ? "hp" : "pj") + p.id, isOpen = isOpenSec(sid, true);
+      var sid = (home ? "hp" : "pj") + p.id, isOpen = isOpenSec(sid, false);
       function mvp(x){
         var o = '<option value="">Move…</option>' + todayOpts + '<option value="inbox">Back to inbox</option><option value="__sched">Schedule…</option><option value="__wait">' + (x.waiting ? "Not waiting" : "Mark waiting") + '</option>' + pOpts(active, p.id);
         return '<select class="lt-mv" onchange="LT.moveFromProj(' + p.id + ',' + x.id + ',this.value)">' + o + '</select>';
       }
-      var head = '<div class="lt-proj-h"><button class="lt-proj-name" onclick="LT.toggleSec(\'' + sid + '\',true)"><span class="lt-coll-arrow">' + (isOpen ? "▾" : "▸") + '</span>' + esc(p.name) + ' <span class="lt-rt-sub">' + open.length + ' open</span></button>' +
+      var head = '<div class="lt-proj-h"><button class="lt-proj-name" onclick="LT.toggleSec(\'' + sid + '\',false)"><span class="lt-coll-arrow">' + (isOpen ? "▾" : "▸") + '</span>' + esc(p.name) + ' <span class="lt-rt-sub">' + open.length + ' open</span></button>' +
         '<button class="lt-rt-btn" onclick="LT.openProject(' + p.id + ')">Edit</button></div>';
-      var body = isOpen ? ((open.map(function(x){ return trow(x, pk, mvp(x)); }).join("") + done.map(function(x){ return trow(x, pk, ""); }).join("")) || '<div class="lt-empty" style="padding:6px 0">No tasks yet</div>') : "";
-      return '<div class="lt-proj">' + head + body + '</div>';
+      var body = isOpen ? ((open.map(function(x, i){ return trow(x, pk, mvp(x), false, { pid: p.id, rank: i + 1 }); }).join("") + done.map(function(x){ return trow(x, pk, ""); }).join("")) || '<div class="lt-empty" style="padding:6px 0">No tasks yet</div>') : "";
+      return '<div class="lt-proj" data-pid="' + p.id + '">' + head + body + '</div>';
     }).join("");
     var pins = "";
     if (home) {
@@ -2539,7 +2674,7 @@
     return '<main><div class="lt-panel lt-tk-cap" style="margin-top:12px"><div class="lt-panel-body">' + capRow(kind, home ? "Capture for home..." : "Capture for work...") + '</div></div>' +
       panelSec("Inbox", inboxItems.length ? inboxItems.length + " to sort" : "clear ✓", inboxBody, "lt-tk-inbox" + (inboxItems.length ? " lt-alert" : "")) +
       review +
-      panelSec("Projects", active.length + " active · " + openTotal + " open", pins + (pj || '<div class="lt-empty">No active projects yet. Add one at the bottom of this screen.</div>'), "lt-tk-proj") +
+      panelSec("Projects", active.length + " active · " + openTotal + " open", pins + (active.length > 1 ? '<div class="lt-chips" style="margin:2px 0 8px"><button class="lt-rt-btn" onclick="LT.projAll(' + (home ? "true" : "false") + ',true)">Expand all</button><button class="lt-rt-btn" onclick="LT.projAll(' + (home ? "true" : "false") + ',false)">Collapse all</button></div>' : "") + (pj || '<div class="lt-empty">No active projects yet. Add one at the bottom of this screen.</div>'), "lt-tk-proj") +
       panelSec("Scheduled", fUpcoming().filter(function(f){ return f.kind === kind; }).length, scheduledBody(kind), "lt-tk-sched") +
       (hold.length ? collSec(home ? "hhold" : "hold", "On hold", hold.length, function(){ return plist(hold); }, false) : "") +
       (arch.length ? collSec(home ? "harch" : "arch", "Archived", arch.length, function(){ return plist(arch); }, false) : "") +
@@ -2585,6 +2720,9 @@
     if (!p) return '<main><div class="lt-empty">Project not found.</div></main>';
     var open = p.tasks.filter(function(t){ return !t.done; }), done = p.tasks.filter(function(t){ return t.done; }), kind = "p:" + p.id;
     function wait(t){ return '<button class="lt-task-later' + (t.waiting ? " on" : "") + '" onclick="LT.pWaiting(' + t.id + ')">' + (t.waiting ? "Waiting" : "Wait") + '</button>' + '<button class="lt-task-edit" onclick="LT.scheduleTask(\'p\',' + p.id + ',' + t.id + ')" aria-label="Schedule">📅</button>'; }
+    var sibs = (isHomeProj(p.id) ? state.hprojects : state.projects).filter(function(x){ return (x.status || "active") === "active"; });
+    var wait0 = wait;
+    wait = function(t){ return wait0(t) + (sibs.length > 1 ? '<select class="lt-mv" onchange="LT.moveFromProj(' + p.id + ',' + t.id + ',this.value)"><option value="">Move…</option><option value="inbox">Back to inbox</option>' + pOpts(sibs, p.id) + '</select>' : ''); };
     var stat = PSTAT.map(function(s){ return '<option value="' + s[0] + '"' + ((p.status || "active") === s[0] ? " selected" : "") + '>' + s[1] + '</option>'; }).join("");
     return '<main><div class="lt-panel" style="margin-top:12px"><div class="lt-panel-body">' +
       '<div class="lt-field"><label>Project name</label><input value="' + escA(p.name) + '" maxlength="120" onchange="LT.projSet(\'name\',this.value)"></div>' +
@@ -2592,7 +2730,7 @@
       '<div class="lt-field" style="margin-top:10px"><label>Status</label><select onchange="LT.projSet(\'status\',this.value)">' + stat + '</select></div></div></div>' +
       '<div class="lt-panel"><div class="lt-panel-head"><h2>Tasks</h2><span class="lt-tag">' + open.length + ' open</span></div><div class="lt-panel-body">' +
         '<div class="lt-food-form" style="margin-bottom:12px"><input id="lt-ptask" maxlength="200" placeholder="Add a task..." onkeydown="if(event.key===\'Enter\'){LT.pTaskAdd()}"><button class="lt-btn-sm" onclick="LT.pTaskAdd()">+ Add</button></div>' +
-        (open.map(function(t){ return trow(t, kind, wait(t)); }).join("") || '<div class="lt-empty">No open tasks</div>') +
+        (open.map(function(t, i){ return trow(t, kind, wait(t), false, { pid: p.id, rank: i + 1 }); }).join("") || '<div class="lt-empty">No open tasks</div>') +
         (done.length ? '<div class="lt-grp-title">Done</div>' + done.map(function(t){ return trow(t, kind, ""); }).join("") + '<button class="lt-export-btn" style="margin-top:12px" onclick="LT.pClearDone()">Clear completed</button>' : '') +
       '</div></div>' +
       '<button class="lt-export-btn" style="color:var(--rust);margin-bottom:12px" onclick="LT.projDelete()">Delete this project</button>' +
@@ -2690,7 +2828,7 @@
     var up = fUpcoming();
     var rows = up.map(function(f){
       var where = f.kind === "work" ? "Work" : (f.bucket === "atwork" ? "Home, at work" : "Home, at home");
-      return '<div class="lt-task-row"><span class="lt-task-text" onclick="LT.futureEdit(' + f.id + ')">' + esc(f.text) + ' <span class="lt-rt-sub">' + fLabel(f.due) + (f.time ? " " + f.time : "") + ' · ' + where + '</span></span>' +
+      return '<div class="lt-task-row"><span class="lt-task-text" onclick="LT.futureEdit(' + f.id + ')">' + esc(f.text) + ' <span class="lt-rt-sub">' + fLabel(f.due) + (f.time ? " " + f.time : "") + ' · ' + where + (f.rep ? ' · \u21BB ' + repName(f.rep) : '') + '</span></span>' +
           '<button class="lt-task-del" onclick="LT.futureDel(' + f.id + ')" aria-label="Delete">✕</button></div>';
     }).join("");
     return '<main><div class="lt-panel" style="margin-top:12px"><div class="lt-panel-head"><h2>' + (state.fedit ? 'Change date or time' : (state.fsrc ? 'Schedule this task' : 'New future task')) + '</h2></div><div class="lt-panel-body">' +
@@ -2701,6 +2839,7 @@
       '<div class="lt-set-row"><label>Date (MMDD)</label><input id="lt-f-date" class="lt-t4" inputmode="numeric" maxlength="4" placeholder="1130" value="' + escA(dtxt) + '" oninput="LT.fDateInput(this)"></div>' +
       '<div class="lt-rt-sub" id="lt-f-dprev" style="margin:-4px 2px 8px;text-align:right;font-weight:700">' + esc(datePreview(dtxt)) + '</div>' +
       '<div class="lt-set-row"><label>Time (4 digits, optional)</label><input id="lt-f-time" class="lt-t4" inputmode="numeric" maxlength="4" placeholder="0900" value="' + escA(d.time || "") + '" oninput="this.value=this.value.replace(/[^0-9]/g,\'\').slice(0,4)"></div>' +
+      '<div class="lt-set-row"><label>Repeat</label><select id="lt-f-rep">' + REPS.map(function(o){ return '<option value="' + o[0] + '"' + ((d.rep || "") === o[0] ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") + '</select></div>' +
       '<button class="lt-add-btn" style="margin-top:12px" onclick="LT.futureAdd()">' + (state.fedit ? 'Save changes' : (state.fsrc ? 'Schedule it' : 'Add future task')) + '</button>' +
       ((state.fedit || state.fsrc) ? '<button class="lt-export-btn" style="margin-top:8px" onclick="LT.futureCancel()">Cancel</button>' : '') + '<div class="lt-save-msg" id="lt-f-msg"></div></div></div>' +
       '<div class="lt-panel"><div class="lt-panel-head"><h2>Scheduled</h2><span class="lt-tag">' + up.length + '</span></div><div class="lt-panel-body">' +
@@ -3044,7 +3183,7 @@
       var f, keepPts = 0, keepDone = false;
       if (state.fedit) {
         f = state.f.filter(function(x){ return x.id === state.fedit; })[0];
-        if (f) { state.h = state.h.filter(function(x){ return x.fid !== f.id; }); saveH(); }
+        if (f) { var oh = state.h.filter(function(x){ return x.fid === f.id; })[0]; if (oh) { delete f.notes; delete f.subs; carry(oh, f); } state.h = state.h.filter(function(x){ return x.fid !== f.id; }); saveH(); }
         if (f && f.kind === "work") {
           var opl = planOf(f.due), old = opl.items.filter(function(i){ return i.fid === f.id; })[0];
           if (old) { keepPts = +old.pts || 0; keepDone = !!old.done; }
@@ -3053,7 +3192,7 @@
         }
       }
       if (!f) { f = { id: uid(), done: false }; state.f.push(f); }
-      f.text = text; f.kind = kind; f.bucket = bucket; f.due = date; f.time = time; f.activated = false; f.rolled = false;
+      f.text = text; f.kind = kind; f.bucket = bucket; f.due = date; f.time = time; f.activated = false; f.rolled = false; if (d.rep) f.rep = d.rep; else delete f.rep; delete f.nextId;
       if (kind === "work") {
         var pl = planOf(date);
         pl.items.push({ id: uid(), pid: null, tid: null, text: text, proj: "Scheduled", pts: keepPts, done: keepDone, fid: f.id, ftime: time, fdate: date });
@@ -3062,6 +3201,7 @@
       f.done = (kind === "work") ? keepDone : false;
       if (state.fsrc) {
         var sr = state.fsrc;
+        if (sr.extra) carry(sr.extra, f);
         if (sr.t === "p") { var sp = projById(sr.a); if (sp) { sp.tasks = sp.tasks.filter(function(y){ return y.id !== sr.b; }); saveProj(); } }
         else if (sr.t === "home") { state.h = state.h.filter(function(y){ return y.id !== sr.a; }); saveH(); }
         else if (sr.t === "wi") { state.wi = state.wi.filter(function(y){ return y.id !== sr.a; }); saveWI(); }
@@ -3080,19 +3220,19 @@
       try { window.scrollTo(0, 0); } catch(e){}
     },
     scheduleTask: function(kind, a, b){
-      var text = "", fk = "home", fb = "athome", label = "";
+      var text = "", fk = "home", fb = "athome", label = "", srcObj = {};
       if (kind === "p") {
         var p = projById(a), x = p && p.tasks.filter(function(y){ return y.id === b; })[0]; if (!x) return;
-        text = x.text; fk = isHomeProj(a) ? "home" : "work"; label = p.name;
+        text = x.text; srcObj = x; fk = isHomeProj(a) ? "home" : "work"; label = p.name;
       } else if (kind === "home") {
         var h = state.h.filter(function(y){ return y.id === a; })[0]; if (!h) return;
-        text = h.text; fk = "home"; if (h.bucket === "atwork" || h.bucket === "athome") fb = h.bucket;
+        text = h.text; srcObj = h; fk = "home"; if (h.bucket === "atwork" || h.bucket === "athome") fb = h.bucket;
         label = h.bucket === "atwork" ? "Today at Work" : (h.bucket === "athome" ? "Today at Home" : "the inbox");
       } else {
         var w = state.wi.filter(function(y){ return y.id === a; })[0]; if (!w) return;
-        text = w.text; fk = "work"; label = "the Work inbox";
+        text = w.text; srcObj = w; fk = "work"; label = "the Work inbox";
       }
-      state.fsrc = { t: kind, a: a, b: b, label: label };
+      state.fsrc = { t: kind, a: a, b: b, label: label, extra: carry(srcObj, {}) };
       state.fk = fk; state.fb = fb; state.fedit = null;
       state.fdraft = { text: text, date: shiftKey(realToday(), 1), time: "" };
       state.fback = state.tab; state.returnTo = { screen: "future", to: state.tab };
@@ -3104,7 +3244,7 @@
       if (state.tab !== "future") { state.fback = state.tab; state.returnTo = { screen: "future", to: state.tab }; state.tab = "future"; }
       state.fsrc = null;
       state.fedit = id; state.fk = f.kind; state.fb = f.bucket || "athome";
-      state.fdraft = { text: f.text, date: f.due, time: to4(f.time) };
+      state.fdraft = { text: f.text, date: f.due, time: to4(f.time), rep: f.rep || "" };
       render();
       var m = document.querySelector("#lt-root main"); if (m) m.scrollTop = 0;
       try { window.scrollTo(0, 0); } catch(e){}
@@ -3132,7 +3272,7 @@
       uiDialog("New home project name", { input: true, ok: "Create", placeholder: "Project name", onCancel: render, onOk: function(nm){
         nm = String(nm || "").trim();
         if (!nm) { render(); return; }
-        state.hprojects.push({ id: uid(), name: nm, outcome: "", status: "active", tasks: [{ id: uid(), text: t0.text, done: false }] });
+        state.hprojects.push({ id: uid(), name: nm, outcome: "", status: "active", tasks: [carry(t0, { id: uid(), text: t0.text, done: false })] });
         state.h = state.h.filter(function(x){ return x.id !== id; });
         saveH(); saveProj(); render();
       } });
@@ -3147,13 +3287,13 @@
       var home = isHomeProj(pid);
       if (/^\d+$/.test(String(dest))) {
         var tp = projById(+dest); if (!tp) return;
-        tp.tasks.push({ id: uid(), text: x.text, done: !!x.done });
+        tp.tasks.push(carry(x, { id: uid(), text: x.text, done: !!x.done }));
       } else if (home) {
-        var nt = { id: uid(), text: x.text, bucket: dest, done: false };
+        var nt = carry(x, { id: uid(), text: x.text, bucket: dest, done: false });
         if (dest === "atwork" || dest === "athome") nt.bDate = realToday();
         state.h.push(nt); saveH();
       } else if (dest === "inbox") {
-        state.wi.push({ id: uid(), text: x.text }); saveWI();
+        state.wi.push(carry(x, { id: uid(), text: x.text })); saveWI();
       } else { return; }
       p.tasks = p.tasks.filter(function(y){ return y.id !== tid; });
       saveProj(); render();
@@ -3406,6 +3546,7 @@
         pl.items.forEach(function(i){ if (i.pid === pid && i.tid === id) { i.done = t.done; ch = true; } });
         if (ch) savePlan(realToday(), pl);
       }
+      if (t.fid) repHook(t.fid, t.done, t);
       saveList(kind); render();
     },
     tDel: function(kind, id){
@@ -3420,7 +3561,7 @@
       if (/^\d+$/.test(String(b))) {
         var tp = projById(+b), t0 = state.h.filter(function(x){ return x.id === id; })[0];
         if (!tp || !t0) return;
-        tp.tasks.push({ id: uid(), text: t0.text, done: false });
+        tp.tasks.push(carry(t0, { id: uid(), text: t0.text, done: false }));
         state.h = state.h.filter(function(x){ return x.id !== id; });
         saveH(); saveProj(); render(); return;
       }
@@ -3449,7 +3590,7 @@
       var p;
       if (val === "__plan") {
         var ck = dateKey(state.dateObj), pl0 = planOf(ck);
-        pl0.items.push({ id: uid(), pid: null, tid: null, text: t.text, proj: "", pts: 0, done: false });
+        pl0.items.push(carry(t, { id: uid(), pid: null, tid: null, text: t.text, proj: "", pts: 0, done: false }));
         savePlan(ck, pl0);
         state.wi = state.wi.filter(function(x){ return x.id !== id; });
         saveWI(); render(); return;
@@ -3458,7 +3599,7 @@
         uiDialog("New project name", { input: true, ok: "Create", placeholder: "Project name", onCancel: render, onOk: function(nm){
           nm = String(nm || "").trim();
           if (!nm) { render(); return; }
-          var np = { id: uid(), name: nm, outcome: "", status: "active", tasks: [{ id: uid(), text: t.text, done: false }] };
+          var np = { id: uid(), name: nm, outcome: "", status: "active", tasks: [carry(t, { id: uid(), text: t.text, done: false })] };
           state.projects.push(np);
           state.wi = state.wi.filter(function(x){ return x.id !== id; });
           saveProj(); saveWI(); render();
@@ -3466,7 +3607,7 @@
         return;
       } else { p = projById(+val); }
       if (!p) { render(); return; }
-      p.tasks.push({ id: uid(), text: t.text, done: false });
+      p.tasks.push(carry(t, { id: uid(), text: t.text, done: false }));
       state.wi = state.wi.filter(function(x){ return x.id !== id; });
       saveProj(); saveWI(); render();
     },
@@ -3535,7 +3676,7 @@
       pl.items.forEach(function(i){
         if (i.id !== id) return;
         i.done = !i.done;
-        if (i.fid) { state.f.forEach(function(f){ if (f.id === i.fid) f.done = i.done; }); saveF(); }
+        if (i.fid) { state.f.forEach(function(f){ if (f.id === i.fid) f.done = i.done; }); saveF(); repHook(i.fid, i.done, i); }
         if (i.pid) { var p = projById(i.pid); if (p) p.tasks.forEach(function(t){ if (t.id === i.tid) t.done = i.done; }); saveProj(); }
       });
       savePlan(date, pl); render();
@@ -3555,6 +3696,99 @@
       var key = dateKey(state.dateObj), p = planOf(key), wd = keyDate(key).getDay(), def = wd >= 1 && wd <= 5;
       if (wantOn === def) delete p.off; else p.off = !wantOn;
       savePlan(key, p); render();
+    },
+    detToggle: function(kind, id){ state.det = state.det || {}; var k = kind + "|" + id; if (state.det[k]) delete state.det[k]; else state.det[k] = 1; render(); },
+    subAdd: function(kind, id){
+      var t = findTask(kind, id); if (!t) return;
+      var el = document.getElementById("lt-sub-add-" + detId(kind, id)), v = el ? String(el.value || "").trim() : "";
+      if (!v) return;
+      t.subs = t.subs || []; t.subs.push({ id: uid(), text: v, done: false });
+      saveList(kind); render();
+      var n = document.getElementById("lt-sub-add-" + detId(kind, id)); if (n) { try { n.focus(); } catch(e){} }
+    },
+    subToggle: function(kind, id, sid){ var t = findTask(kind, id); if (!t) return; (t.subs || []).forEach(function(x){ if (x.id === sid) x.done = !x.done; }); saveList(kind); render(); },
+    subDel: function(kind, id, sid){ var t = findTask(kind, id); if (!t) return; t.subs = (t.subs || []).filter(function(x){ return x.id !== sid; }); saveList(kind); render(); },
+    subEdit: function(kind, id, sid){
+      state.subEdit = detId(kind, id) + "_" + sid; render();
+      var e = document.getElementById("lt-sub-edit"); if (e) { try { e.focus(); var n = e.value.length; e.setSelectionRange(n, n); } catch(x){} }
+    },
+    subSave: function(kind, id, sid, v){
+      var t = findTask(kind, id); v = String(v || "").trim();
+      if (t && v) (t.subs || []).forEach(function(x){ if (x.id === sid) x.text = v; });
+      state.subEdit = null; if (t) saveList(kind); render();
+    },
+    notesSet: function(kind, id, v){ var t = findTask(kind, id); if (!t) return; if (String(v).trim()) t.notes = v; else delete t.notes; saveList(kind); },
+    projMove: function(pid, tid, idx){
+      var p = projById(pid); if (!p) return;
+      var x = p.tasks.filter(function(y){ return y.id === tid; })[0]; if (!x) return;
+      p.tasks = p.tasks.filter(function(y){ return y.id !== tid; });
+      var others = p.tasks.filter(function(y){ return !y.done; });
+      if (idx >= others.length) { var last = others[others.length - 1], li = last ? p.tasks.indexOf(last) + 1 : 0; p.tasks.splice(li, 0, x); }
+      else p.tasks.splice(p.tasks.indexOf(others[Math.max(0, idx)]), 0, x);
+      saveProj(); render();
+    },
+    rankPrompt: function(pid, tid){
+      var p = projById(pid); if (!p) return;
+      var open = p.tasks.filter(function(y){ return !y.done; }), cur = 0;
+      open.forEach(function(y, i){ if (y.id === tid) cur = i + 1; });
+      uiDialog("Move to position (1 to " + open.length + "). Now at #" + cur + ".", { input: true, numeric: true, ok: "Move", placeholder: "e.g. 3", onOk: function(v){
+        var n = parseInt(String(v || "").replace(/[^0-9]/g, ""), 10);
+        if (!n || n < 1) return;
+        LT.projMove(pid, tid, Math.min(n, open.length) - 1);
+      } });
+    },
+    searchSet: function(v){ state.sq = v; var e = document.getElementById("lt-search-res"); if (e) e.innerHTML = searchResultsHtml(); },
+    searchDone: function(on){ state.sdone = !!on; var e = document.getElementById("lt-search-res"); if (e) e.innerHTML = searchResultsHtml(); },
+    searchGo: function(code){
+      var a = String(code).split("|");
+      if (a[0] === "p") { LT.openProject(+a[1]); }
+      else if (a[0] === "h") { if (a[1] === "inbox") LT.goTo("hinbox"); else if (a[1] === "atwork" || a[1] === "athome") LT.openHTab(a[1]); else LT.goTo("tasks"); }
+      else if (a[0] === "wi") LT.goTo("worktasks");
+      else if (a[0] === "f") LT.goTo("future");
+    },
+    importTasks: function(file){
+      if (!file) return;
+      var rd = new FileReader();
+      rd.onload = function(e){
+        var msg = document.getElementById("lt-backup-msg");
+        try {
+          var data = JSON.parse(e.target.result), added = 0, skipped = 0;
+          function mk(t, extra){
+            var o = { id: uid(), text: String(t.text || "").trim(), done: false };
+            if (t.notes) o.notes = String(t.notes);
+            if (t.subs && t.subs.length) o.subs = t.subs.map(function(x){ return { id: uid(), text: String(x), done: false }; });
+            for (var k in (extra || {})) o[k] = extra[k];
+            return o;
+          }
+          var have = {};
+          state.h.forEach(function(x){ if (x.bucket === "inbox") have["i|" + x.text.toLowerCase()] = 1; });
+          (data.inbox || []).forEach(function(t){
+            if (!t || !String(t.text || "").trim()) return;
+            if (have["i|" + String(t.text).trim().toLowerCase()]) { skipped++; return; }
+            state.h.push(mk(t, { bucket: "inbox" })); added++;
+          });
+          (data.projects || []).forEach(function(pj){
+            if (!pj || !pj.name) return;
+            var nm = String(pj.name).trim().toLowerCase();
+            var p = state.hprojects.filter(function(x){ return String(x.name).trim().toLowerCase() === nm; })[0];
+            if (!p) { p = { id: uid(), name: String(pj.name).trim(), outcome: "", status: "active", tasks: [] }; state.hprojects.push(p); }
+            var seen = {}; p.tasks.forEach(function(x){ seen[x.text.toLowerCase()] = 1; });
+            (pj.tasks || []).forEach(function(t){
+              if (!t || !String(t.text || "").trim()) return;
+              if (seen[String(t.text).trim().toLowerCase()]) { skipped++; return; }
+              p.tasks.push(mk(t)); added++;
+            });
+          });
+          saveH(); saveProj(); render();
+          msg = document.getElementById("lt-backup-msg");
+          if (msg) msg.textContent = "Added " + added + " tasks" + (skipped ? " (" + skipped + " already there, skipped)." : ".");
+        } catch(err){ if (msg) msg.textContent = "Could not read that file."; }
+      };
+      rd.readAsText(file);
+    },
+    projAll: function(home, open){
+      (home ? state.hprojects : state.projects).forEach(function(p){ if ((p.status || "active") === "active") state.sec[(home ? "hp" : "pj") + p.id] = !!open; });
+      render();
     },
     setFold: function(id, open){ state.fold = state.fold || {}; state.fold[id] = !!open; },
     setWeekendToday: function(wk){
@@ -4113,6 +4347,76 @@
   root.addEventListener("scroll", function(e){ var c = e.target; if (c && c.classList && c.classList.contains("lt-col")) memo[sig(null, c.getAttribute("data-ci"))] = c.scrollTop; }, true);
   if (Q.addEventListener) Q.addEventListener("change", layout); else if (Q.addListener) Q.addListener(layout);
   layout();
+})();
+</script>
+<script>
+/* Drag a task by its number pill to reorder; tap the pill to type a position. Auto-scrolls near the screen edges. */
+(function(){
+  var st = null, raf = 0;
+  function scroller(el){
+    var e = el.parentElement;
+    while (e) { var o = getComputedStyle(e).overflowY; if ((o === "auto" || o === "scroll") && e.scrollHeight > e.clientHeight + 2) return e; e = e.parentElement; }
+    return null;
+  }
+  function sy(sc){ return sc ? sc.scrollTop : (window.pageYOffset || 0); }
+  function clear(){ if (!st) return; st.rows.forEach(function(r){ r.classList.remove("lt-drop-before", "lt-drop-after"); }); }
+  function update(){
+    if (!st || !st.moved) return;
+    var dy = st.cy - st.y0 + (sy(st.sc) - st.s0);
+    st.row.style.transform = "translateY(" + dy + "px)";
+    var c = st.centers[st.idx] + dy, t = 0;
+    st.rows.forEach(function(r, i){ if (i !== st.idx && st.centers[i] < c) t++; });
+    st.target = t; clear();
+    var el = document.elementFromPoint(st.cx, st.cy), ov = el && el.closest ? el.closest(".lt-proj[data-pid]") : null;
+    [].forEach.call(document.querySelectorAll(".lt-proj.lt-drop-proj"), function(x){ x.classList.remove("lt-drop-proj"); });
+    st.dest = (ov && +ov.getAttribute("data-pid") !== st.pid) ? +ov.getAttribute("data-pid") : null;
+    if (st.dest) { ov.classList.add("lt-drop-proj"); return; }
+    var others = st.rows.filter(function(r, i){ return i !== st.idx; });
+    if (t < others.length) others[t].classList.add("lt-drop-before"); else if (others.length) others[others.length - 1].classList.add("lt-drop-after");
+  }
+  function loop(){
+    if (!st || !st.moved) return;
+    var top = 0, bot = window.innerHeight;
+    if (st.sc) { var b = st.sc.getBoundingClientRect(); top = b.top; bot = b.bottom; }
+    var d = 0;
+    if (st.cy < top + 80) d = -Math.ceil((top + 80 - st.cy) / 5); else if (st.cy > bot - 140) d = Math.ceil((st.cy - (bot - 140)) / 5);
+    d = Math.max(-24, Math.min(24, d));
+    if (d) { if (st.sc) st.sc.scrollTop += d; else window.scrollBy(0, d); }
+    update();
+    raf = requestAnimationFrame(loop);
+  }
+  function begin(){
+    st.rows = [].slice.call(st.cont.children).filter(function(r){ return r.hasAttribute && r.hasAttribute("data-rk"); });
+    st.idx = st.rows.indexOf(st.row); st.s0 = sy(st.sc);
+    st.centers = st.rows.map(function(r){ var b = r.getBoundingClientRect(); return b.top + b.height / 2 + sy(st.sc); });
+    st.row.classList.add("lt-dragging"); st.moved = true; st.target = st.idx;
+    raf = requestAnimationFrame(loop);
+  }
+  function end(commit){
+    if (!st) return;
+    var s = st; st = null; cancelAnimationFrame(raf);
+    s.rows && s.rows.forEach(function(r){ r.classList.remove("lt-drop-before", "lt-drop-after"); });
+    s.row.classList.remove("lt-dragging"); s.row.style.transform = "";
+    [].forEach.call(document.querySelectorAll(".lt-proj.lt-drop-proj"), function(x){ x.classList.remove("lt-drop-proj"); });
+    if (!commit) return;
+    if (s.moved && s.dest) { window.LT.moveFromProj(s.pid, s.tid, s.dest); return; }
+    if (s.moved) { if (s.target !== s.idx) window.LT.projMove(s.pid, s.tid, s.target); }
+    else window.LT.rankPrompt(s.pid, s.tid);
+  }
+  document.addEventListener("pointerdown", function(e){
+    var h = e.target.closest && e.target.closest(".lt-rank"); if (!h) return;
+    var row = h.closest(".lt-task-row"); if (!row) return;
+    st = { h: h, row: row, cont: row.parentElement, pid: +h.getAttribute("data-pid"), tid: +h.getAttribute("data-tid"), y0: e.clientY, cy: e.clientY, cx: e.clientX, moved: false, sc: scroller(row), rows: [] };
+    try { h.setPointerCapture(e.pointerId); } catch(x){}
+  });
+  document.addEventListener("pointermove", function(e){
+    if (!st) return;
+    st.cy = e.clientY; st.cx = e.clientX;
+    if (!st.moved && Math.abs(st.cy - st.y0) > 8) begin();
+    if (st.moved) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("pointerup", function(){ end(true); });
+  document.addEventListener("pointercancel", function(){ end(false); });
 })();
 </script>
 </body>
