@@ -1964,7 +1964,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 7, 12:55 PM";
+  var APP_BUILD = "Dec 7, 1:10 PM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2090,8 +2090,8 @@
      PHASE 2: capture boxes, inboxes, Home task buckets, Work Projects,
      Work daily plan (70 pts + two 15-pt reviews), Missed Tasks
      =================================================================== */
-  var ALERT_DEFAULTS = { vmorn:"09:00", verse:"19:00", wk_meallist:"19:00", wk_shopping:"16:00", wk_mealprep:"10:00", wk_export:"09:00", wk_church:"08:00", wkstart:"07:00", wkend:"16:30", wehome:"05:00", wake:"06:00", mv:"06:00", apollo:"06:00", w1:"06:00", w2:"08:00", w3:"10:00", w4:"14:00", s1:"09:00", s2:"16:00", meds:"13:00", nap:"13:00", mind:"19:00" };
-  var ALERT_FIELDS = [["wkstart","Work view starts"],["wkend","Work view ends"],["wehome","Weekend: home tasks start"],["wake","Wake up details by"],["mv","Squat and stretch start (1 min per hour)"],["apollo","Feed Apollo by"],["w1","Water: 1 bottle by"],["w2","Water: 2 bottles by"],["w3","Water: 3 bottles by"],["w4","Water: 4 bottles by"],["s1","Smoothie 1 by"],["s2","Smoothie 2 by"],["meds","Medications by"],["nap","Nap by"],["mind","Mind items by"],["vmorn","Morning verse review by"],["verse","Daytime verse reviews by"],["wk_meallist","Weekly: meal list (Thu) by"],["wk_shopping","Weekly: food shopping (Fri) by"],["wk_mealprep","Weekly: meal prep (Sat) by"],["wk_export","Weekly: data export (Sat) by"],["wk_church","Weekly: church and worship (Sun) by"]];
+  var ALERT_DEFAULTS = { vmorn:"09:00", verse:"19:00", wk_meallist:"19:00", wk_shopping:"16:00", wk_mealprep:"10:00", wk_export:"09:00", wk_church:"08:00", wkstart:"07:00", wkend:"16:30", wehome:"05:00", wake:"06:00", mv:"06:00", apollo:"06:00", w1:"06:00", w2:"08:00", w3:"10:00", w4:"14:00", s1:"09:00", s2:"16:00", medsWk:"12:00", medsWe:"06:00", nap:"13:00", mind:"19:00" };
+  var ALERT_FIELDS = [["wkstart","Work view starts"],["wkend","Work view ends"],["wehome","Weekend: home tasks start"],["wake","Wake up details by"],["mv","Squat and stretch start (1 min per hour)"],["apollo","Feed Apollo by"],["w1","Water: 1 bottle by"],["w2","Water: 2 bottles by"],["w3","Water: 3 bottles by"],["w4","Water: 4 bottles by"],["s1","Smoothie 1 by"],["s2","Smoothie 2 by"],["medsWk","Medications by (Mon–Fri)"],["medsWe","Medications by (Sat–Sun)"],["nap","Nap by"],["mind","Mind items by"],["vmorn","Morning verse review by"],["verse","Daytime verse reviews by"],["wk_meallist","Weekly: meal list (Thu) by"],["wk_shopping","Weekly: food shopping (Fri) by"],["wk_mealprep","Weekly: meal prep (Sat) by"],["wk_export","Weekly: data export (Sat) by"],["wk_church","Weekly: church and worship (Sun) by"]];
   var BUCKETS = [["atwork","At work"],["athome","At home"],["weekend","Weekend"],["someday","Someday"]];
   var WORK_PTS = 90;
 
@@ -2532,7 +2532,8 @@
     var sm = ["smoothie_0800","smoothie_1100","smoothie_1500"].filter(function(k){ return c[k]; }).length, lastS = null;
     [["s1",1],["s2",2]].forEach(function(cp){ if (now >= due(cp[0])) lastS = cp; });
     if (lastS && sm < lastS[1]) out.push({ k: "smoothie:" + lastS[0], t: due(lastS[0]), label: "Smoothies: " + sm + " of " + lastS[1], sub: "due " + A[lastS[0]], btn: "+1", call: "LT.addSmoothie()" });
-    if (now >= due("meds") && !c.medications) out.push({ k: "meds", t: due("meds"), label: "Take medications", sub: "due " + A.meds, btn: "Done", call: "LT.toggleWorkout('medications')" });
+    var medsK = (state.dateObj.getDay() === 0 || state.dateObj.getDay() === 6) ? "medsWe" : "medsWk";
+    if (now >= due(medsK) && !c.medications) out.push({ k: "meds", t: due(medsK), label: "Take medications", sub: "due " + A[medsK], btn: "Done", call: "LT.toggleWorkout('medications')" });
     if (now >= due("nap") && !(+day.nap.minutes > 0)) out.push({ k: "nap", t: due("nap"), label: "Take a nap", sub: "due " + A.nap, btn: "Log ›", call: "LT.goTo('midday')" });
     if (now >= due("mind")) {
       [["asl","10 Minutes of ASL","LT.toggleWorkout('asl')","Done"],["journal","Journaling","LT.toggleWorkout('journal')","Done"],["email","Personal email: zero unread","LT.toggleWorkout('emailzero')","Done"],
