@@ -144,10 +144,10 @@
   #lt-root .lt-edit-block .lt-edit-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   #lt-root .lt-edit-block .lt-edit-btns button, #lt-root .lt-edit-block .lt-edit-btns select, #lt-root .lt-edit-block .lt-edit-btns select.lt-mv {
     width: 100% !important; max-width: none !important; height: 46px; box-sizing: border-box; margin: 0 !important; padding: 0 12px !important;
-    background: #1f6fe5 !important; color: #ffffff !important; border: none !important; border-radius: 10px !important;
+    background: #1f6fe5 !important; color: #000000 !important; border: none !important; border-radius: 10px !important;
     font-size: 15px !important; font-weight: 800 !important; letter-spacing: 0.02em; text-transform: none !important; text-align: center; text-align-last: center; }
   #lt-root .lt-edit-block .lt-edit-btns select, #lt-root .lt-edit-block .lt-edit-btns select.lt-mv { -webkit-appearance: none !important; appearance: none !important; padding-right: 26px !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 12px center !important; }
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 12px center !important; }
   #lt-root .lt-edit-block .lt-edit-btns select option { background: #ffffff; color: #1c1b19; }
   #lt-root .lt-task-row[data-rk] { flex-wrap: wrap; row-gap: 6px; }
   #lt-root .lt-task-row.lt-ibx-row[data-rk] { flex-wrap: nowrap; }
@@ -200,14 +200,15 @@
   #lt-root .lt-open-h h2 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin: 0; font-weight: 800; }
   #lt-root .lt-open-h .lt-hero-sub { margin: 0; }
   #lt-root .lt-task-row input.lt-pts-in { width: 54px; flex: none; padding: 6px 4px; text-align: center; }
+  #lt-root .lt-add-btn, #lt-root .lt-btn-sm, #lt-root .lt-chip-rt.on, #lt-root .lt-seg button.on, #lt-root .lt-cap-row button:not(.lt-cap-tasks), #lt-root .lt-revchip.on, #lt-root .lt-tasks-home.work .lt-chip-rt.on, #lt-root .lt-chip-rt.vs.on, #lt-root .lt-tk-inbox.lt-alert .lt-panel-head .lt-tag, #lt-root .lt-proj-hd.has .lt-tag { color: #000 !important; }
   #lt-root .lt-addrow { display: flex; justify-content: flex-end; gap: 8px; margin: -2px 0 6px; }
   #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 8px; flex-wrap: nowrap; }
   #lt-root .lt-open-1 h2 { white-space: nowrap; flex: none; font-size: 11px; letter-spacing: 0.06em; }
   #lt-root .lt-open-1 .lt-seeall { margin-left: auto; white-space: nowrap; flex: none; font-size: 11px; }
   #lt-root .lt-revchip { flex: none; white-space: nowrap; padding: 4px 9px; font-size: 11px; min-height: 0; margin: 0; }
-  #lt-root .lt-revchip.on { background: var(--teal); border-color: var(--teal); color: #fff; }
-  #lt-root .lt-tasks-home.p-mind .lt-revchip.on { background: var(--violet); border-color: var(--violet); color: #fff; }
-  #lt-root .lt-tasks-home.work .lt-revchip.on { background: var(--slate); border-color: var(--slate); color: #fff; }
+  #lt-root .lt-revchip.on { background: var(--teal); border-color: var(--teal); color: #000; }
+  #lt-root .lt-tasks-home.p-mind .lt-revchip.on { background: var(--violet); border-color: var(--violet); color: #000 !important; }
+  #lt-root .lt-tasks-home.work .lt-revchip.on { background: var(--slate); border-color: var(--slate); color: #000 !important; }
   #lt-root .lt-warn-in { margin: 0; font-size: 11px; font-weight: 700; flex: none; white-space: nowrap; }
   #lt-root .lt-open-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--hair); border-radius: 8px; padding: 10px; margin-bottom: 6px; color: var(--text); font-size: 13px; }
   #lt-root .lt-open-row:active { background: var(--panel-2); }
@@ -410,7 +411,7 @@
   #lt-root .lt-coll-arrow { width: 14px; color: var(--dim); font-size: 14px; }
   #lt-root .lt-panel.lt-alert .lt-tag { color: var(--deepred); font-weight: 800; }
   #lt-root .lt-tk-inbox .lt-panel-head .lt-tag { font-size: 24px; font-weight: 800; line-height: 1; padding: 8px 16px; border-radius: 999px; background: var(--panel-2); color: var(--dim); }
-  #lt-root .lt-tk-inbox.lt-alert .lt-panel-head .lt-tag { background: #d0352b; color: #ffffff; }
+  #lt-root .lt-tk-inbox.lt-alert .lt-panel-head .lt-tag { background: #d0352b; color: #000000; }
   #lt-root .lt-tk-inbox .lt-panel-head h2 { font-size: 16px; }
   #lt-root .lt-proj { border-top: 1px solid var(--grid); padding: 4px 0 8px; }
   #lt-root .lt-proj:first-of-type { border-top: 0; }
@@ -421,7 +422,7 @@
   #lt-root .lt-proj-hd h2 { font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--text); display: flex; align-items: center; min-width: 0; flex: 1; }
   #lt-root .lt-proj-hd .lt-coll-arrow { margin-right: 8px; flex: none; }
   #lt-root .lt-proj-hd .lt-tag { font-size: 24px; font-weight: 800; line-height: 1; padding: 8px 16px; border-radius: 999px; background: var(--panel-2); color: var(--dim); flex: none; }
-  #lt-root .lt-proj-hd.has .lt-tag { background: #d0352b; color: #fff; }
+  #lt-root .lt-proj-hd.has .lt-tag { background: #d0352b; color: #000; }
   #lt-root .lt-proj-h { display: flex; align-items: center; gap: 8px; }
   #lt-root .lt-proj-name .lt-coll-arrow { display: inline-block; margin-right: 8px; }
   #lt-root .lt-proj-name { flex: 1; min-width: 0; text-align: left; background: none; border: none; font-size: 15px; font-weight: 800; color: var(--text); padding: 8px 0; }
@@ -1959,7 +1960,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 7, 11:35 AM";
+  var APP_BUILD = "Dec 7, 12:10 PM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2691,12 +2692,12 @@
     var weigh = `<div class="lt-panel"><div class="lt-panel-body"><div style="display:flex;align-items:center;gap:10px"><div class="lt-wo-item" style="padding:0;flex:1" onclick="LT.toggleWorkout('weighedself')">
       <div class="lt-check${w ? " done" : ""}">${w ? "✓" : ""}</div>
       <div class="lt-wo-label${w ? " done" : ""}">Weighed myself on the Renpho scale</div></div>
-      <button class="lt-rt-btn" style="${ws ? "background:#1f6fe5;color:#fff;" : ""}" onclick="LT.toggleWorkout('weighskip')">${ws ? "Skipped ✓" : "Skip"}</button></div>
+      <button class="lt-rt-btn" style="${ws ? "background:#1f6fe5;color:#000;" : ""}" onclick="LT.toggleWorkout('weighskip')">${ws ? "Skipped ✓" : "Skip"}</button></div>
       <div class="lt-wo-item" style="padding:0;margin-top:14px;padding-top:14px;border-top:1px dashed var(--hair)" onclick="LT.toggleWorkout('feedapollo')">
       <div class="lt-check${ap ? " done" : ""}">${ap ? "✓" : ""}</div>
       <div class="lt-wo-label${ap ? " done" : ""}">Feed Apollo</div></div></div></div>`;
     var vitals = `<div class="lt-panel">
-      <div class="lt-panel-head"><h2>Morning Vitals</h2><span style="display:flex;align-items:center;gap:8px"><span class="lt-tag"${vs.overdue ? ' style="color:var(--rust)"' : ""}>${vs.text}</span><button class="lt-rt-btn" style="${bs ? "background:#1f6fe5;color:#fff;" : ""}" onclick="LT.toggleWorkout('bpskip')">${bs ? "Skipped ✓" : "Skip"}</button></span></div>
+      <div class="lt-panel-head"><h2>Morning Vitals</h2><span style="display:flex;align-items:center;gap:8px"><span class="lt-tag"${vs.overdue ? ' style="color:var(--rust)"' : ""}>${vs.text}</span><button class="lt-rt-btn" style="${bs ? "background:#1f6fe5;color:#000;" : ""}" onclick="LT.toggleWorkout('bpskip')">${bs ? "Skipped ✓" : "Skip"}</button></span></div>
       <div class="lt-panel-body"><div class="lt-food-row2" style="grid-template-columns:repeat(3,1fr)">
         <div><label>BP Top</label><input inputmode="numeric" value="${esc(day.bp.sys)}" oninput="LT.updateBP('sys',this.value.replace(/[^0-9]/g,''))"></div>
         <div><label>BP Bottom</label><input inputmode="numeric" value="${esc(day.bp.dia)}" oninput="LT.updateBP('dia',this.value.replace(/[^0-9]/g,''))"></div>
@@ -2950,7 +2951,7 @@
   }
   function revFinishBtn(done, label, call){
     var undo = call.indexOf("hplan") >= 0 ? "LT.hplanUndo()" : "LT.planUndo()";
-    return '<button class="lt-add-btn" style="width:100%;height:56px;font-size:16px;font-weight:800;margin:12px 0 4px;background:#1f6fe5;color:#fff;border-color:#1f6fe5" onclick="' + call + '">' + (done ? "✓ Review Complete · back to main page" : "Review Complete · +10 pts") + '</button>' +
+    return '<button class="lt-add-btn" style="width:100%;height:56px;font-size:16px;font-weight:800;margin:12px 0 4px;background:#1f6fe5;color:#000;border-color:#1f6fe5" onclick="' + call + '">' + (done ? "✓ Review Complete · back to main page" : "Review Complete · +10 pts") + '</button>' +
       (done ? '<button class="lt-rt-btn" style="display:block;margin:0 auto 12px" onclick="' + undo + '">Undo review</button>' : '<div style="height:8px"></div>');
   }
   function renderPlanBody(){ return tasksScreenHtml(false, true); }
