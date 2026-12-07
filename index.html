@@ -201,14 +201,18 @@
   #lt-root .lt-open-h .lt-hero-sub { margin: 0; }
   #lt-root .lt-task-row input.lt-pts-in { width: 54px; flex: none; padding: 6px 4px; text-align: center; }
   #lt-root .lt-add-btn, #lt-root .lt-btn-sm, #lt-root .lt-chip-rt.on, #lt-root .lt-seg button.on, #lt-root .lt-cap-row button:not(.lt-cap-tasks), #lt-root .lt-revchip.on, #lt-root .lt-tasks-home.work .lt-chip-rt.on, #lt-root .lt-chip-rt.vs.on, #lt-root .lt-tk-inbox.lt-alert .lt-panel-head .lt-tag, #lt-root .lt-proj-hd.has .lt-tag { color: #000 !important; }
+  #lt-root .lt-tasks-home.p-mind { --teal: var(--violet); }
   #lt-root .lt-addrow { display: flex; justify-content: flex-end; gap: 8px; margin: -2px 0 6px; }
-  #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 8px; flex-wrap: nowrap; }
-  #lt-root .lt-open-1 h2 { white-space: nowrap; flex: none; font-size: 11px; letter-spacing: 0.06em; }
+  #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 4px; flex-wrap: nowrap; }
+  #lt-root .lt-open-1 h2 { white-space: nowrap; flex: none; font-size: 10.5px; letter-spacing: 0.04em; }
+  #lt-root .lt-chip-rt.lt-revchip, #lt-root .lt-chip-rt.lt-revchip.on, #lt-root .lt-tasks-home.work .lt-chip-rt.lt-revchip.on { color: var(--text) !important; background: none !important; }
+  #lt-root .lt-open-h h2, #lt-root .lt-missed .lt-open-h h2 { display: inline-block; padding: 4px 9px; border-radius: 999px; color: #000 !important; font-weight: 800; }
+  #lt-root .lt-missed .lt-open-h h2 { background: #e5534b; }
+  #lt-root .lt-missed .lt-open-h h2 .lt-rt-sub { color: #000 !important; font-weight: 800; }
+  #lt-root .lt-tasks-home.work .lt-open-h h2 { background: #5a92e0; }
+  #lt-root .lt-tasks-home.p-mind .lt-open-h h2 { background: #a0a0e6; }
   #lt-root .lt-open-1 .lt-seeall { margin-left: auto; white-space: nowrap; flex: none; font-size: 11px; }
-  #lt-root .lt-revchip { flex: none; white-space: nowrap; padding: 4px 9px; font-size: 11px; min-height: 0; margin: 0; }
-  #lt-root .lt-revchip.on { background: var(--teal); border-color: var(--teal); color: #000; }
-  #lt-root .lt-tasks-home.p-mind .lt-revchip.on { background: var(--violet); border-color: var(--violet); color: #000 !important; }
-  #lt-root .lt-tasks-home.work .lt-revchip.on { background: var(--slate); border-color: var(--slate); color: #000 !important; }
+  #lt-root .lt-revchip, #lt-root .lt-revchip.on { flex: none; white-space: nowrap; padding: 4px 2px; font-size: 12px; font-weight: 600; min-height: 0; margin: 0; background: none !important; border: none !important; color: var(--text) !important; border-radius: 0; }
   #lt-root .lt-warn-in { margin: 0; font-size: 11px; font-weight: 700; flex: none; white-space: nowrap; }
   #lt-root .lt-open-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--hair); border-radius: 8px; padding: 10px; margin-bottom: 6px; color: var(--text); font-size: 13px; }
   #lt-root .lt-open-row:active { background: var(--panel-2); }
@@ -1960,7 +1964,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 7, 12:10 PM";
+  var APP_BUILD = "Dec 7, 12:55 PM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2624,7 +2628,7 @@
       '<div class="lt-seg" style="width:200px;margin:0"><button class="' + (!on ? "on" : "") + '" onclick="LT.setWeekendToday(false)">Off</button><button class="' + (on ? "on" : "") + '" onclick="LT.setWeekendToday(true)">On</button></div></div></div>';
   }
   function revChip(done, call){
-    return '<button class="lt-chip-rt lt-revchip' + (done ? " on" : "") + '" onclick="' + call + '">' + (done ? "✓ " : "") + 'Morning review</button>';
+    return '<button class="lt-chip-rt lt-revchip' + (done ? " on" : "") + '" onclick="' + call + '">' + (done ? "☑" : "☐") + ' Morning review</button>';
   }
   function homeAtWorkPanelHtml(){
     if (!workViewNow()) return "";
