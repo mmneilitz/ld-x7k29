@@ -1949,7 +1949,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 7, 9:50 AM";
+  var APP_BUILD = "Dec 7, 10:05 AM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2899,7 +2899,9 @@
     return '<div class="lt-panel-head" style="background:none;border:0;padding:14px 4px 2px"><h2>Pick from projects</h2></div>' + (any ? out : '<div class="lt-empty">No open project tasks left to add.</div>');
   }
   function revFinishBtn(done, label, call){
-    return '<button class="lt-add-btn" style="width:100%;height:52px;font-size:15px;font-weight:800;margin:12px 0" onclick="' + call + '">' + (done ? "✓ Morning review done · 10 pts (tap to undo)" : label + " · +10 pts") + '</button>';
+    var undo = call.indexOf("hplan") >= 0 ? "LT.hplanUndo()" : "LT.planUndo()";
+    return '<button class="lt-add-btn" style="width:100%;height:56px;font-size:16px;font-weight:800;margin:12px 0 4px;background:#1f6fe5;color:#fff;border-color:#1f6fe5" onclick="' + call + '">' + (done ? "✓ Review Complete · back to main page" : "Review Complete · +10 pts") + '</button>' +
+      (done ? '<button class="lt-rt-btn" style="display:block;margin:0 auto 12px" onclick="' + undo + '">Undo review</button>' : '<div style="height:8px"></div>');
   }
   function renderPlanBody(){
     var cur = dateKey(state.dateObj), pd = cur;
@@ -2926,7 +2928,7 @@
       (inboxN ? '<button class="lt-rt-link" style="border-left-color:var(--rust)" onclick="LT.goFrom(\'winbox\',\'plan\')"><span class="t">Go sort the work inbox</span><span class="c">' + inboxN + ' to sort</span><span class="go">›</span></button>' : '') +
       '<div class="lt-panel"><div class="lt-panel-head"><h2>Planned for ' + esc(keyLabel(pd)) + '</h2></div><div class="lt-panel-body">' + rows +
         '<div class="lt-food-form" style="margin-top:12px"><input id="lt-plan-quick" maxlength="200" placeholder="One-off task (not in a project)..." onkeydown="if(event.key===\'Enter\'){LT.planQuick()}"><button class="lt-btn-sm" onclick="LT.planQuick()">+ Add</button></div></div></div>' +
-      picks + revFinishBtn(flagOn, "Confirm today’s plan", "LT.planFinish()") + '</main>';
+      picks + revFinishBtn(flagOn, "Review Complete", "LT.planFinish()") + '</main>';
   }
 
   /* ---------- Home morning review ---------- */
@@ -2945,7 +2947,7 @@
       (n ? '<button class="lt-rt-link" style="border-left-color:var(--rust)" onclick="LT.goFrom(\'tasks\',\'hplan\')"><span class="t">Go sort the Home inbox</span><span class="c">' + n + ' to sort</span><span class="go">›</span></button>' : '') +
       panelSec("Today at Work", tg("atwork", 5), homeBucketBody("atwork")) +
       panelSec("Today at Home", tg("athome", 10), homeBucketBody("athome")) +
-      picks + revFinishBtn(done, "Confirm today’s lists", "LT.hplanFinish()") + '</main>';
+      picks + revFinishBtn(done, "Review Complete", "LT.hplanFinish()") + '</main>';
   }
 
   /* ---------- Work pillar screen ---------- */
@@ -3912,8 +3914,8 @@
         if (!cp.items.length) miss.push("Add a task to Today’s plan");
       }
       if (miss.length) { uiDialog(miss.join(". ") + ".", { cancel: false, ok: "OK" }); return; }
-      cp.mornDone = !cp.mornDone;
-      savePlan(cur, cp); render();
+      cp.mornDone = true;
+      savePlan(cur, cp); LT.goTo("today");
     },
     hplanFinish: function(){
       var d = state.day, n = hOpen("inbox").length;
@@ -3924,8 +3926,10 @@
         if (!hAll("athome").length) miss.push("Add a task to Today at Home");
       }
       if (miss.length) { uiDialog(miss.join(". ") + ".", { cancel: false, ok: "OK" }); return; }
-      d.hMornDone = !d.hMornDone; saveDay(dateKey(state.dateObj), d); render();
+      d.hMornDone = true; saveDay(dateKey(state.dateObj), d); LT.goTo("today");
     },
+    hplanUndo: function(){ var d = state.day; d.hMornDone = false; saveDay(dateKey(state.dateObj), d); render(); },
+    planUndo: function(){ var cur = dateKey(state.dateObj), cp = planOf(cur); cp.mornDone = false; savePlan(cur, cp); render(); },
     setWorkDay: function(wantOn){
       var key = dateKey(state.dateObj), p = planOf(key), wd = keyDate(key).getDay(), def = wd >= 1 && wd <= 5;
       if (wantOn === def) delete p.off; else p.off = !wantOn;
