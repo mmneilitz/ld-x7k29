@@ -199,6 +199,12 @@
   #lt-root .lt-open-h { display: flex; justify-content: space-between; align-items: baseline; margin: 2px 0 6px; }
   #lt-root .lt-open-h h2 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin: 0; font-weight: 800; }
   #lt-root .lt-open-h .lt-hero-sub { margin: 0; }
+  #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  #lt-root .lt-open-1 h2 { white-space: nowrap; flex: none; font-size: 11px; letter-spacing: 0.06em; }
+  #lt-root .lt-open-1 .lt-seeall { margin-left: auto; white-space: nowrap; flex: none; font-size: 11px; }
+  #lt-root .lt-revchip { flex: none; white-space: nowrap; padding: 4px 9px; font-size: 11px; min-height: 0; margin: 0; }
+  #lt-root .lt-revchip.on { background: #1f6fe5; color: #fff; border-color: #1f6fe5; }
+  #lt-root .lt-warn-in { margin: 0; font-size: 11px; font-weight: 700; flex: none; white-space: nowrap; }
   #lt-root .lt-open-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--hair); border-radius: 8px; padding: 10px; margin-bottom: 6px; color: var(--text); font-size: 13px; }
   #lt-root .lt-open-row:active { background: var(--panel-2); }
   #lt-root .lt-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
@@ -1949,7 +1955,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 7, 10:05 AM";
+  var APP_BUILD = "Dec 7, 10:50 AM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2210,7 +2216,26 @@
   function hOpen(b){ return state.h.filter(function(t){ return t.bucket === b && !t.done; }); }
   function hAll(b){ return state.h.filter(function(t){ return t.bucket === b; }); }
   function homeFlags(){ return { i: hOpen("inbox").length === 0, w: hOpen("atwork").length === 0, h: hOpen("athome").length === 0 }; }
+  function rolloverWorkPlan(){
+    var t = realToday(), moved = false;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf("lt:plan:") !== 0) continue;
+        var dk = k.slice(8);
+        if (!(dk < t)) continue;
+        var pl = lsGet(k, null), chg = false;
+        if (!pl || !Array.isArray(pl.items)) continue;
+        pl.items.forEach(function(x){
+          if (x.ro && !x.done && !x.pid && !x.rolled) { state.wi.push({ id: uid(), text: x.text }); x.rolled = 1; chg = true; moved = true; }
+        });
+        if (chg) lsSet(k, pl);
+      }
+    } catch(e){}
+    if (moved) saveWI();
+  }
   function rolloverHome(){
+    rolloverWorkPlan();
     var t = realToday(), ch = false, back = {}, backAny = false;
     state.h.forEach(function(x){
       if ((x.bucket === "atwork" || x.bucket === "athome") && !x.done && x.bDate && x.bDate < t) {
@@ -2585,7 +2610,7 @@
     if (!show) return "";
     var all = hAll("athome"), open = all.filter(function(t){ return !t.done; }), done = all.filter(function(t){ return t.done; });
     var rows = open.map(function(t, i){ return trow(t, "home", "", true, { lk: "h:athome", rank: i + 1 }); }).join("") + done.map(function(t){ return trow(t, "home", "", true); }).join("");
-    return '<div class="lt-tasks-home p-mind"><div class="lt-open-h"><h2>Home tasks at home</h2><button class="lt-seeall mind" onclick="LT.goTo(\'tasks\')">' + done.length + ' / ' + all.length + ' done · 10 pts ›</button></div>' +
+    return '<div class="lt-tasks-home p-mind"><div class="lt-open-h lt-open-1"><h2>Home tasks at home</h2>' + revChip(!!state.day.hMornDone, "LT.goFrom('hplan','today')") + '<button class="lt-seeall mind" onclick="LT.goTo(\'tasks\')">' + done.length + '/' + all.length + ' · 10 pts ›</button></div>' +
       (rows || '<div class="lt-empty" style="padding:6px 0">Nothing sorted for home</div>') + '</div>';
   }
   function weekendSettingsHtml(){
@@ -2593,11 +2618,14 @@
     return '<div class="lt-panel"><div class="lt-panel-body" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:15px">Weekend day</b>' +
       '<div class="lt-seg" style="width:200px;margin:0"><button class="' + (!on ? "on" : "") + '" onclick="LT.setWeekendToday(false)">Off</button><button class="' + (on ? "on" : "") + '" onclick="LT.setWeekendToday(true)">On</button></div></div></div>';
   }
+  function revChip(done, call){
+    return '<button class="lt-chip-rt lt-revchip' + (done ? " on" : "") + '" onclick="' + call + '">' + (done ? "✓ " : "") + 'Morning review</button>';
+  }
   function homeAtWorkPanelHtml(){
     if (!workViewNow()) return "";
     var all = hAll("atwork"), open = all.filter(function(t){ return !t.done; }), done = all.filter(function(t){ return t.done; });
     var rows = open.map(function(t, i){ return trow(t, "home", "", true, { lk: "h:atwork", rank: i + 1 }); }).join("");
-    return '<div class="lt-tasks-home p-mind"><div class="lt-open-h"><h2>Home tasks at work</h2><button class="lt-seeall mind" onclick="LT.goTo(\'tasks\')">' + done.length + ' / ' + all.length + ' done · 5 pts ›</button></div>' +
+    return '<div class="lt-tasks-home p-mind"><div class="lt-open-h lt-open-1"><h2>Home tasks at work</h2>' + revChip(!!state.day.hMornDone, "LT.goFrom('hplan','today')") + '<button class="lt-seeall mind" onclick="LT.goTo(\'tasks\')">' + done.length + '/' + all.length + ' · 5 pts ›</button></div>' +
       (rows || '<div class="lt-empty" style="padding:6px 0">' + (all.length ? "All done ✓" : "Nothing sorted for work hours") + '</div>') + '</div>';
   }
   function workPlanPanelHtml(force){
@@ -2612,12 +2640,9 @@
         '<span class="lt-task-text' + (i.done ? " done" : "") + '">' + linkify(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' + dd.btn +
         '<span class="lt-pts' + (i.done ? " full" : "") + '">' + (+i.pts || 0) + ' pts</span></div>' + dd.panel;
     }).join("") || '<div class="lt-empty">' + (p.items.length ? "All planned tasks done ✓" : "No plan for this day yet. Use the morning review to plan it.") + '</div>';
-    return '<div class="lt-tasks-home work"><div class="lt-open-h"><h2>Work plan</h2><button class="lt-seeall work" onclick="LT.goTo(\'pillar_work\')">' + fmt(done) + ' / ' + tot + ' pts ›</button></div>' + rows +
-      (tot !== WORK_PTS && p.items.length ? '<div class="lt-warn">Plan adds up to ' + tot + ', not ' + WORK_PTS + '.</div>' : '') +
-      '<div class="lt-chips" style="margin:10px 0 6px">' +
-        '<button class="lt-chip-rt' + (p.mornDone ? " on" : "") + '" onclick="LT.openPlan(\'morn\',\'today\')">' + (p.mornDone ? "✓ " : "") + 'Morning review</button>' +
-      '</div>' +
-      '</div>';
+    return '<div class="lt-tasks-home work"><div class="lt-open-h lt-open-1"><h2>Work plan</h2>' + revChip(!!p.mornDone, "LT.openPlan('morn','today')") +
+      (tot !== WORK_PTS && p.items.length ? '<span class="lt-warn lt-warn-in" title="Plan adds up to ' + tot + ', not ' + WORK_PTS + '">⚠ ' + tot + '≠' + WORK_PTS + '</span>' : '') +
+      '<button class="lt-seeall work" onclick="LT.goTo(\'pillar_work\')">' + fmt(done) + ' / ' + tot + ' pts ›</button></div>' + rows + '</div>';
   }
 
   /* ---------- Mind pillar rows ---------- */
@@ -3671,7 +3696,9 @@
       }
       else {
         var active = state.projects.filter(function(p){ return (p.status || "active") === "active"; });
-        var opts = [{ label: "Inbox (sort it later)", value: "inbox", primary: true }, { label: "Schedule for a date…", value: "__sched" }]
+        var opts = [{ label: "Inbox (sort it later)", value: "inbox", primary: true }]
+          .concat(isWorkDay(dateKey(state.dateObj)) ? [{ label: "Today’s Work Plan", value: "__plan" }] : [])
+          .concat([{ label: "Schedule for a date…", value: "__sched" }])
           .concat(active.map(function(p){ return { label: p.name, value: String(p.id) }; }))
           .concat([{ label: "+ New project…", value: "__new" }]);
         function done(){
@@ -3681,6 +3708,7 @@
         }
         uiChoose("Where does this go?", text, opts, function(v){
           if (v === "inbox") { state.wi.push({ id: uid(), text: text }); saveWI(); done(); }
+          else if (v === "__plan") { var pk = dateKey(state.dateObj), pl2 = planOf(pk); pl2.items.push({ id: uid(), pid: null, tid: null, text: text, proj: "", pts: 0, done: false, ro: 1 }); savePlan(pk, pl2); done(); }
           else if (v === "__sched") { LT.scheduleNew("work", text); }
           else if (v === "__new") {
             uiDialog("New project name", { input: true, ok: "Create", placeholder: "Project name", onOk: function(nm){
@@ -3881,7 +3909,7 @@
       var el = document.getElementById("lt-plan-quick"), text = el ? String(el.value || "").trim() : "";
       if (!text) return;
       var cur = dateKey(state.dateObj), pd = cur, pl = planOf(pd);
-      pl.items.push({ id: uid(), pid: null, tid: null, text: text, proj: "", pts: 0, done: false });
+      pl.items.push({ id: uid(), pid: null, tid: null, text: text, proj: "", pts: 0, done: false, ro: 1 });
       savePlan(pd, pl); render();
     },
     planPts: function(id, v){
