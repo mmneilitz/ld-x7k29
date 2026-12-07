@@ -199,6 +199,8 @@
   #lt-root .lt-open-h { display: flex; justify-content: space-between; align-items: baseline; margin: 2px 0 6px; }
   #lt-root .lt-open-h h2 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin: 0; font-weight: 800; }
   #lt-root .lt-open-h .lt-hero-sub { margin: 0; }
+  #lt-root .lt-task-row input.lt-pts-in { width: 54px; flex: none; padding: 6px 4px; text-align: center; }
+  #lt-root .lt-addrow { display: flex; justify-content: flex-end; gap: 8px; margin: -2px 0 6px; }
   #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 8px; flex-wrap: nowrap; }
   #lt-root .lt-open-1 h2 { white-space: nowrap; flex: none; font-size: 11px; letter-spacing: 0.06em; }
   #lt-root .lt-open-1 .lt-seeall { margin-left: auto; white-space: nowrap; flex: none; font-size: 11px; }
@@ -1955,7 +1957,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 7, 10:50 AM";
+  var APP_BUILD = "Dec 7, 11:20 AM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2767,20 +2769,20 @@
     var open = isOpenSec("pin" + id, true);
     return '<div class="lt-proj"><div class="lt-proj-h"><button class="lt-proj-name" onclick="LT.toggleSec(\'pin' + id + '\',true)"><span class="lt-coll-arrow">' + (open ? "▾" : "▸") + '</span>' + title + ' <span class="lt-rt-sub">' + tag + '</span></button></div>' + (open ? body : "") + '</div>';
   }
-  function planProjBody(key){
+  function planProjBody(key, rev){
     var pl = planOf(key), tot = planPts(pl);
     var rk1 = 0;
     var rows = pl.items.map(function(i){
       var dd = planDet(i, key);
       return '<div class="lt-task-row"' + (i.done ? '' : ' data-rk="1" data-tid="' + i.id + '"') + '>' + (i.done ? '' : '<button class="lt-rank" data-pid="0" data-lk="plan:' + key + '" data-tid="' + i.id + '" aria-label="Drag to reorder, or tap to type a position">' + (++rk1) + '</button>') + '<div class="lt-check' + (i.done ? " done" : "") + '" onclick="LT.planToggle(\'' + key + '\',' + i.id + ')">' + (i.done ? "✓" : "") + '</div>' +
         '<span class="lt-task-text' + (i.done ? " done" : "") + '">' + linkify(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' + dd.btn +
-        '<span class="lt-pts' + (i.done ? " full" : "") + '">' + (+i.pts || 0) + ' pts</span>' +
+        (rev && !i.done ? '<input class="lt-pts-in" inputmode="numeric" placeholder="pts" value="' + (i.pts ? i.pts : "") + '" onchange="LT.planPts(' + i.id + ',this.value)">' : '<span class="lt-pts' + (i.done ? " full" : "") + '">' + (+i.pts || 0) + ' pts</span>') +
         '<button class="lt-task-del" onclick="LT.planRemove(' + i.id + ')" aria-label="Delete">✕</button></div>' + dd.panel;
     }).join("");
     return (rows || '<div class="lt-empty" style="padding:6px 0">Nothing planned yet. Use Move… → Today’s plan on a task.</div>') +
       (tot !== WORK_PTS && pl.items.length ? '<div class="lt-warn">Plan adds up to ' + tot + ', not ' + WORK_PTS + '. Set points in the morning review.</div>' : '');
   }
-  function tasksScreenHtml(home){
+  function tasksScreenHtml(home, rev){
     var key = dateKey(state.dateObj), kind = home ? "home" : "work", wd = isWorkDay(key);
     var projs = home ? state.hprojects : state.projects;
     var active = projs.filter(function(p){ return (p.status || "active") === "active"; });
@@ -2802,8 +2804,14 @@
         var o = '<option value="">Move…</option>' + todayOpts + '<option value="inbox">Back to inbox</option><option value="__sched">Schedule…</option><option value="__wait">' + (x.waiting ? "Not waiting" : "Mark waiting") + '</option>' + pOpts(active, p.id);
         return '<select class="lt-mv" onchange="LT.moveFromProj(' + p.id + ',' + x.id + ',this.value)">' + o + '</select>';
       }
+      function addRow(x){
+        if (!rev) return "";
+        if (home) return '<div class="lt-addrow"><button class="lt-rt-btn" onclick="LT.moveFromProj(' + p.id + ',' + x.id + ',\'atwork\')">+ Work</button><button class="lt-rt-btn" onclick="LT.moveFromProj(' + p.id + ',' + x.id + ',\'athome\')">+ Home</button></div>';
+        var inPlan = planOf(key).items.some(function(i){ return i.pid === p.id && i.tid === x.id; });
+        return '<div class="lt-addrow">' + (inPlan ? '<span class="lt-rt-sub">✓ in today’s plan</span>' : '<button class="lt-rt-btn" onclick="LT.planAdd(' + p.id + ',' + x.id + ')">+ Add to plan</button>') + '</div>';
+      }
       var head = '<div class="lt-panel-head lt-proj-hd' + (open.length ? " has" : "") + '" onclick="LT.toggleSec(\'' + sid + '\',false)"><h2><span class="lt-coll-arrow">' + (isOpen ? "▾" : "▸") + '</span>' + esc(p.name) + '</h2><span class="lt-tag">' + open.length + '</span></div>';
-      var body = isOpen ? ((open.map(function(x, i){ return trow(x, pk, mvp(x), false, { pid: p.id, rank: i + 1 }); }).join("") + done.map(function(x){ return trow(x, pk, ""); }).join("")) || '<div class="lt-empty" style="padding:6px 0">No tasks yet</div>') : "";
+      var body = isOpen ? ((open.map(function(x, i){ return trow(x, pk, mvp(x), false, { pid: p.id, rank: i + 1 }) + addRow(x); }).join("") + done.map(function(x){ return trow(x, pk, ""); }).join("")) || '<div class="lt-empty" style="padding:6px 0">No tasks yet</div>') : "";
       return '<div class="lt-proj lt-panel" data-pid="' + p.id + '">' + head + (isOpen ? '<div class="lt-panel-body">' + body + '</div>' : '') + '</div>';
     }).join("");
     var pins = "";
@@ -2811,10 +2819,10 @@
       var tg = function(b, pts){ var a = hAll(b), d = a.filter(function(x){ return x.done; }).length; return d + " / " + a.length + " done · " + pts + " pts"; };
       var pw = pinnedProj("atwork", "Today at Work", tg("atwork", 5), homeBucketBody("atwork"));
       var ph = pinnedProj("athome", "Today at Home", tg("athome", 10), homeBucketBody("athome"));
-      pins = workViewNow() ? pw + ph : ph + pw;
+      pins = (rev && home && wd) ? pw + ph : (workViewNow() ? pw + ph : ph + pw);
     } else if (wd) {
       var pl = planOf(key);
-      pins = pinnedProj("plan", "Today’s plan", fmt(planDone(pl)) + " / " + planPts(pl) + " pts", planProjBody(key));
+      pins = pinnedProj("plan", "Today’s plan", fmt(planDone(pl)) + " / " + planPts(pl) + " pts", planProjBody(key, rev));
     }
     var review = (!home && !wd)
       ? '<button class="lt-rt-link" style="border-left-color:var(--slate)" onclick="LT.goTo(\'pillar_work\')"><span class="t">Work day: Off</span><span class="c">tap to change</span><span class="go">›</span></button>'
@@ -2831,7 +2839,22 @@
           '<select class="lt-mv" style="max-width:120px" onchange="LT.projStatus(' + p.id + ',this.value)">' + PSTAT.map(function(x){ return '<option value="' + x[0] + '"' + (st === x[0] ? " selected" : "") + '>' + x[1] + '</option>'; }).join("") + '</select></div>';
       }).join("");
     }
-    return '<main><div class="lt-panel lt-tk-cap" style="margin-top:12px"><div class="lt-panel-body">' + capRow(kind, home ? "Capture for home..." : "Capture for work...") + '</div></div>' +
+    var revTop = "", revBot = "";
+    if (rev) {
+      var inN = inboxItems.length;
+      if (home) {
+        var nW = hAll("atwork").length, nH = hAll("athome").length, ck = [[inN === 0, "Home inbox emptied", inN ? inN + " left" : ""]];
+        if (wd) ck.push([nW > 0, "At least one task in Today at Work", nW + " listed"]);
+        ck.push([nH > 0, "At least one task in Today at Home", nH + " listed"]);
+        revTop = revChecks(ck); revBot = revFinishBtn(!!state.day.hMornDone, "Review Complete", "LT.hplanFinish()");
+      } else if (wd) {
+        var pn = planOf(key).items.length;
+        revTop = revChecks([[inN === 0, "Work inbox emptied", inN ? inN + " left" : ""], [pn > 0, "At least one task in Today’s plan", pn + " planned"]]);
+        revBot = revFinishBtn(!!planOf(key).mornDone, "Review Complete", "LT.planFinish()");
+      }
+      review = "";
+    }
+    return '<main>' + revTop + '<div class="lt-panel lt-tk-cap" style="margin-top:12px"><div class="lt-panel-body">' + capRow(kind, home ? "Capture for home..." : "Capture for work...") + '</div></div>' +
       panelSec("Inbox", inboxItems.length ? inboxItems.length + " to sort" : "clear ✓", inboxBody, "lt-tk-inbox" + (inboxItems.length ? " lt-alert" : "")) +
       review +
       panelSec("Projects", active.length + " active · " + openTotal + " open", pins + (active.length > 1 ? '<div class="lt-chips" style="margin:2px 0 8px"><button class="lt-rt-btn" onclick="LT.projAll(' + (home ? "true" : "false") + ',true)">Expand all</button><button class="lt-rt-btn" onclick="LT.projAll(' + (home ? "true" : "false") + ',false)">Collapse all</button></div>' : "") + (pj || '<div class="lt-empty">No active projects yet. Add one at the bottom of this screen.</div>'), "lt-tk-proj") +
@@ -2839,7 +2862,7 @@
       (hold.length ? collSec(home ? "hhold" : "hold", "On hold", hold.length, function(){ return plist(hold); }, false) : "") +
       (arch.length ? collSec(home ? "harch" : "arch", "Archived", arch.length, function(){ return plist(arch); }, false) : "") +
       (projs.length ? collSec(home ? "hmgr" : "mgr", "Manage projects (status, rename, delete)", projs.length, mgrRows, false) : "") +
-      '<div class="lt-panel" style="margin-top:18px"><div class="lt-panel-body"><div class="lt-cap-row ' + kind + '"><input id="' + (home ? "lt-newhproj" : "lt-newproj") + '" maxlength="120" placeholder="' + (home ? "New home project name..." : "New project name...") + '" onkeydown="if(event.key===\'Enter\'){LT.' + (home ? "hProjAdd" : "projAdd") + '()}"><button onclick="LT.' + (home ? "hProjAdd" : "projAdd") + '()" aria-label="Add">+</button></div></div></div></main>';
+      '<div class="lt-panel" style="margin-top:18px"><div class="lt-panel-body"><div class="lt-cap-row ' + kind + '"><input id="' + (home ? "lt-newhproj" : "lt-newproj") + '" maxlength="120" placeholder="' + (home ? "New home project name..." : "New project name...") + '" onkeydown="if(event.key===\'Enter\'){LT.' + (home ? "hProjAdd" : "projAdd") + '()}"><button onclick="LT.' + (home ? "hProjAdd" : "projAdd") + '()" aria-label="Add">+</button></div></div></div>' + revBot + '</main>';
   }
   function renderHomeTasksBody(){ return tasksScreenHtml(true); }
   function renderWorkTasksBody(){ return tasksScreenHtml(false); }
@@ -2928,52 +2951,10 @@
     return '<button class="lt-add-btn" style="width:100%;height:56px;font-size:16px;font-weight:800;margin:12px 0 4px;background:#1f6fe5;color:#fff;border-color:#1f6fe5" onclick="' + call + '">' + (done ? "✓ Review Complete · back to main page" : "Review Complete · +10 pts") + '</button>' +
       (done ? '<button class="lt-rt-btn" style="display:block;margin:0 auto 12px" onclick="' + undo + '">Undo review</button>' : '<div style="height:8px"></div>');
   }
-  function renderPlanBody(){
-    var cur = dateKey(state.dateObj), pd = cur;
-    var cp = planOf(cur), pp = planOf(pd), tot = planPts(pp);
-    var planned = {};
-    pp.items.forEach(function(i){ if (i.pid) planned[i.pid + ":" + i.tid] = true; });
-    var rows = pp.items.map(function(i){
-      return '<div class="lt-task-row"><span class="lt-task-text">' + linkify(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' +
-        '<input class="lt-pts-in" inputmode="numeric" placeholder="pts" value="' + (i.pts ? i.pts : "") + '" onchange="LT.planPts(' + i.id + ',this.value)">' +
-        '<button class="lt-task-del" onclick="LT.planRemove(' + i.id + ')" aria-label="Remove">✕</button></div>';
-    }).join("") || '<div class="lt-empty">Nothing planned yet. Pick tasks below.</div>';
-    var picks = revPicks("rvw", state.projects.filter(function(p){ return (p.status || "active") === "active"; }), function(p, t){
-      return '<button class="lt-rt-btn" onclick="LT.planAdd(' + p.id + ',' + t.id + ')">+ Add</button>';
-    }, planned);
-    var ok = tot === WORK_PTS, flagOn = cp.mornDone;
-    var title = "Today’s plan";
-    var inboxN = state.wi.length;
-    var fin = flagOn ? "✓ Morning review done · 10 pts (tap to undo)" : "Confirm today’s plan · +10 pts";
-    return '<main><div style="margin-top:12px">' + "" + '</div>' +
-      '<div class="lt-hero p-work"><div class="lt-hero-label">' + esc(title) + '</div><div class="lt-hero-num"><b style="font-size:40px;color:' + (ok ? "var(--slate)" : "var(--rust)") + '">' + tot + '</b><span>/ ' + WORK_PTS + ' pts planned</span></div>' +
-      '<div class="lt-bar"><i style="width:' + Math.min(100, 100 * tot / WORK_PTS) + '%"></i></div>' +
-      '<div class="lt-hero-sub">' + (ok ? "Adds up to " + WORK_PTS + ". Nice." : (tot > WORK_PTS ? "Over by " + (tot - WORK_PTS) + ". Points above " + WORK_PTS + " won’t count." : (WORK_PTS - tot) + " pts left to assign. Unassigned points can’t be earned.")) + '</div></div>' +
-      revChecks([[inboxN === 0, "Work inbox emptied", inboxN ? inboxN + " left" : ""], [pp.items.length > 0, "At least one task in Today’s plan", pp.items.length + " planned"]]) +
-      (inboxN ? '<button class="lt-rt-link" style="border-left-color:var(--rust)" onclick="LT.goFrom(\'winbox\',\'plan\')"><span class="t">Go sort the work inbox</span><span class="c">' + inboxN + ' to sort</span><span class="go">›</span></button>' : '') +
-      '<div class="lt-panel"><div class="lt-panel-head"><h2>Planned for ' + esc(keyLabel(pd)) + '</h2></div><div class="lt-panel-body">' + rows +
-        '<div class="lt-food-form" style="margin-top:12px"><input id="lt-plan-quick" maxlength="200" placeholder="One-off task (not in a project)..." onkeydown="if(event.key===\'Enter\'){LT.planQuick()}"><button class="lt-btn-sm" onclick="LT.planQuick()">+ Add</button></div></div></div>' +
-      picks + revFinishBtn(flagOn, "Review Complete", "LT.planFinish()") + '</main>';
-  }
+  function renderPlanBody(){ return tasksScreenHtml(false, true); }
 
   /* ---------- Home morning review ---------- */
-  function renderHPlanBody(){
-    var done = !!state.day.hMornDone, n = hOpen("inbox").length, wkOn = isWorkDay(dateKey(state.dateObj));
-    function tg(b, pts){ var a = hAll(b), d = a.filter(function(x){ return x.done; }).length; return d + " / " + a.length + " done · " + pts + " pts"; }
-    var nW = hAll("atwork").length, nH = hAll("athome").length;
-    var checks = [[n === 0, "Home inbox emptied", n ? n + " left" : ""]];
-    if (wkOn) checks.push([nW > 0, "At least one task in Today at Work", nW + " listed"]);
-    checks.push([nH > 0, "At least one task in Today at Home", nH + " listed"]);
-    var picks = revPicks("rvh", hActive(), function(p, t){
-      return '<button class="lt-rt-btn" onclick="LT.moveFromProj(' + p.id + ',' + t.id + ',\'atwork\')">+ Work</button>' +
-        '<button class="lt-rt-btn" onclick="LT.moveFromProj(' + p.id + ',' + t.id + ',\'athome\')">+ Home</button>';
-    });
-    return '<main>' + revChecks(checks) +
-      (n ? '<button class="lt-rt-link" style="border-left-color:var(--rust)" onclick="LT.goFrom(\'tasks\',\'hplan\')"><span class="t">Go sort the Home inbox</span><span class="c">' + n + ' to sort</span><span class="go">›</span></button>' : '') +
-      panelSec("Today at Work", tg("atwork", 5), homeBucketBody("atwork")) +
-      panelSec("Today at Home", tg("athome", 10), homeBucketBody("athome")) +
-      picks + revFinishBtn(done, "Review Complete", "LT.hplanFinish()") + '</main>';
-  }
+  function renderHPlanBody(){ return tasksScreenHtml(true, true); }
 
   /* ---------- Work pillar screen ---------- */
   function renderWorkPillarBody(){
