@@ -206,6 +206,7 @@
   #lt-root .lt-vm-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
   #lt-root .lt-vm-row:last-child { border-bottom: 0; }
   #lt-root .lt-vm-main { flex: 1; min-width: 0; font-size: 15px; }
+  #lt-root .lt-man { flex: none; margin-right: 6px; padding: 5px 10px; font-size: 12px; }
   #lt-root .lt-addrow { display: flex; justify-content: flex-end; gap: 8px; margin: -2px 0 6px; }
   #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 4px; flex-wrap: nowrap; }
   #lt-root .lt-open-1 h2 { white-space: nowrap; flex: none; font-size: 10.5px; letter-spacing: 0.04em; }
@@ -645,8 +646,8 @@
   var MIDDAY_ITEMS = [];
   var SMOOTHIE_ITEMS = [["Smoothie 1","smoothie_0800"],["Smoothie 2","smoothie_1100"],["Smoothie 3 (bonus)","smoothie_1500"]];
   var DEFAULT_TARGETS = { calories: 2400, protein: 180, carbs: 220, fat: 80, waterBottles: 6, bottleOz: 20 };
-  var SUBSCREEN_PARENT = { versemgr: "verses", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
-  var SUBSCREEN_TITLE = { versemgr: "Verse Management", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
+  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "verses", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
+  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
   var MOOD_OPTIONS = ["Happy","Neutral","Stressed / nervous","Sad","Frustrated","Excited","Other"];
 
   var state = {
@@ -964,7 +965,7 @@
   var PILLARS = [{id:"body",name:"Body"},{id:"mind",name:"Mind"},{id:"soul",name:"Soul"},{id:"spirit",name:"Spirit"}];
   var MEAL_SLOTS = [["Breakfast","07:00"],["Lunch","11:00"],["Dinner","16:00"],["Snack","18:00"]];
   var SECTION_SCREENS = ["wakeup","food","morningwarmup","workout","water","evening","midday"];
-  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
+  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", meditbooks:"spirit", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
   function hasv(v){ return v!==undefined && v!==null && v!==""; }
   function clampN(v,a,b){ return Math.max(a, Math.min(b, v)); }
   function r1d(v){ return Math.round(v*10)/10; }
@@ -1162,11 +1163,11 @@
       (s ? '<div class="lt-navcard-sub">'+fmt(s.gain)+' / '+fmt(s.max)+' pts</div><div class="lt-bar lt-tile-bar"><i style="width:'+(s.max?Math.min(100,100*s.gain/s.max):0)+'%"></i></div>' : '') +
       (extra ? '<div class="lt-navcard-sub" style="margin-top:4px">'+extra+'</div>' : '') + '</button>';
   }
-  function scoreChecks(ids){
+  function scoreChecks(ids, extras){
     return ids.map(function(id){
       var r=state.res.byId[id], it=r.item, done=r.gain>=it.max-0.01;
       return '<div class="lt-wo-item" onclick="LT.toggleWorkout(\''+it.key+'\')"><div class="lt-check'+(done?" done":"")+'">'+(done?"✓":"")+'</div>' +
-        '<div class="lt-wo-label'+(done?" done":"")+'">'+esc(itemLabel(it))+'</div><span class="lt-pts'+(done?" full":"")+'">'+fmt(r.gain)+'/'+fmt(it.max)+'</span></div>';
+        '<div class="lt-wo-label'+(done?" done":"")+'">'+esc(itemLabel(it))+'</div>'+((extras && extras[id]) || "")+'<span class="lt-pts'+(done?" full":"")+'">'+fmt(r.gain)+'/'+fmt(it.max)+'</span></div>';
     }).join("");
   }
   function allTasksRow(res, day){
@@ -1202,7 +1203,7 @@
         '<div class="lt-grp-title">Kids</div>' + scoreChecks(["one1","one2","kid0","joshua","kid1","kid2","kid3"]) +
         '<div class="lt-grp-title">Others</div>' + reachRow(res) + '</div></div>';
     } else {
-      html += '<div class="lt-panel"><div class="lt-panel-body">' + spiritMorningHtml("pillar_spirit") + verseDayRow("pillar_spirit") + scoreChecks(["quiet"]) + '</div></div>';
+      html += '<div class="lt-panel"><div class="lt-panel-body">' + spiritMorningHtml("pillar_spirit") + verseDayRow("pillar_spirit") + scoreChecks(["quiet"], { quiet: manBtn("meditbooks", "pillar_spirit") }) + '</div></div>';
     }
     return html + '</main>';
   }
@@ -1968,7 +1969,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 8, 9:50 AM";
+  var APP_BUILD = "Dec 8, 9:55 AM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2053,7 +2054,7 @@
     var t = state.tab;
     document.getElementById("lt-root").className = SCREEN_PILLAR[t] ? "p-"+SCREEN_PILLAR[t] : "";
     if (SUBSCREEN_PARENT.hasOwnProperty(t)) {
-      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
+      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
       var parentTab = (state.returnTo && state.returnTo.screen === t) ? state.returnTo.to : SUBSCREEN_PARENT[t];
       var sec = state.res.sec[t];
       var strip = (SECTION_SCREENS.indexOf(t) >= 0 && sec) ? '<div class="lt-ptsstrip">Points on this screen: <b>'+fmt(sec.gain)+' / '+fmt(sec.max)+'</b></div>' : '';
@@ -2196,6 +2197,8 @@
     var vs = lsGet("lt:verses", null);
     if (!Array.isArray(vs)) { vs = seedVerses(); lsSet("lt:verses", vs); }
     state.verses = vs;
+    state.sp = { med: lsGet("lt:meditations", []), book: lsGet("lt:books", []), pray: lsGet("lt:prayers", []) };
+    ["med","book","pray"].forEach(function(k){ if (!Array.isArray(state.sp[k])) state.sp[k] = []; });
     var vw = lsGet("lt:vweek", {});
     state.vweek = (vw && typeof vw === "object") ? vw : {};
     state.vr = null; state.vhide = false; state.vdraft = null; state.vid = null;
@@ -2731,7 +2734,7 @@
   }
 
   /* ---------- Home Tasks and Work Tasks: everything open, on one screen each ---------- */
-  function isOpenSec(id, def){ return (id in state.sec) ? !!state.sec[id] : !!def; }
+  function isOpenSec(id, def){ if (state._force) return true; return (id in state.sec) ? !!state.sec[id] : !!def; }
   function panelSec(title, tag, body, cls){
     return '<div class="lt-panel ' + (cls || "") + '"><div class="lt-panel-head"><h2>' + title + '</h2><span class="lt-tag">' + tag + '</span></div><div class="lt-panel-body">' + body + '</div></div>';
   }
@@ -3117,8 +3120,9 @@
   function verseMornRow(back){ return verseRow("vmorn", "Morning memory verse review", Math.min(V_MORN, vMornDone(state.day)) + "/5", back); }
   function verseWeekRow(back){ var lv = vLearning(); return verseRow("vweek", "Practice this week’s verse", lv ? esc(lv.cite) : "none picked", back); }
   function verseDayRow(back){ return verseRow("vday", "Daily memory verse review", Math.min(V_DAY, +state.day.vday || 0) + "/5", back); }
+  function manBtn(screen, from){ return '<button class="lt-rt-btn lt-man" onclick="event.stopPropagation();LT.goFrom(\'' + screen + '\',\'' + from + '\')">Manage</button>'; }
   function spiritMorningHtml(back){
-    return scoreChecks(["bible","prayer","meditation"]) + verseMornRow(back) + verseWeekRow(back);
+    return scoreChecks(["bible","prayer","meditation"], { prayer: manBtn("prayerlist", back), meditation: manBtn("meditbooks", back) }) + verseMornRow(back) + verseWeekRow(back);
   }
   function spiritMorningCount(){
     var res = state.res, n = ["bible","prayer","meditation","vmorn","vweek"].filter(function(id){ var r0 = res.byId[id]; return r0.gain >= r0.item.max - 0.01; }).length;
@@ -3211,6 +3215,105 @@
       '<input id="lt-vmq" type="search" maxlength="80" placeholder="Search verses..." autocomplete="off" value="' + escA(state.vmq || "") + '" oninput="LT.vmSearch(this.value)" style="width:100%;font-size:16px">' +
       '<button class="lt-add-btn" style="width:100%;margin-top:10px" onclick="LT.vOpenMgr(\'new\')">+ Add a verse</button></div></div>' +
       '<div id="lt-vm-list" style="display:contents">' + verseMgrRows() + '</div></main>';
+  }
+
+  /* ---------- Meditation, Books and Prayer lists ---------- */
+  function saveSp(){ lsSet("lt:meditations", state.sp.med); lsSet("lt:books", state.sp.book); lsSet("lt:prayers", state.sp.pray); }
+  var SP_KEY = { med: "meditbooks", book: "meditbooks", pray: "prayerlist" };
+  function spRow(kind, x, lk, rank){
+    var main, btn = "";
+    if (kind === "med") { main = '<b>' + esc(x.text) + '</b>' + (x.note ? '<div class="lt-rt-sub" style="white-space:normal">' + esc(x.note) + '</div>' : ""); btn = x.status === "done" ? "" : '<button class="lt-rt-btn" onclick="LT.spDone(\'med\',' + x.id + ')">Done</button>'; }
+    else if (kind === "pray") { main = '<b>' + esc(x.text) + '</b>' + (x.status === "answered" ? '<div class="lt-rt-sub">from ' + esc(x.who || "Me") + ' · answered ' + esc(x.answeredOn || "") + '</div>' : ""); btn = x.status === "answered" ? "" : '<button class="lt-rt-btn" onclick="LT.spDone(\'pray\',' + x.id + ')">Answered</button>'; }
+    else {
+      var cur = +x.cur || 0, tot = +x.total || 0, u = x.unit === "page" ? "p." : "ch.";
+      var prog = x.status === "queue" ? "" : (cur || tot ? (u + " " + cur + (tot ? " of " + tot : "")) : "not started");
+      main = '<b>' + esc(x.title) + '</b>' + (x.author ? ' <span class="lt-rt-sub">' + esc(x.author) + '</span>' : "") + (prog ? '<div class="lt-rt-sub">' + esc(prog) + '</div>' : "") +
+        (tot && x.status === "reading" ? '<div class="lt-bar" style="margin-top:4px"><i style="width:' + Math.min(100, 100 * cur / tot) + '%"></i></div>' : "");
+      btn = x.status === "reading" ? '<button class="lt-rt-btn" onclick="LT.bookPlus(' + x.id + ')">+1</button>' : (x.status === "queue" ? '<button class="lt-rt-btn" onclick="LT.bookStart(' + x.id + ')">Start</button>' : "");
+    }
+    var rkb = lk ? '<button class="lt-rank" data-pid="0" data-lk="' + escA(lk) + '" data-tid="' + x.id + '" aria-label="Drag to reorder, or tap to type a position">' + rank + '</button>' : "";
+    return '<div class="lt-vm-row"' + (lk ? ' data-rk="1" data-tid="' + x.id + '"' : '') + '>' + rkb + '<div class="lt-vm-main" onclick="LT.spOpen(\'' + kind + '\',' + x.id + ')" style="cursor:pointer">' + main + '</div>' + btn + '<button class="lt-rt-btn" onclick="LT.spOpen(\'' + kind + '\',' + x.id + ')">Edit</button></div>';
+  }
+  function spAddBox(kind, ph){
+    return '<div class="lt-cap-row"><input id="lt-spadd-' + kind + '" maxlength="200" placeholder="' + ph + '" onkeydown="if(event.key===\'Enter\'){LT.spAdd(\'' + kind + '\')}"><button onclick="LT.spAdd(\'' + kind + '\')" aria-label="Add">+</button></div>';
+  }
+  function spq(kind){ state.spq = state.spq || {}; return String(state.spq[kind] || "").trim().toLowerCase(); }
+  function spMatch(x, q){ return !q || [x.text, x.title, x.author, x.note, x.who].join(" ").toLowerCase().indexOf(q) >= 0; }
+  function spPanel(title, list, kind, emptyMsg, coll, sid, grp){
+    var q = spq(kind); if (q) { list = list.filter(function(x){ return spMatch(x, q); }); grp = ""; if (!list.length) return ""; }
+    var body = list.map(function(x, i){ return spRow(kind, x, grp ? "sp:" + kind + ":" + grp : "", i + 1); }).join("") || '<div class="lt-empty">' + emptyMsg + '</div>';
+    if (coll) return collSec(sid, title, list.length, function(){ return body; }, false);
+    return '<div class="lt-panel"><div class="lt-panel-head"><h2>' + title + '</h2><span class="lt-tag">' + list.length + '</span></div><div class="lt-panel-body">' + body + '</div></div>';
+  }
+  function spSearchBox(kind){
+    return '<input id="lt-spq-' + kind + '" maxlength="80" placeholder="Search..." autocomplete="off" value="' + escA((state.spq && state.spq[kind]) || "") + '" oninput="LT.spSearch(\'' + kind + '\', this.value)" style="width:100%;font-size:16px;margin-top:8px">';
+  }
+  function spInner(kind){
+    var sp = state.sp; state._force = !!spq(kind); var h = "";
+    if (kind === "med") {
+      h = spPanel("To meditate on", sp.med.filter(function(x){ return x.status !== "done"; }), "med", "Nothing on the list yet", false, "", "open") +
+        spPanel("Meditated on", sp.med.filter(function(x){ return x.status === "done"; }), "med", "None yet", true, "spmeddone");
+    } else if (kind === "book") {
+      h = spPanel("Reading now", sp.book.filter(function(x){ return (x.status || "reading") === "reading"; }), "book", "No book in progress", false, "", "reading") +
+        spPanel("Up next", sp.book.filter(function(x){ return x.status === "queue"; }), "book", "Nothing queued", true, "spbookq", "queue") +
+        spPanel("Finished", sp.book.filter(function(x){ return x.status === "finished"; }), "book", "None yet", true, "spbookf");
+    } else {
+      var q = spq("pray");
+      var active = sp.pray.filter(function(x){ return x.status !== "answered" && spMatch(x, q); });
+      h = prayGroups(active).map(function(g){
+        var key = g.name.toLowerCase();
+        return collSec("spg_" + key.replace(/[^a-z0-9]/g, ""), "From " + esc(g.name), g.items.length, function(){
+          return g.items.map(function(x, i){ return spRow("pray", x, q ? "" : "sp:pray:" + key, i + 1); }).join("");
+        }, true);
+      }).join("") || (q ? '<div class="lt-panel"><div class="lt-panel-body"><div class="lt-empty">No match</div></div></div>' : '<div class="lt-panel"><div class="lt-panel-body"><div class="lt-empty">No requests yet</div></div></div>');
+      var answered = sp.pray.filter(function(x){ return x.status === "answered" && spMatch(x, q); }).sort(function(a, b){ return String(b.answeredOn || "").localeCompare(String(a.answeredOn || "")); });
+      if (!q || answered.length) h += collSec("spprayans", "Answered", answered.length, function(){ return answered.map(function(x){ return spRow("pray", x); }).join("") || '<div class="lt-empty">None yet</div>'; }, false);
+    }
+    state._force = false;
+    return h;
+  }
+  function renderMedBooksBody(){
+    return '<main><div class="lt-panel" style="margin-top:12px"><div class="lt-panel-head"><h2>Things to meditate on</h2></div><div class="lt-panel-body">' + spAddBox("med", "Add something to meditate on...") + spSearchBox("med") + '</div></div>' +
+      '<div id="lt-spl-med">' + spInner("med") + '</div>' +
+      '<div class="lt-panel"><div class="lt-panel-head"><h2>Books</h2></div><div class="lt-panel-body">' + spAddBox("book", "Add a book title...") + spSearchBox("book") + '</div></div>' +
+      '<div id="lt-spl-book">' + spInner("book") + '</div></main>';
+  }
+  function prayFrom(x){ return String(x.who || "").trim() || "Me"; }
+  function prayPeople(){
+    var seen = {}, out = ["Me"];
+    state.sp.pray.forEach(function(x){ var w = prayFrom(x); if (!seen[w.toLowerCase()] && w.toLowerCase() !== "me") { seen[w.toLowerCase()] = 1; out.push(w); } });
+    return out;
+  }
+  function prayGroups(list){
+    var by = {}, order = [];
+    list.forEach(function(x){ var w = prayFrom(x), k = w.toLowerCase(); if (!by[k]) { by[k] = { name: w, items: [] }; order.push(k); } by[k].items.push(x); });
+    order.sort(function(a, b){ return a === "me" ? -1 : (b === "me" ? 1 : by[a].name.localeCompare(by[b].name)); });
+    return order.map(function(k){ return by[k]; });
+  }
+  function renderPrayerBody(){
+    var people = prayPeople();
+    var chips = people.map(function(n){ return '<button class="lt-rt-btn" onclick="document.getElementById(\'lt-spadd-from\').value=this.innerText">' + esc(n) + '</button>'; }).join("");
+    return '<main><div class="lt-panel" style="margin-top:12px"><div class="lt-panel-head"><h2>Add a prayer request</h2></div><div class="lt-panel-body">' +
+      '<div class="lt-field"><label>From who</label><input id="lt-spadd-from" maxlength="40" value="Me" placeholder="Me" autocomplete="off"></div>' +
+      '<div class="lt-chips" style="margin:8px 0 10px">' + chips + '</div>' +
+      '<div class="lt-field"><label>Prayer request</label></div>' + spAddBox("pray", "Who or what to pray for...") + spSearchBox("pray") + '</div></div>' +
+      '<div id="lt-spl-pray">' + spInner("pray") + '</div></main>';
+  }
+  function renderSpEditBody(){
+    var k = state.spk, x = state.sp[k].filter(function(i){ return i.id === state.spid; })[0];
+    if (!x) return '<main><div class="lt-empty">Not found.</div></main>';
+    function fld(label, id, val, ph, ta){ return '<div class="lt-field" style="margin-top:10px"><label>' + label + '</label>' + (ta ? '<textarea id="' + id + '" style="min-height:110px" placeholder="' + ph + '">' + escT(val || "") + '</textarea>' : '<input id="' + id + '" maxlength="200" value="' + escA(val || "") + '" placeholder="' + ph + '">') + '</div>'; }
+    function sel(label, id, opts, val){ return '<div class="lt-field" style="margin-top:10px"><label>' + label + '</label><select id="' + id + '">' + opts.map(function(o){ return '<option value="' + o[0] + '"' + (val === o[0] ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") + '</select></div>'; }
+    var h = '';
+    if (k === "med") h = fld("Meditate on", "lt-sp-a", x.text, "e.g. Psalm 1: delight in the law of the Lord", true) + fld("Notes (optional)", "lt-sp-b", x.note, "What I noticed", false) + sel("Status", "lt-sp-s", [["active", "To meditate on"], ["done", "Meditated on"]], x.status || "active");
+    else if (k === "pray") h = fld("Request", "lt-sp-a", x.text, "What to pray for", true) + fld("From who (blank means Me)", "lt-sp-b", x.who, "Me", false) + sel("Status", "lt-sp-s", [["active", "Praying for"], ["answered", "Answered"]], x.status || "active");
+    else h = fld("Title", "lt-sp-a", x.title, "Book title", false) + fld("Author (optional)", "lt-sp-b", x.author, "Author", false) +
+      sel("Track progress by", "lt-sp-u", [["chapter", "Chapter"], ["page", "Page"]], x.unit || "chapter") +
+      '<div class="lt-food-row2" style="margin-top:10px"><div class="lt-field"><label>Where I am</label><input id="lt-sp-c" inputmode="numeric" maxlength="5" value="' + escA(x.cur || "") + '"></div><div class="lt-field"><label>Out of (optional)</label><input id="lt-sp-t" inputmode="numeric" maxlength="5" value="' + escA(x.total || "") + '"></div></div>' +
+      sel("Status", "lt-sp-s", [["reading", "Reading now"], ["queue", "Up next"], ["finished", "Finished"]], x.status || "reading") + fld("Notes (optional)", "lt-sp-n", x.note, "Thoughts, key ideas", true);
+    return '<main><div class="lt-panel" style="margin-top:12px"><div class="lt-panel-body">' + h + '<div class="lt-save-msg" id="lt-sp-msg"></div>' +
+      '<button class="lt-add-btn" style="width:100%;margin-top:12px" onclick="LT.spSave()">Save changes</button>' +
+      '<button class="lt-export-btn" style="color:var(--deepred);margin-top:10px" onclick="LT.spDelete()">Delete</button></div></div></main>';
   }
 
   /* one card at a time: text hidden until you reveal it */
@@ -3666,6 +3769,40 @@
       }
       render();
     },
+    spAdd: function(kind){
+      var el = document.getElementById("lt-spadd-" + kind), v = el ? String(el.value || "").trim() : "";
+      if (!v) return;
+      var item = kind === "med" ? { id: uid(), text: v, status: "active" } : (kind === "pray" ? { id: uid(), text: v, who: (function(){ var f = document.getElementById("lt-spadd-from"), w = f ? String(f.value || "").trim() : ""; return (!w || w.toLowerCase() === "me") ? "" : w; })(), status: "active", added: realToday() } : { id: uid(), title: v, unit: "chapter", cur: 0, total: 0, status: "reading" });
+      state.sp[kind].unshift(item); saveSp(); render();
+    },
+    spDone: function(kind, id){
+      var x = state.sp[kind].filter(function(i){ return i.id === id; })[0]; if (!x) return;
+      if (kind === "pray") { x.status = "answered"; x.answeredOn = realToday(); } else x.status = "done";
+      saveSp(); render();
+    },
+    bookPlus: function(id){
+      var x = state.sp.book.filter(function(i){ return i.id === id; })[0]; if (!x) return;
+      x.cur = (+x.cur || 0) + 1;
+      if (+x.total && x.cur >= +x.total) { x.cur = +x.total; x.status = "finished"; }
+      saveSp(); render();
+    },
+    spOpen: function(kind, id){ state.spk = kind; state.spid = id; LT.goFrom("spedit", SP_KEY[kind]); },
+    spSave: function(){
+      var k = state.spk, x = state.sp[k].filter(function(i){ return i.id === state.spid; })[0]; if (!x) return;
+      function g(i){ var e = document.getElementById(i); return e ? String(e.value || "").trim() : ""; }
+      var a = g("lt-sp-a");
+      if (!a) { var m = document.getElementById("lt-sp-msg"); if (m) m.textContent = "This can’t be blank."; return; }
+      if (k === "med") { x.text = a; x.note = g("lt-sp-b"); x.status = g("lt-sp-s") || "active"; }
+      else if (k === "pray") { x.text = a; x.who = (g("lt-sp-b").toLowerCase() === "me") ? "" : g("lt-sp-b"); var ns = g("lt-sp-s") || "active"; if (ns === "answered" && x.status !== "answered") x.answeredOn = realToday(); x.status = ns; }
+      else { x.title = a; x.author = g("lt-sp-b"); x.unit = g("lt-sp-u") || "chapter"; x.cur = parseInt(g("lt-sp-c"), 10) || 0; x.total = parseInt(g("lt-sp-t"), 10) || 0; x.status = g("lt-sp-s") || "reading"; x.note = g("lt-sp-n"); }
+      saveSp(); LT.goTo(SP_KEY[k]);
+    },
+    spDelete: function(){
+      var k = state.spk;
+      uiDialog("Delete this? This can’t be undone.", { ok: "Delete", danger: true, onOk: function(){
+        state.sp[k] = state.sp[k].filter(function(i){ return i.id !== state.spid; }); saveSp(); LT.goTo(SP_KEY[k]);
+      } });
+    },
     vmSearch: function(v){ state.vmq = v; var e = document.getElementById("lt-vm-list"); if (e) e.innerHTML = verseMgrRows(); },
     vOpenMgr: function(id){ state.vid = id; state.vdraft = null; state.vfrom = "versemgr"; LT.goFrom("verse", "versemgr"); },
     vOpen: function(id){ state.vfrom = null; state.vid = id; state.vdraft = null; LT.goTo("verse"); },
@@ -4054,7 +4191,46 @@
       else p.tasks.splice(p.tasks.indexOf(others[Math.max(0, idx)]), 0, x);
       saveProj(); render();
     },
+    spSearch: function(kind, v){ state.spq = state.spq || {}; state.spq[kind] = v; var e = document.getElementById("lt-spl-" + kind); if (e) e.innerHTML = spInner(kind); },
+    bookStart: function(id){ var x = state.sp.book.filter(function(i){ return i.id === id; })[0]; if (!x) return; x.status = "reading"; saveSp(); render(); },
+    spWho: function(tid){
+      var x = state.sp.pray.filter(function(t){ return t.id === tid; })[0]; if (!x) return;
+      function setW(n){ n = String(n || "").trim(); x.who = (!n || n.toLowerCase() === "me") ? "" : n; saveSp(); render(); }
+      var cur = prayFrom(x).toLowerCase();
+      var opts = prayPeople().filter(function(n){ return n.toLowerCase() !== cur; }).map(function(n){ return { label: n, value: n }; });
+      opts.push({ label: "Someone new...", value: "\u0001new" });
+      uiChoose("Move to which person?", x.text, opts, function(v){
+        if (v === "\u0001new") uiDialog("Who is this request from?", { input: true, ok: "Move", placeholder: "Name", onOk: setW });
+        else setW(v);
+      });
+    },
+    spMenu: function(lk, tid){
+      var o = LT.spOpenOf(lk), x = o.arr.filter(function(t){ return t.id === tid; })[0]; if (!x) return;
+      var opts = [{ label: "Send to top", value: "top" }, { label: "Send to bottom", value: "bottom" }, { label: "Move to position...", value: "pos" }];
+      if (lk.indexOf("sp:pray:") === 0) opts.push({ label: "Move to another person...", value: "who" });
+      uiChoose("Move this", x.text || x.title || "", opts, function(v){
+        if (v === "top") LT.listMove(lk, tid, 0);
+        else if (v === "bottom") LT.listMove(lk, tid, 1e9);
+        else if (v === "who") LT.spWho(tid);
+        else LT.listRankPrompt(lk, tid, true);
+      });
+    },
+    spOpenOf: function(lk){
+      var p = String(lk).split(":"), kind = p[1], grp = p.slice(2).join(":");
+      var pred = kind === "med" ? function(x){ return x.status !== "done"; }
+        : kind === "book" ? function(x){ return (x.status || "reading") === grp; }
+        : function(x){ return x.status !== "answered" && prayFrom(x).toLowerCase() === grp; };
+      return { arr: state.sp[kind], pred: pred };
+    },
     listMove: function(lk, tid, idx){
+      if (lk.indexOf("sp:") === 0) {
+        var o = LT.spOpenOf(lk), arr = o.arr, x = arr.filter(function(t){ return t.id === tid; })[0]; if (!x) return;
+        arr.splice(arr.indexOf(x), 1);
+        var others = arr.filter(o.pred);
+        if (idx >= others.length) { var last = others[others.length - 1]; arr.splice(last ? arr.indexOf(last) + 1 : arr.length, 0, x); }
+        else arr.splice(arr.indexOf(others[Math.max(0, idx)]), 0, x);
+        saveSp(); render(); return;
+      }
       function put(arr, x, isOpen){
         var others = arr.filter(isOpen);
         if (idx >= others.length) { var last = others[others.length - 1]; arr.splice(last ? arr.indexOf(last) + 1 : arr.length, 0, x); }
@@ -4072,9 +4248,11 @@
         savePlan(key, pl); render();
       }
     },
-    listRankPrompt: function(lk, tid){
+    listRankPrompt: function(lk, tid, direct){
+      if (lk.indexOf("sp:") === 0 && !direct) { LT.spMenu(lk, tid); return; }
       var open = [];
-      if (lk.indexOf("h:") === 0) open = state.h.filter(function(t){ return t.bucket === lk.slice(2) && !t.done; });
+      if (lk.indexOf("sp:") === 0) { var o = LT.spOpenOf(lk); open = o.arr.filter(o.pred); }
+      else if (lk.indexOf("h:") === 0) open = state.h.filter(function(t){ return t.bucket === lk.slice(2) && !t.done; });
       else if (lk.indexOf("plan:") === 0) open = planOf(lk.slice(5)).items.filter(function(t){ return !t.done; });
       var cur = 0; open.forEach(function(t, i){ if (t.id === tid) cur = i + 1; });
       uiDialog("Move to position (1 to " + open.length + "). Now at #" + cur + ".", { input: true, numeric: true, ok: "Move", placeholder: "e.g. 1", onOk: function(v){
@@ -4783,7 +4961,7 @@
   }
   document.addEventListener("pointerdown", function(e){
     var h = e.target.closest && e.target.closest(".lt-rank"); if (!h) return;
-    var row = h.closest(".lt-task-row"); if (!row) return;
+    var row = h.closest(".lt-task-row, .lt-vm-row"); if (!row) return;
     st = { h: h, row: row, cont: row.parentElement, pid: +h.getAttribute("data-pid"), lk: h.getAttribute("data-lk") || "", tid: +h.getAttribute("data-tid"), y0: e.clientY, cy: e.clientY, cx: e.clientX, moved: false, sc: scroller(row), rows: [] };
     try { h.setPointerCapture(e.pointerId); } catch(x){}
   });
