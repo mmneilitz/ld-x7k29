@@ -203,6 +203,9 @@
   #lt-root .lt-task-row input.lt-pts-in { width: 54px; flex: none; padding: 6px 4px; text-align: center; }
   #lt-root .lt-add-btn, #lt-root .lt-btn-sm, #lt-root .lt-chip-rt.on, #lt-root .lt-seg button.on, #lt-root .lt-cap-row button:not(.lt-cap-tasks), #lt-root .lt-revchip.on, #lt-root .lt-tasks-home.work .lt-chip-rt.on, #lt-root .lt-chip-rt.vs.on, #lt-root .lt-tk-inbox.lt-alert .lt-panel-head .lt-tag, #lt-root .lt-proj-hd.has .lt-tag { color: #000 !important; }
   #lt-root .lt-tasks-home.p-mind { --teal: var(--violet); }
+  #lt-root .lt-vm-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+  #lt-root .lt-vm-row:last-child { border-bottom: 0; }
+  #lt-root .lt-vm-main { flex: 1; min-width: 0; font-size: 15px; }
   #lt-root .lt-addrow { display: flex; justify-content: flex-end; gap: 8px; margin: -2px 0 6px; }
   #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 4px; flex-wrap: nowrap; }
   #lt-root .lt-open-1 h2 { white-space: nowrap; flex: none; font-size: 10.5px; letter-spacing: 0.04em; }
@@ -642,8 +645,8 @@
   var MIDDAY_ITEMS = [];
   var SMOOTHIE_ITEMS = [["Smoothie 1","smoothie_0800"],["Smoothie 2","smoothie_1100"],["Smoothie 3 (bonus)","smoothie_1500"]];
   var DEFAULT_TARGETS = { calories: 2400, protein: 180, carbs: 220, fat: 80, waterBottles: 6, bottleOz: 20 };
-  var SUBSCREEN_PARENT = { search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
-  var SUBSCREEN_TITLE = { search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
+  var SUBSCREEN_PARENT = { versemgr: "verses", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
+  var SUBSCREEN_TITLE = { versemgr: "Verse Management", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
   var MOOD_OPTIONS = ["Happy","Neutral","Stressed / nervous","Sad","Frustrated","Excited","Other"];
 
   var state = {
@@ -961,7 +964,7 @@
   var PILLARS = [{id:"body",name:"Body"},{id:"mind",name:"Mind"},{id:"soul",name:"Soul"},{id:"spirit",name:"Spirit"}];
   var MEAL_SLOTS = [["Breakfast","07:00"],["Lunch","11:00"],["Dinner","16:00"],["Snack","18:00"]];
   var SECTION_SCREENS = ["wakeup","food","morningwarmup","workout","water","evening","midday"];
-  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
+  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
   function hasv(v){ return v!==undefined && v!==null && v!==""; }
   function clampN(v,a,b){ return Math.max(a, Math.min(b, v)); }
   function r1d(v){ return Math.round(v*10)/10; }
@@ -1965,7 +1968,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 8, 8:30 AM";
+  var APP_BUILD = "Dec 8, 9:50 AM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2050,7 +2053,7 @@
     var t = state.tab;
     document.getElementById("lt-root").className = SCREEN_PILLAR[t] ? "p-"+SCREEN_PILLAR[t] : "";
     if (SUBSCREEN_PARENT.hasOwnProperty(t)) {
-      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
+      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
       var parentTab = (state.returnTo && state.returnTo.screen === t) ? state.returnTo.to : SUBSCREEN_PARENT[t];
       var sec = state.res.sec[t];
       var strip = (SECTION_SCREENS.indexOf(t) >= 0 && sec) ? '<div class="lt-ptsstrip">Points on this screen: <b>'+fmt(sec.gain)+' / '+fmt(sec.max)+'</b></div>' : '';
@@ -2791,24 +2794,34 @@
     return (rows || '<div class="lt-empty" style="padding:6px 0">Nothing planned yet. Use Move… → Today’s plan on a task.</div>') +
       (tot !== WORK_PTS && pl.items.length ? '<div class="lt-warn">Plan adds up to ' + tot + ', not ' + WORK_PTS + '. Set points in the morning review.</div>' : '');
   }
+  function tMatch(t){
+    var q = String(state.tq || "").trim().toLowerCase();
+    if (!q) return true;
+    var words = q.split(/\s+/);
+    var hay = ((t.text || "") + " " + (t.notes || "") + " " + (t.subs || []).map(function(x){ return x.text; }).join(" ") + " " + (t.links || []).map(function(x){ return x.label + " " + (x.url || ""); }).join(" ")).toLowerCase();
+    return words.every(function(w){ return hay.indexOf(w) >= 0; });
+  }
   function tasksScreenHtml(home, rev){
-    var key = dateKey(state.dateObj), kind = home ? "home" : "work", wd = isWorkDay(key);
+    var tq = String(state.tq || "").trim(), key = dateKey(state.dateObj), kind = home ? "home" : "work", wd = isWorkDay(key);
     var projs = home ? state.hprojects : state.projects;
     var active = projs.filter(function(p){ return (p.status || "active") === "active"; });
     var hold = projs.filter(function(p){ return p.status === "hold"; });
     var arch = projs.filter(function(p){ return p.status === "archived"; });
     var inboxItems = home ? hOpen("inbox") : state.wi, ikind = home ? "home" : "wi";
     var todayOpts = home ? '<option value="atwork">Today at Work</option><option value="athome">Today at Home</option>' : (wd ? '<option value="__plan">Today’s plan</option>' : "");
+    var inboxAll = inboxItems;
+    if (tq) inboxItems = inboxItems.filter(tMatch);
     var inboxBody = inboxItems.map(function(t){
       var sel = '<select class="lt-mv" onchange="LT.' + (home ? "fileHome" : "fileWork") + '(' + t.id + ',this.value)"><option value="">Move…</option>' + todayOpts +
         '<option value="__sched">Schedule…</option>' + pOpts(active, -1) + '<option value="__new">+ New project…</option></select>';
       return ibxItem(t, ikind, sel);
-    }).join("") || '<div class="lt-empty">Inbox clear ✓</div>';
+    }).join("") || '<div class="lt-empty">' + (tq ? "No matches" : "Inbox clear ✓") + '</div>';
     var openTotal = 0;
     var pj = active.map(function(p){
       var open = p.tasks.filter(function(x){ return !x.done; }), done = p.tasks.filter(function(x){ return x.done; }), pk = "p:" + p.id;
+      if (tq) { open = open.filter(tMatch); done = []; if (!open.length) return ""; }
       openTotal += open.length;
-      var sid = (home ? "hp" : "pj") + p.id, isOpen = isOpenSec(sid, false);
+      var sid = (home ? "hp" : "pj") + p.id, isOpen = tq ? true : isOpenSec(sid, false);
       function mvp(x){
         var o = '<option value="">Move…</option>' + todayOpts + '<option value="inbox">Back to inbox</option><option value="__sched">Schedule…</option><option value="__wait">' + (x.waiting ? "Not waiting" : "Mark waiting") + '</option>' + pOpts(active, p.id);
         return '<select class="lt-mv" onchange="LT.moveFromProj(' + p.id + ',' + x.id + ',this.value)">' + o + '</select>';
@@ -2828,10 +2841,11 @@
       var tg = function(b, pts){ var a = hAll(b), d = a.filter(function(x){ return x.done; }).length; return d + " / " + a.length + " done · " + pts + " pts"; };
       var pw = pinnedProj("atwork", "Today at Work", tg("atwork", 5), homeBucketBody("atwork"));
       var ph = pinnedProj("athome", "Today at Home", tg("athome", 10), homeBucketBody("athome"));
+      if (tq) { if (!hAll("atwork").some(tMatch)) pw = ""; if (!hAll("athome").some(tMatch)) ph = ""; }
       pins = (rev && home && wd) ? pw + ph : (workViewNow() ? pw + ph : ph + pw);
     } else if (wd) {
       var pl = planOf(key);
-      pins = pinnedProj("plan", "Today’s plan", fmt(planDone(pl)) + " / " + planPts(pl) + " pts", planProjBody(key, rev));
+      pins = (!tq || pl.items.some(function(i){ return tMatch({ text: i.text }); })) ? pinnedProj("plan", "Today’s plan", fmt(planDone(pl)) + " / " + planPts(pl) + " pts", planProjBody(key, rev)) : "";
     }
     var review = (!home && !wd)
       ? '<button class="lt-rt-link" style="border-left-color:var(--slate)" onclick="LT.goTo(\'pillar_work\')"><span class="t">Work day: Off</span><span class="c">tap to change</span><span class="go">›</span></button>'
@@ -2863,14 +2877,16 @@
       }
       review = "";
     }
-    return '<main>' + revTop + '<div class="lt-panel lt-tk-cap" style="margin-top:12px"><div class="lt-panel-body">' + capRow(kind, home ? "Capture for home..." : "Capture for work...") + '</div></div>' +
-      panelSec("Inbox", inboxItems.length ? inboxItems.length + " to sort" : "clear ✓", inboxBody, "lt-tk-inbox" + (inboxItems.length ? " lt-alert" : "")) +
-      review +
-      panelSec("Projects", active.length + " active · " + openTotal + " open", pins + (active.length > 1 ? '<div class="lt-chips" style="margin:2px 0 8px"><button class="lt-rt-btn" onclick="LT.projAll(' + (home ? "true" : "false") + ',true)">Expand all</button><button class="lt-rt-btn" onclick="LT.projAll(' + (home ? "true" : "false") + ',false)">Collapse all</button></div>' : "") + (pj || '<div class="lt-empty">No active projects yet. Add one at the bottom of this screen.</div>'), "lt-tk-proj") +
-      panelSec("Scheduled", fUpcoming().filter(function(f){ return f.kind === kind; }).length, scheduledBody(kind), "lt-tk-sched") +
-      (hold.length ? collSec(home ? "hhold" : "hold", "On hold", hold.length, function(){ return plist(hold); }, false) : "") +
-      (arch.length ? collSec(home ? "harch" : "arch", "Archived", arch.length, function(){ return plist(arch); }, false) : "") +
-      (projs.length ? collSec(home ? "hmgr" : "mgr", "Manage projects (status, rename, delete)", projs.length, mgrRows, false) : "") +
+    var tbox = '<div class="lt-panel lt-tk-find"><div class="lt-panel-body"><input id="lt-tq" type="search" maxlength="120" placeholder="Search these tasks..." autocomplete="off" value="' + escA(state.tq || "") + '" oninput="LT.tSearch(this.value)" style="width:100%;font-size:16px"></div></div>';
+    var onlyHits = tq ? true : false;
+    return '<main>' + revTop + '<div class="lt-panel lt-tk-cap" style="margin-top:12px"><div class="lt-panel-body">' + capRow(kind, home ? "Capture for home..." : "Capture for work...") + '</div></div>' + tbox + '<div id="lt-tbody" style="display:contents">' +
+      ((tq && !inboxItems.length) ? "" : panelSec("Inbox", tq ? inboxItems.length + " found" : (inboxItems.length ? inboxItems.length + " to sort" : "clear ✓"), inboxBody, "lt-tk-inbox" + (inboxItems.length && !tq ? " lt-alert" : ""))) +
+      (tq ? "" : review) +
+      ((tq && !pj && !pins) ? "" : panelSec("Projects", active.length + " active · " + openTotal + " open", pins + (active.length > 1 ? '<div class="lt-chips" style="margin:2px 0 8px"><button class="lt-rt-btn" onclick="LT.projAll(' + (home ? "true" : "false") + ',true)">Expand all</button><button class="lt-rt-btn" onclick="LT.projAll(' + (home ? "true" : "false") + ',false)">Collapse all</button></div>' : "") + (pj || '<div class="lt-empty">No active projects yet. Add one at the bottom of this screen.</div>'), "lt-tk-proj")) +
+      (tq ? ((!pj && !pins && !inboxItems.length) ? '<div class="lt-empty">No open tasks match “' + esc(tq) + '”.</div>' : "") : panelSec("Scheduled", fUpcoming().filter(function(f){ return f.kind === kind; }).length, scheduledBody(kind), "lt-tk-sched")) +
+      ((hold.length && !tq) ? collSec(home ? "hhold" : "hold", "On hold", hold.length, function(){ return plist(hold); }, false) : "") +
+      ((arch.length && !tq) ? collSec(home ? "harch" : "arch", "Archived", arch.length, function(){ return plist(arch); }, false) : "") +
+      ((projs.length && !tq) ? collSec(home ? "hmgr" : "mgr", "Manage projects (status, rename, delete)", projs.length, mgrRows, false) : "") + '</div>' +
       '<div class="lt-panel" style="margin-top:18px"><div class="lt-panel-body"><div class="lt-cap-row ' + kind + '"><input id="' + (home ? "lt-newhproj" : "lt-newproj") + '" maxlength="120" placeholder="' + (home ? "New home project name..." : "New project name...") + '" onkeydown="if(event.key===\'Enter\'){LT.' + (home ? "hProjAdd" : "projAdd") + '()}"><button onclick="LT.' + (home ? "hProjAdd" : "projAdd") + '()" aria-label="Add">+</button></div></div></div>' + revBot + '</main>';
   }
   function renderHomeTasksBody(){ return tasksScreenHtml(true); }
@@ -3036,6 +3052,21 @@
   function saveVW(){ lsSet("lt:vweek", state.vweek); }
   function vById(id){ return state.verses.filter(function(v){ return v.id === id; })[0]; }
   function vLearning(){ return state.verses.filter(function(v){ return v.status === "learning"; })[0]; }
+  /* Bible order: Genesis first, Revelation last */
+  var BIBLE_BOOKS = ["genesis","exodus","leviticus","numbers","deuteronomy","joshua","judges","ruth","1 samuel","2 samuel","1 kings","2 kings","1 chronicles","2 chronicles","ezra","nehemiah","esther","job","psalms","proverbs","ecclesiastes","song of solomon","isaiah","jeremiah","lamentations","ezekiel","daniel","hosea","joel","amos","obadiah","jonah","micah","nahum","habakkuk","zephaniah","haggai","zechariah","malachi","matthew","mark","luke","john","acts","romans","1 corinthians","2 corinthians","galatians","ephesians","philippians","colossians","1 thessalonians","2 thessalonians","1 timothy","2 timothy","titus","philemon","hebrews","james","1 peter","2 peter","1 john","2 john","3 john","jude","revelation"];
+  var BIBLE_ALIAS = { "psalm":"psalms","ps":"psalms","song of songs":"song of solomon","song":"song of solomon","revelations":"revelation","rev":"revelation","gen":"genesis","ex":"exodus","lev":"leviticus","num":"numbers","deut":"deuteronomy","josh":"joshua","judg":"judges","prov":"proverbs","eccl":"ecclesiastes","isa":"isaiah","jer":"jeremiah","ezek":"ezekiel","dan":"daniel","matt":"matthew","rom":"romans","gal":"galatians","eph":"ephesians","phil":"philippians","col":"colossians","heb":"hebrews","jas":"james" };
+  function bibleKey(cite){
+    var t = String(cite || "").toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
+    t = t.replace(/^(iii|ii|i|1st|2nd|3rd|first|second|third)\s+/, function(m){ var x = m.trim(); return ({ i: "1", ii: "2", iii: "3", "1st": "1", "2nd": "2", "3rd": "3", first: "1", second: "2", third: "3" })[x] + " "; });
+    t = t.replace(/^(\d)(?=[a-z])/, "$1 ");
+    var m = t.match(/^((?:\d\s)?[a-z][a-z ]*?)\s*(?=\d|$)(\d+)?(?:\s*:\s*(\d+))?/), name = m ? m[1].trim() : t, ch = m && m[2] ? +m[2] : 0, vs = m && m[3] ? +m[3] : 0;
+    name = BIBLE_ALIAS[name] || name;
+    var bi = BIBLE_BOOKS.indexOf(name);
+    if (bi < 0) { for (var i = 0; i < BIBLE_BOOKS.length; i++) { if (BIBLE_BOOKS[i].indexOf(name) === 0) { bi = i; break; } } }
+    if (bi < 0) bi = 999;
+    return bi * 1000000 + ch * 1000 + vs;
+  }
+  function byBible(a, b){ return bibleKey(a.cite) - bibleKey(b.cite) || String(a.cite).localeCompare(String(b.cite)); }
   function vMemorized(){ return state.verses.filter(function(v){ return v.status === "memorized"; }); }
   function vName(v){ return v.cite + (v.title ? " · " + v.title : ""); }
   function vDateLabel(k){ return k ? fLabel(k) : "—"; }
@@ -3102,8 +3133,8 @@
     if (state.vr) return renderVerseSession();
     var tk = realToday(), d = todayRec(), lv = vLearning();
     var mDone = Math.min(V_MORN, vMornDone(d)), dDone = +d.vday || 0, pool = vMemorized().length;
-    var queue = state.verses.filter(function(v){ return v.status === "queue"; });
-    var mem = state.verses.filter(function(v){ return v.status === "memorized"; }).sort(function(a, b){ return (a.last || "") < (b.last || "") ? -1 : 1; });
+    var queue = state.verses.filter(function(v){ return v.status === "queue"; }).sort(byBible);
+    var mem = state.verses.filter(function(v){ return v.status === "memorized"; }).sort(byBible);
     var html = '<main>';
 
     /* morning review */
@@ -3154,8 +3185,32 @@
     }
     html += collSec("vqueue", "Queue (to learn)", queue.length, function(){ return queue.map(row).join("") || '<div class="lt-empty">Queue is empty</div>'; }, true) +
             collSec("vmem", "Memorized", mem.length, function(){ return mem.map(row).join("") || '<div class="lt-empty">None yet</div>'; }, false) +
-            '<button class="lt-btn-sm" style="margin:4px 0 14px" onclick="LT.vOpen(\'new\')">+ Add a verse</button>';
+            '<button class="lt-add-btn" style="width:100%;height:48px;margin:6px 0 14px;font-size:15px;font-weight:800" onclick="LT.goTo(\'versemgr\')">Verse Management</button>';
     return html + '</main>';
+  }
+
+  function verseMgrRows(){
+    var q = String(state.vmq || "").trim().toLowerCase(), words = q ? q.split(/\s+/) : [];
+    function hit(v){ if (!words.length) return true; var h = ((v.cite || "") + " " + (v.title || "") + " " + (v.text || "")).toLowerCase(); return words.every(function(w){ return h.indexOf(w) >= 0; }); }
+    function row(v){
+      var tx = String(v.text || ""), pv = tx.length > 140 ? tx.slice(0, 140) + "…" : tx;
+      return '<div class="lt-vm-row"><div class="lt-vm-main"><div><b>' + esc(v.cite) + '</b>' + (v.title ? ' <span class="lt-rt-sub">' + esc(v.title) + '</span>' : '') + '</div><div class="lt-rt-sub" style="white-space:normal;margin-top:2px">' + esc(pv) + '</div></div>' +
+        '<button class="lt-rt-btn" onclick="LT.vOpenMgr(' + v.id + ')">Edit</button></div>';
+    }
+    var groups = [["learning", "Verse of the week"], ["queue", "Queue (to learn)"], ["memorized", "Memorized"]], out = "";
+    groups.forEach(function(g){
+      var list = state.verses.filter(function(v){ return v.status === g[0] && hit(v); });
+      list.sort(byBible);
+      if (!list.length) return;
+      out += '<div class="lt-panel"><div class="lt-panel-head"><h2>' + g[1] + '</h2><span class="lt-tag">' + list.length + '</span></div><div class="lt-panel-body">' + list.map(row).join("") + '</div></div>';
+    });
+    return out || '<div class="lt-empty">No verses match.</div>';
+  }
+  function renderVerseMgrBody(){
+    return '<main><div class="lt-panel" style="margin-top:12px"><div class="lt-panel-body">' +
+      '<input id="lt-vmq" type="search" maxlength="80" placeholder="Search verses..." autocomplete="off" value="' + escA(state.vmq || "") + '" oninput="LT.vmSearch(this.value)" style="width:100%;font-size:16px">' +
+      '<button class="lt-add-btn" style="width:100%;margin-top:10px" onclick="LT.vOpenMgr(\'new\')">+ Add a verse</button></div></div>' +
+      '<div id="lt-vm-list" style="display:contents">' + verseMgrRows() + '</div></main>';
   }
 
   /* one card at a time: text hidden until you reveal it */
@@ -3531,7 +3586,7 @@
       else go();
     },
     vPickDialog: function(){
-      var q = state.verses.filter(function(v){ return v.status === "queue"; });
+      var q = state.verses.filter(function(v){ return v.status === "queue"; }).sort(byBible);
       if (!q.length) { uiDialog("The Queue is empty. Add a verse first.", { cancel: false, ok: "OK" }); return; }
       uiChoose("Pick this week’s verse", "", q.map(function(v){ return { label: vName(v), value: String(v.id) }; }), function(val){ LT.vPick(+val); });
     },
@@ -3611,7 +3666,9 @@
       }
       render();
     },
-    vOpen: function(id){ state.vid = id; state.vdraft = null; LT.goTo("verse"); },
+    vmSearch: function(v){ state.vmq = v; var e = document.getElementById("lt-vm-list"); if (e) e.innerHTML = verseMgrRows(); },
+    vOpenMgr: function(id){ state.vid = id; state.vdraft = null; state.vfrom = "versemgr"; LT.goFrom("verse", "versemgr"); },
+    vOpen: function(id){ state.vfrom = null; state.vid = id; state.vdraft = null; LT.goTo("verse"); },
     vSave: function(){
       var cite = String(document.getElementById("lt-v-cite").value || "").trim(), title = String(document.getElementById("lt-v-title").value || "").trim();
       var text = String(document.getElementById("lt-v-text").value || "").trim(), stEl = document.getElementById("lt-v-status");
@@ -3628,14 +3685,14 @@
         if (status === "memorized" && was !== "memorized") { v.box = 1; v.next = shiftKey(tk, cfg.gaps[0]); }
         if (status === "queue") { delete v.next; }
       }
-      saveV(); state.vdraft = null; LT.goTo("verses");
+      saveV(); state.vdraft = null; var bk = state.vfrom || "verses"; state.vfrom = null; LT.goTo(bk);
     },
     vDelete: function(){
       var v = vById(state.vid); if (!v) return;
       uiDialog("Delete " + v.cite + "? This can’t be undone.", { ok: "Delete", danger: true, onOk: function(){
         if (v.status === "learning") { state.vweek = {}; saveVW(); }
         state.verses = state.verses.filter(function(x){ return x.id !== v.id; });
-        saveV(); state.vdraft = null; LT.goTo("verses");
+        saveV(); state.vdraft = null; var bk2 = state.vfrom || "verses"; state.vfrom = null; LT.goTo(bk2);
       } });
     },
     saveVerseCfg: function(){
@@ -4112,7 +4169,19 @@
   };
 
   window.LT = {
-    goTo: function(tab){ if (!(state.returnTo && state.returnTo.screen === tab)) state.returnTo = null; state.tab = tab; render(); },
+    tSearch: function(v){
+      state.tq = v;
+      var map = { tasks: [true, false], hinbox: [true, false], worktasks: [false, false], winbox: [false, false], projects: [false, false], hplan: [true, true], plan: [false, true] }[state.tab];
+      if (!map) return;
+      var h = tasksScreenHtml(map[0], map[1]), tag = '<div id="lt-tbody" style="display:contents">';
+      var a = h.indexOf(tag), b = h.lastIndexOf('</div>' + (map[1] ? "" : ""), h.length);
+      var box = document.getElementById("lt-tbody");
+      if (!box || a < 0) return;
+      var start = a + tag.length, end = h.indexOf("<div class=\"lt-panel\" style=\"margin-top:18px\">", start);
+      if (end < 0) return;
+      box.innerHTML = h.slice(start, end).replace(/<\/div>\s*$/, "");
+    },
+    goTo: function(tab){ if (tab !== state.tab) state.tq = ""; if (!(state.returnTo && state.returnTo.screen === tab)) state.returnTo = null; state.tab = tab; render(); },
     addCount: function(k){ var d = state.day; d.counts = d.counts || {}; d.counts[k] = (+d.counts[k] || 0) + 1; saveDay(dateKey(state.dateObj), d); render(); },
     removeCount: function(k){ var d = state.day; d.counts = d.counts || {}; d.counts[k] = Math.max(0, (+d.counts[k] || 0) - 1); saveDay(dateKey(state.dateObj), d); render(); },
     addPerson: function(){
@@ -4205,7 +4274,7 @@
       try { localStorage.setItem("lt:week:" + weekStartKey(), JSON.stringify(w)); } catch(e){}
       render();
     },
-    goFrom: function(tab, back){ state.returnTo = { screen: tab, to: back }; state.tab = tab; render(); },
+    goFrom: function(tab, back){ if (tab !== state.tab) state.tq = ""; state.returnTo = { screen: tab, to: back }; state.tab = tab; render(); },
     addSmoothie: function(){ var ks = ["smoothie_0800","smoothie_1100","smoothie_1500"]; for (var i = 0; i < ks.length; i++) { if (!state.day.workoutChecks[ks[i]]) { state.day.workoutChecks[ks[i]] = true; break; } } saveDay(dateKey(state.dateObj), state.day); render(); },
     removeSmoothie: function(){ var ks = ["smoothie_0800","smoothie_1100","smoothie_1500"]; for (var i = ks.length - 1; i >= 0; i--) { if (state.day.workoutChecks[ks[i]]) { state.day.workoutChecks[ks[i]] = false; break; } } saveDay(dateKey(state.dateObj), state.day); render(); },
     setQuality: function(v){ state.day.foodQuality = v; saveDay(dateKey(state.dateObj), state.day); render(); },
