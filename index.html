@@ -651,8 +651,8 @@
   var MIDDAY_ITEMS = [];
   var SMOOTHIE_ITEMS = [["Smoothie 1","smoothie_0800"],["Smoothie 2","smoothie_1100"],["Smoothie 3 (bonus)","smoothie_1500"]];
   var DEFAULT_TARGETS = { calories: 2400, protein: 180, carbs: 220, fat: 80, waterBottles: 6, bottleOz: 20 };
-  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", sibooks: "pillar_mind", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "verses", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
-  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", sibooks: "Self-Improvement Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
+  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", sibooks: "pillar_mind", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "pillar_spirit", vmornscr: "pillar_spirit", vweekscr: "pillar_spirit", vdayscr: "pillar_spirit", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
+  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", sibooks: "Self-Improvement Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", vmornscr: "Morning Memory Verse", vweekscr: "This Week’s Verse", vdayscr: "Daily Memory Verse", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
   var MOOD_OPTIONS = ["Happy","Neutral","Stressed / nervous","Sad","Frustrated","Excited","Other"];
 
   var state = {
@@ -970,7 +970,7 @@
   var PILLARS = [{id:"body",name:"Body"},{id:"mind",name:"Mind"},{id:"soul",name:"Soul"},{id:"spirit",name:"Spirit"}];
   var MEAL_SLOTS = [["Breakfast","07:00"],["Lunch","11:00"],["Dinner","16:00"],["Snack","18:00"]];
   var SECTION_SCREENS = ["wakeup","food","morningwarmup","workout","water","evening","midday"];
-  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", meditbooks:"spirit", sibooks:"mind", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
+  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", vmornscr:"spirit", vweekscr:"spirit", vdayscr:"spirit", meditbooks:"spirit", sibooks:"mind", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
   function hasv(v){ return v!==undefined && v!==null && v!==""; }
   function clampN(v,a,b){ return Math.max(a, Math.min(b, v)); }
   function r1d(v){ return Math.round(v*10)/10; }
@@ -1013,13 +1013,11 @@
     {id:"asl",p:"mind",g:"Habits",screen:"pillar_mind",key:"asl",label:"10 Minutes of ASL",max:30,gain:chk("asl",30)},
     {id:"journal",p:"mind",g:"Habits",screen:"pillar_mind",key:"journal",label:"Journaling",max:30,gain:chk("journal",30)},
     {id:"email",p:"mind",g:"Habits",screen:"pillar_mind",key:"emailzero",label:"Personal email: zero unread",max:5,gain:function(d,c){ return d.workoutChecks.emailzero ? ((c && c.legacy) ? 10 : 5) : 0; }},
-    {id:"inbox",p:"mind",g:"Habits",screen:"hinbox",label:"Home inbox cleared",max:10,
-      gain:function(d,c){ var m = (c && c.legacy) ? 15 : 10; if (c && c.isPast) return d.inboxClear ? m : 0; return hOpen("inbox").length===0 ? m : 0; }},
     {id:"atwork",p:"mind",g:"Habits",screen:"tasks",label:"Home tasks done: Today at Work",max:5,
       gain:function(d,c){ if (c && c.isPast) return d.atWorkClear ? 5 : 0; return hOpen("atwork").length===0 ? 5 : 0; }},
     {id:"athome",p:"mind",g:"Habits",screen:"tasks",label:"Home tasks done: Today at Home",max:10,
       gain:function(d,c){ if (c && c.isPast) return d.atHomeClear ? 10 : 0; return hOpen("athome").length===0 ? 10 : 0; }},
-    {id:"h_morn",p:"mind",g:"Habits",screen:"hplan",label:"Home morning review",max:10,gain:function(d){ return d.hMornDone ? 10 : 0; }},
+    {id:"h_morn",p:"mind",g:"Habits",screen:"hplan",label:"Home morning review",max:20,gain:function(d){ return d.hMornDone ? 20 : 0; }},
     {id:"one1",p:"soul",g:"Kids",screen:"pillar_soul",key:"one1",label:"One-on-one time with a child (10+ min)",max:25,gain:chk("one1",25)},
     {id:"one2",p:"soul",g:"Kids",screen:"pillar_soul",key:"one2",label:"A second one-on-one (10+ min)",max:25,gain:chk("one2",25)},
     {id:"kid0",p:"soul",g:"Kids",screen:"pillar_soul",key:KID_KEYS[0],kid:0,max:5,gain:chk(KID_KEYS[0],5)},
@@ -1032,9 +1030,9 @@
     {id:"quiet",p:"spirit",g:"Spirit",screen:"pillar_spirit",key:"quiet",label:"Quiet time: 1 chapter of your book",max:20,gain:chk("quiet",20)},
     {id:"prayer",p:"spirit",g:"Spirit",screen:"pillar_spirit",key:"prayer",label:"Prayer",max:20,gain:chk("prayer",20)},
     {id:"meditation",p:"spirit",g:"Spirit",screen:"pillar_spirit",key:"meditation",label:"Meditation",max:20,gain:chk("meditation",20)},
-    {id:"vmorn",p:"spirit",g:"Spirit",screen:"verses",label:"Morning memory verse review",max:5,gain:function(d,c){ return vmornPts(d,c); }},
-    {id:"vday",p:"spirit",g:"Spirit",screen:"verses",label:"Daily memory verse review",max:5,gain:function(d,c){ return vdayPts(d,c); }},
-    {id:"vweek",p:"spirit",g:"Spirit",screen:"verses",label:"Practice this week’s verse",max:10,gain:function(d,c){ if (c && c.isPast) return (d.vpracOk || (d.workoutChecks && d.workoutChecks.verse)) ? 10 : 0; return vpracOkNow(d) ? 10 : 0; }},
+    {id:"vmorn",p:"spirit",g:"Spirit",screen:"vmornscr",label:"Morning Memory Verse",max:5,gain:function(d,c){ return vmornPts(d,c); }},
+    {id:"vday",p:"spirit",g:"Spirit",screen:"vdayscr",label:"Daily memory verse review",max:5,gain:function(d,c){ return vdayPts(d,c); }},
+    {id:"vweek",p:"spirit",g:"Spirit",screen:"vweekscr",label:"Practice this week’s verse",max:10,gain:function(d,c){ if (c && c.isPast) return (d.vpracOk || (d.workoutChecks && d.workoutChecks.verse)) ? 10 : 0; return vpracOkNow(d) ? 10 : 0; }},
     {id:"w_eve",p:"work",g:"Work",screen:"pillar_work",label:"Work evening review (retired; counts only on days before the change)",max:0,gain:function(d,c){ return (c && c.legacy && c.key && planOf(c.key).eveDone) ? 15 : 0; }},
     {id:"w_morn",p:"work",g:"Work",screen:"pillar_work",label:"Work morning review (plan and confirm today)",max:10,gain:function(d,c){ return (c && c.key && planOf(c.key).mornDone) ? (c.legacy ? 15 : 10) : 0; }},
     {id:"w_tasks",p:"work",g:"Work",screen:"pillar_work",label:"Planned work tasks done",max:90,gain:function(d,c){ return (c && c.key) ? Math.min(c.legacy ? 70 : 90, planDone(planOf(c.key))) : 0; }}
@@ -1517,13 +1515,13 @@
     morn.push(rtChips(day, "", [["Pettibon","pettibon"],["Lymphatic Flow","lymphatic"],["Yoga","yogastretch"]]));
     morn.push(rtCheck(day, "Eye Exercises", "eyes"));
     morn.push(rtCheck(day, "Journal", "journal"));
-    morn.push(rtNav(!!day.hMornDone, "Home: morning review", (!day.hMornDone && hOpen("inbox").length) ? hOpen("inbox").length + " to sort first" : "+10 pts", "hplan", "morningroutine"));
+    morn.push(rtNav(!!day.hMornDone, "Home: morning review", (!day.hMornDone && hOpen("inbox").length) ? hOpen("inbox").length + " to sort first" : "+20 pts", "hplan", "morningroutine"));
 
     eve.push(rtCheck(day, "ASL", "asl"));
     eve.push(rtChips(day, "", [["Sauna","sauna_evening"],["Food for the Day","allfoodlogged"]], "+ ebook"));
     var calf = +day.calfMinutes||0, calfDone = calf>=5;
     eve.push({done:calfDone, html: rtRow(calfDone, '<span class="lt-rt-lbl">Calf Stretch</span><span class="lt-rt-sub">'+calf+' / 5 min</span><span class="lt-rt-spacer"></span><button class="lt-rt-btn" onclick="LT.removeCalfMin()">−1</button><button class="lt-rt-btn" onclick="LT.addCalfMin()">+1 min</button>', "")});
-    eve.push(rtNav(res.byId.inbox.gain >= res.byId.inbox.item.max-0.01, "Clear the Home inbox", hOpen("inbox").length ? hOpen("inbox").length+" to sort" : "", "hinbox", "eveningroutine"));
+    eve.push(rtNav(hOpen("inbox").length === 0, "Clear the Home inbox", hOpen("inbox").length ? hOpen("inbox").length+" to sort" : "", "hinbox", "eveningroutine"));
     eve.push(rtChips(day, "Computer:", [["Email","emailzero"]]));
     eve.push(rtChips(day, "", [["Smoothie prep","smoothieprep"],["Food prep","prepmeals"]]));
     var kids = [["Grace","kid_grace"],["Joshua",null],["Timothy","kid_timothy"],["Elizabeth","kid_elizabeth"],["Benjamin","kid_benjamin"]];
@@ -1976,7 +1974,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 8, 4:55 PM";
+  var APP_BUILD = "Dec 9, 8:50 AM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2061,7 +2059,7 @@
     var t = state.tab;
     document.getElementById("lt-root").className = SCREEN_PILLAR[t] ? "p-"+SCREEN_PILLAR[t] : "";
     if (SUBSCREEN_PARENT.hasOwnProperty(t)) {
-      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, sibooks: renderSibBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
+      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, vmornscr: renderVMornBody, vweekscr: renderVWeekBody, vdayscr: renderVDayBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, sibooks: renderSibBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
       var parentTab = (state.returnTo && state.returnTo.screen === t) ? state.returnTo.to : SUBSCREEN_PARENT[t];
       var sec = state.res.sec[t];
       var strip = (SECTION_SCREENS.indexOf(t) >= 0 && sec) ? '<div class="lt-ptsstrip">Points on this screen: <b>'+fmt(sec.gain)+' / '+fmt(sec.max)+'</b></div>' : '';
@@ -2532,7 +2530,6 @@
       capRow("home", "Home capture", true) +
       capRow("work", "Work capture", true) +
       '<button class="lt-cap-link" onclick="LT.goTo(\'future\')" style="padding:10px 2px 0">Future tasks · ' + (fu ? fu + " scheduled" : "none") + ' ›</button>' +
-      '<button class="lt-cap-link" onclick="LT.goTo(\'search\')" style="padding:10px 2px 0">Search tasks ›</button>' +
       '</div></div>';
   }
   function missedList(){
@@ -2552,7 +2549,7 @@
     if (now >= due("nap") && !(+day.nap.minutes > 0)) out.push({ k: "nap", t: due("nap"), label: "Take a nap", sub: "due " + A.nap, btn: "Log ›", call: "LT.goTo('midday')" });
     if (now >= due("mind")) {
       [["asl","10 Minutes of ASL","LT.toggleWorkout('asl')","Done"],["journal","Journaling","LT.toggleWorkout('journal')","Done"],["email","Personal email: zero unread","LT.toggleWorkout('emailzero')","Done"],
-       ["inbox","Clear the Home inbox","LT.goTo('hinbox')","Open ›"],["atwork","Home tasks: Today at Work","LT.openHTab('atwork')","Open ›"],["athome","Home tasks: Today at Home","LT.openHTab('athome')","Open ›"]].forEach(function(m){
+       ["atwork","Home tasks: Today at Work","LT.openHTab('atwork')","Open ›"],["athome","Home tasks: Today at Home","LT.openHTab('athome')","Open ›"]].forEach(function(m){
         var r = res.byId[m[0]];
         if (r && r.gain < r.item.max - 0.01) out.push({ k: "mind:" + m[0], t: due("mind"), label: m[1], sub: "Mind · due " + A.mind, btn: m[3], call: m[2] });
       });
@@ -2673,7 +2670,6 @@
   /* ---------- Mind pillar rows ---------- */
   function mindTaskRows(){
     return [["h_morn","Home morning review","LT.goFrom('hplan','pillar_mind')", state.day.hMornDone ? "done" : (hOpen("inbox").length ? "sort inbox first" : "confirm today")],
-            ["inbox","Home inbox cleared","LT.goTo('hinbox')", hOpen("inbox").length + " to sort"],
             ["atwork","Home tasks done: Today at Work","LT.openHTab('atwork')", hOpen("atwork").length + " open"],
             ["athome","Home tasks done: Today at Home","LT.openHTab('athome')", hOpen("athome").length + " open"]].map(function(x){
       var r = state.res.byId[x[0]], done = r.gain >= r.item.max - 0.01;
@@ -2733,10 +2729,9 @@
       var btns = BUCKETS.map(function(b){ return '<button class="lt-chip-rt" onclick="LT.moveHome(' + t.id + ',\'' + b[0] + '\')">' + b[1] + '</button>'; }).join("");
       return ibxItem(t, "home", btns);
     }).join("");
-    var r = state.res.byId.inbox;
     return '<main><div class="lt-hero p-mind" style="margin-top:12px"><div class="lt-hero-label">Home inbox</div>' +
-      '<div style="font-size:15px;font-weight:700;margin-top:2px">' + (items.length ? items.length + " to sort" : "✓ Clear") + ' · ' + fmt(r.gain) + ' / ' + fmt(r.item.max) + ' pts</div>' +
-      '<div class="lt-hero-sub">Sort each item: At work or At home (do it today), Weekend, Someday, or delete it. Empty inbox earns the points.</div></div>' +
+      '<div style="font-size:15px;font-weight:700;margin-top:2px">' + (items.length ? items.length + " to sort" : "✓ Clear") + '</div>' +
+      '<div class="lt-hero-sub">Sort each item: At work or At home (do it today), Weekend, Someday, or delete it. An empty inbox is part of the Home Morning Review.</div></div>' +
       '<div class="lt-home-quicktask" style="margin-top:0;margin-bottom:12px"><input id="lt-cap-home" maxlength="200" placeholder="Capture for home..." onkeydown="if(event.key===\'Enter\'){LT.capture(\'home\')}"><button onclick="LT.capture(\'home\')">+</button></div>' +
       (rows || '<div class="lt-empty">Inbox clear. Nothing to sort.</div>') + '</main>';
   }
@@ -2785,7 +2780,7 @@
     var done = home ? !!state.day.hMornDone : !!planOf(key).mornDone;
     var n = home ? hOpen("inbox").length : state.wi.length;
     var call = home ? "LT.goFrom('hplan','tasks')" : "LT.openPlan('morn','worktasks')";
-    var sub = done ? "done · 10 pts" : (n ? n + " to sort first" : "+10 pts");
+    var sub = done ? "done · 20 pts" : (n ? n + " to sort first" : "+20 pts");
     return '<button class="lt-rt-link" style="border-left-color:' + (home ? "var(--violet)" : "var(--slate)") + '" onclick="' + call + '"><span class="t">' + (done ? "✓ " : "") + 'Morning review</span><span class="c">' + sub + '</span><span class="go">›</span></button>';
   }
   function pinnedProj(id, title, tag, body){
@@ -3120,14 +3115,15 @@
   }
 
   /* Spirit pillar screen rows */
-  function verseRow(id, label, sub, back){
+  function verseRow(id, label, sub, back, scr, extra){
+    scr = scr || "verses";
     var r0 = state.res.byId[id], done = r0.gain >= r0.item.max - 0.01;
-    return '<div class="lt-wo-item" onclick="' + (back ? "LT.goFrom('verses','" + back + "')" : "LT.goTo('verses')") + '"><div class="lt-check' + (done ? " done" : "") + '">' + (done ? "✓" : "") + '</div>' +
-      '<div class="lt-wo-label' + (done ? " done" : "") + '">' + label + ' <span class="lt-pts">' + sub + ' ›</span></div><span class="lt-pts' + (done ? " full" : "") + '">' + fmt(r0.gain) + '/' + fmt(r0.item.max) + '</span></div>';
+    return '<div class="lt-wo-item" onclick="' + (back ? "LT.goFrom('" + scr + "','" + back + "')" : "LT.goTo('" + scr + "')") + '"><div class="lt-check' + (done ? " done" : "") + '">' + (done ? "✓" : "") + '</div>' +
+      '<div class="lt-wo-label' + (done ? " done" : "") + '">' + label + (sub ? ' <span class="lt-pts">' + sub + ' ›</span>' : '') + '</div>' + (extra || "") + '<span class="lt-pts' + (done ? " full" : "") + '">' + fmt(r0.gain) + '/' + fmt(r0.item.max) + '</span></div>';
   }
-  function verseMornRow(back){ return verseRow("vmorn", "Morning memory verse review", Math.min(V_MORN, vMornDone(state.day)) + "/5", back); }
-  function verseWeekRow(back){ var lv = vLearning(); return verseRow("vweek", "Practice this week’s verse", lv ? esc(lv.cite) : "none picked", back); }
-  function verseDayRow(back){ return verseRow("vday", "Daily memory verse review", Math.min(V_DAY, +state.day.vday || 0) + "/5", back); }
+  function verseMornRow(back){ return verseRow("vmorn", "Morning Memory Verse", "", back, "vmornscr", manBtn("versemgr", back || "pillar_spirit")); }
+  function verseWeekRow(back){ var lv = vLearning(); return verseRow("vweek", "Practice this week’s verse", lv ? esc(lv.cite) : "none picked", back, "vweekscr"); }
+  function verseDayRow(back){ return verseRow("vday", "Daily memory verse review", Math.min(V_DAY, +state.day.vday || 0) + "/5", back, "vdayscr"); }
   var LL = { W: "Words of Affirmation", Q: "Quality Time", G: "Receiving Gifts", A: "Acts of Service", T: "Physical Touch" };
   var LL_DEF = ["W", "Q", "G", "A", "T"];
   function llOrder(kid){
@@ -3153,25 +3149,45 @@
   }
 
   /* ---------- the Memory Verses screen ---------- */
-  function renderVersesBody(){
+  function renderVMornBody(){
     if (state.vr) return renderVerseSession();
     var tk = realToday(), d = todayRec(), lv = vLearning();
     var mDone = Math.min(V_MORN, vMornDone(d)), dDone = +d.vday || 0, pool = vMemorized().length;
     var queue = state.verses.filter(function(v){ return v.status === "queue"; }).sort(byBible);
     var mem = state.verses.filter(function(v){ return v.status === "memorized"; }).sort(byBible);
     var html = '<main>';
-
     /* morning review */
     html += '<div class="lt-panel" style="margin-top:12px"><div class="lt-panel-head"><h2>Morning review</h2><span class="lt-tag">' + mDone + ' / ' + V_MORN + ' pts</span></div><div class="lt-panel-body">' +
       (mDone >= V_MORN ? '<div class="lt-empty" style="padding:4px 0">Morning review done ✓</div>'
         : '<button class="lt-add-btn" style="width:100%" onclick="LT.vStartMorning()">' + (mDone ? "Continue" : "Start") + ' morning review (' + (V_MORN - mDone) + ' left)</button>') +
+      (function(){ var set = (d.vmornSet || []).filter(function(id){ return !!vById(id); }), dn = d.vmornDone || []; return set.length ? '<div style="margin-top:10px">' + set.map(function(id){ var v = vById(id); return '<div class="lt-rt-sub" style="padding:2px 0">' + (dn.indexOf(id) >= 0 ? "✓ " : "○ ") + esc(v.cite) + '</div>'; }).join("") + '</div>' : ""; })() +
       '<div class="lt-hero-sub" style="margin:8px 0 0">Five verses. Each one earns a point as you go through it, right or wrong.</div></div></div>';
 
+    html += '<button class="lt-add-btn" style="width:100%;height:48px;margin:6px 0 14px;font-size:15px;font-weight:800" onclick="LT.goFrom(\'versemgr\',\'vmornscr\')">Verse Management</button>';
+    return html + '</main>';
+  }
+  function renderVDayBody(){
+    if (state.vr) return renderVerseSession();
+    var tk = realToday(), d = todayRec(), lv = vLearning();
+    var mDone = Math.min(V_MORN, vMornDone(d)), dDone = +d.vday || 0, pool = vMemorized().length;
+    var queue = state.verses.filter(function(v){ return v.status === "queue"; }).sort(byBible);
+    var mem = state.verses.filter(function(v){ return v.status === "memorized"; }).sort(byBible);
+    var html = '<main>';
     /* daytime reviews */
     html += '<div class="lt-panel"><div class="lt-panel-head"><h2>Through the day</h2><span class="lt-tag">' + Math.min(V_DAY, dDone) + ' / ' + V_DAY + ' pts' + (dDone > V_DAY ? ' (' + dDone + ' correct)' : '') + '</span></div><div class="lt-panel-body">' +
       '<button class="lt-add-btn" style="width:100%" onclick="LT.vQuick()"' + (pool ? '' : ' disabled') + '>Review a verse</button>' +
       '<div class="lt-hero-sub" style="margin:8px 0 0">Text starts hidden. Only a correct answer earns the point. The +1 on the Today page opens this too.</div></div></div>';
 
+    html += '<button class="lt-add-btn" style="width:100%;height:48px;margin:6px 0 14px;font-size:15px;font-weight:800" onclick="LT.goFrom(\'versemgr\',\'vdayscr\')">Verse Management</button>';
+    return html + '</main>';
+  }
+  function renderVWeekBody(){
+    if (state.vr) return renderVerseSession();
+    var tk = realToday(), d = todayRec(), lv = vLearning();
+    var mDone = Math.min(V_MORN, vMornDone(d)), dDone = +d.vday || 0, pool = vMemorized().length;
+    var queue = state.verses.filter(function(v){ return v.status === "queue"; }).sort(byBible);
+    var mem = state.verses.filter(function(v){ return v.status === "memorized"; }).sort(byBible);
+    var html = '<main>';
     /* verse of the week */
     if (lv) {
       var wd = (new Date().getDay() + 6) % 7, mon = shiftKey(tk, -wd), dots = '';
@@ -3209,8 +3225,14 @@
     }
     html += collSec("vqueue", "Queue (to learn)", queue.length, function(){ return queue.map(row).join("") || '<div class="lt-empty">Queue is empty</div>'; }, true) +
             collSec("vmem", "Memorized", mem.length, function(){ return mem.map(row).join("") || '<div class="lt-empty">None yet</div>'; }, false) +
-            '<button class="lt-add-btn" style="width:100%;height:48px;margin:6px 0 14px;font-size:15px;font-weight:800" onclick="LT.goTo(\'versemgr\')">Verse Management</button>';
+            '';
+
+    html += '<button class="lt-add-btn" style="width:100%;height:48px;margin:6px 0 14px;font-size:15px;font-weight:800" onclick="LT.goFrom(\'versemgr\',\'vweekscr\')">Verse Management</button>';
     return html + '</main>';
+  }
+  function renderVersesBody(){
+    if (state.vr) return renderVerseSession();
+    return renderVMornBody();
   }
 
   function verseMgrRows(){
