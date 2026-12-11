@@ -1974,7 +1974,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 9, 8:50 AM";
+  var APP_BUILD = "Dec 11, 8:50 AM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2657,9 +2657,10 @@
     var shown = force ? p.items : p.items.filter(function(i){ return !i.done; });
     var rk0 = 0;
     var rows = shown.map(function(i){
+      if (isEditing(i, "plan:" + key)) return editRow(i, "");
       var dd = planDet(i, key);
       return '<div class="lt-task-row"' + (i.done ? '' : ' data-rk="1" data-tid="' + i.id + '"') + '>' + (i.done ? '' : '<button class="lt-rank" data-pid="0" data-lk="plan:' + key + '" data-tid="' + i.id + '" aria-label="Drag to reorder, or tap to type a position">' + (++rk0) + '</button>') + '<div class="lt-check' + (i.done ? " done" : "") + '" onclick="LT.planToggle(\'' + key + '\',' + i.id + ')">' + (i.done ? "✓" : "") + '</div>' +
-        '<span class="lt-task-text' + (i.done ? " done" : "") + '">' + linkify(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' + dd.btn +
+        '<span class="lt-task-text' + (i.done ? " done" : "") + '" onclick="' + tcall("editTask", "plan:" + key, i.id) + '">' + linkify(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' + dd.btn +
         '<span class="lt-pts' + (i.done ? " full" : "") + '">' + (+i.pts || 0) + ' pts</span></div>' + dd.panel;
     }).join("") || '<div class="lt-empty">' + (p.items.length ? "All planned tasks done ✓" : "No plan for this day yet. Use the morning review to plan it.") + '</div>';
     return '<div class="lt-tasks-home work"><div class="lt-open-h lt-open-1"><h2>Work plan</h2>' + revChip(!!p.mornDone, "LT.openPlan('morn','today')") +
@@ -2791,9 +2792,10 @@
     var pl = planOf(key), tot = planPts(pl);
     var rk1 = 0;
     var rows = pl.items.map(function(i){
+      if (isEditing(i, "plan:" + key)) return editRow(i, "");
       var dd = planDet(i, key);
       return '<div class="lt-task-row"' + (i.done ? '' : ' data-rk="1" data-tid="' + i.id + '"') + '>' + (i.done ? '' : '<button class="lt-rank" data-pid="0" data-lk="plan:' + key + '" data-tid="' + i.id + '" aria-label="Drag to reorder, or tap to type a position">' + (++rk1) + '</button>') + '<div class="lt-check' + (i.done ? " done" : "") + '" onclick="LT.planToggle(\'' + key + '\',' + i.id + ')">' + (i.done ? "✓" : "") + '</div>' +
-        '<span class="lt-task-text' + (i.done ? " done" : "") + '">' + linkify(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' + dd.btn +
+        '<span class="lt-task-text' + (i.done ? " done" : "") + '" onclick="' + tcall("editTask", "plan:" + key, i.id) + '">' + linkify(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' + dd.btn +
         (rev && !i.done ? '<input class="lt-pts-in" inputmode="numeric" placeholder="pts" value="' + (i.pts ? i.pts : "") + '" onchange="LT.planPts(' + i.id + ',this.value)">' : '<span class="lt-pts' + (i.done ? " full" : "") + '">' + (+i.pts || 0) + ' pts</span>') +
         '<button class="lt-task-del" onclick="LT.planRemove(' + i.id + ')" aria-label="Delete">✕</button></div>' + dd.panel;
     }).join("");
@@ -2971,7 +2973,8 @@
       var sid = prefix + p.id, open = isOpenSec(sid, false);
       var head = '<div class="lt-panel-head lt-proj-hd' + (avail.length ? " has" : "") + '" onclick="LT.toggleSec(\'' + sid + '\',false)"><h2><span class="lt-coll-arrow">' + (open ? "▾" : "▸") + '</span>' + esc(p.name) + '</h2><span class="lt-tag">' + avail.length + '</span></div>';
       var body = open ? '<div class="lt-panel-body">' + avail.map(function(t){
-        return '<div class="lt-task-row lt-ibx-row"><span class="lt-task-text">' + linkify(t.text) + (t.waiting ? ' <span class="lt-rt-sub">waiting</span>' : '') + '</span>' + rowBtns(p, t) + '</div>';
+        if (isEditing(t, "p:" + p.id)) return editRow(t, "");
+        return '<div class="lt-task-row lt-ibx-row"><span class="lt-task-text" onclick="' + tcall("editTask", "p:" + p.id, t.id) + '">' + linkify(t.text) + (t.waiting ? ' <span class="lt-rt-sub">waiting</span>' : '') + '</span>' + rowBtns(p, t) + '</div>';
       }).join("") + '</div>' : "";
       out += '<div class="lt-proj lt-panel">' + head + body + '</div>';
     });
@@ -4472,9 +4475,24 @@
       var el = document.getElementById("lt-edit-task-input");
       var v = el ? String(el.value || "").trim() : "";
       var t = findTask(kind, id);
-      if (t && v) { t.text = v; saveList(kind); }
+      if (t && v) { t.text = v; saveList(kind); LT.syncText(kind, t); }
       state.editTaskId = null; state.editKind = null; state.editDraft = null; state.focusEdit = false;
       if (!quiet) render();
+    },
+    syncText: function(kind, t){
+      kind = String(kind);
+      if (kind.indexOf("plan:") === 0 && t.pid && t.tid) {
+        var pt = findTask("p:" + t.pid, t.tid); if (pt && pt.text !== t.text) { pt.text = t.text; saveProj(); }
+      } else if (kind.indexOf("p:") === 0) {
+        var pid = +kind.slice(2), keys = [];
+        for (var n = 0; n < localStorage.length; n++) { var k = localStorage.key(n); if (k && k.indexOf("lt:plan:") === 0) keys.push(k); }
+        keys.forEach(function(k){
+          var pl = lsGet(k, null), ch = false;
+          if (pl && Array.isArray(pl.items)) pl.items.forEach(function(x){ if (x.pid === pid && x.tid === t.id && x.text !== t.text) { x.text = t.text; ch = true; } });
+          if (ch) lsSet(k, pl);
+        });
+        state._pl = {};
+      }
     },
     cancelEditTask: function(){
       state.editTaskId = null; state.editKind = null; state.editDraft = null; state.focusEdit = false;
