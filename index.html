@@ -1974,7 +1974,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 11, 8:50 AM";
+  var APP_BUILD = "Dec 12, 9:10 AM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2100,8 +2100,8 @@
      PHASE 2: capture boxes, inboxes, Home task buckets, Work Projects,
      Work daily plan (70 pts + two 15-pt reviews), Missed Tasks
      =================================================================== */
-  var ALERT_DEFAULTS = { vmorn:"09:00", verse:"19:00", wk_meallist:"19:00", wk_shopping:"16:00", wk_mealprep:"10:00", wk_export:"09:00", wk_church:"08:00", wkstart:"07:00", wkend:"16:30", wehome:"05:00", wake:"06:00", mv:"06:00", apollo:"06:00", w1:"06:00", w2:"08:00", w3:"10:00", w4:"14:00", s1:"09:00", s2:"16:00", medsWk:"12:00", medsWe:"06:00", nap:"13:00", mind:"19:00" };
-  var ALERT_FIELDS = [["wkstart","Work view starts"],["wkend","Work view ends"],["wehome","Weekend: home tasks start"],["wake","Wake up details by"],["mv","Squat and stretch start (1 min per hour)"],["apollo","Feed Apollo by"],["w1","Water: 1 bottle by"],["w2","Water: 2 bottles by"],["w3","Water: 3 bottles by"],["w4","Water: 4 bottles by"],["s1","Smoothie 1 by"],["s2","Smoothie 2 by"],["medsWk","Medications by (Mon–Fri)"],["medsWe","Medications by (Sat–Sun)"],["nap","Nap by"],["mind","Mind items by"],["vmorn","Morning verse review by"],["verse","Daytime verse reviews by"],["wk_meallist","Weekly: meal list (Thu) by"],["wk_shopping","Weekly: food shopping (Fri) by"],["wk_mealprep","Weekly: meal prep (Sat) by"],["wk_export","Weekly: data export (Sat) by"],["wk_church","Weekly: church and worship (Sun) by"]];
+  var ALERT_DEFAULTS = { vmorn:"09:00", verse:"19:00", wk_meallist:"19:00", wk_shopping:"16:00", wk_mealprep:"10:00", wk_export:"09:00", wk_church:"08:00", wkstart:"07:00", wkend:"16:30", wehome:"05:00", wake:"06:00", mv:"06:00", apollo:"06:00", w1:"06:00", w2:"08:00", w3:"10:00", w4:"14:00", s1:"09:00", s2:"16:00", medsWk:"12:00", medsWe:"06:00", moveWk:"18:00", moveSat:"09:00", nap:"13:00", mind:"19:00" };
+  var ALERT_FIELDS = [["wkstart","Work view starts"],["wkend","Work view ends"],["wehome","Weekend: home tasks start"],["wake","Wake up details by"],["mv","Squat and stretch start (1 min per hour)"],["apollo","Feed Apollo by"],["w1","Water: 1 bottle by"],["w2","Water: 2 bottles by"],["w3","Water: 3 bottles by"],["w4","Water: 4 bottles by"],["s1","Smoothie 1 by"],["s2","Smoothie 2 by"],["medsWk","Medications by (Mon–Fri)"],["medsWe","Medications by (Sat–Sun)"],["moveWk","Run or workout by (Sun–Fri)"],["moveSat","Run or workout by (Sat)"],["nap","Nap by"],["mind","Mind items by"],["vmorn","Morning verse review by"],["verse","Daytime verse reviews by"],["wk_meallist","Weekly: meal list (Thu) by"],["wk_shopping","Weekly: food shopping (Fri) by"],["wk_mealprep","Weekly: meal prep (Sat) by"],["wk_export","Weekly: data export (Sat) by"],["wk_church","Weekly: church and worship (Sun) by"]];
   var BUCKETS = [["atwork","At work"],["athome","At home"],["weekend","Weekend"],["someday","Someday"]];
   var WORK_PTS = 90;
 
@@ -2546,6 +2546,8 @@
     if (lastS && sm < lastS[1]) out.push({ k: "smoothie:" + lastS[0], t: due(lastS[0]), label: "Smoothies: " + sm + " of " + lastS[1], sub: "due " + A[lastS[0]], btn: "+1", call: "LT.addSmoothie()" });
     var medsK = (state.dateObj.getDay() === 0 || state.dateObj.getDay() === 6) ? "medsWe" : "medsWk";
     if (now >= due(medsK) && !c.medications) out.push({ k: "meds", t: due(medsK), label: "Take medications", sub: "due " + A[medsK], btn: "Done", call: "LT.toggleWorkout('medications')" });
+    var mvK = state.dateObj.getDay() === 6 ? "moveSat" : "moveWk", mvr = res.byId.move;
+    if (mvr && now >= due(mvK) && mvr.gain < mvr.item.max - 0.01) out.push({ k: "move", t: due(mvK), label: "Run or workout", sub: "Body · due " + A[mvK], btn: "Log ›", call: "LT.goTo('workout')" });
     if (now >= due("nap") && !(+day.nap.minutes > 0)) out.push({ k: "nap", t: due("nap"), label: "Take a nap", sub: "due " + A.nap, btn: "Log ›", call: "LT.goTo('midday')" });
     if (now >= due("mind")) {
       [["asl","10 Minutes of ASL","LT.toggleWorkout('asl')","Done"],["journal","Journaling","LT.toggleWorkout('journal')","Done"],["email","Personal email: zero unread","LT.toggleWorkout('emailzero')","Done"],
@@ -3208,7 +3210,11 @@
           '<button class="lt-chip-rt" onclick="LT.vToggleHide()">' + (state.vhide ? "Show text" : "Hide text") + '</button>' +
           '<button class="lt-chip-rt" onclick="LT.vTestLearn()">Test myself</button>' +
           '<button class="lt-chip-rt" onclick="LT.vPickDialog()">Change</button>' +
-        '</div></div></div>';
+        '</div>' +
+        (state.vsure
+          ? '<div class="lt-hero-sub" style="margin:12px 0 6px">Add ' + esc(lv.cite) + ' to the Memorized list? It leaves this slot, and you can pick the next verse.</div><div class="lt-ibox-btns"><button class="lt-add-btn" style="flex:1;height:46px;font-weight:800" onclick="LT.vGotYes()">Are you sure? Yes, add it</button><button class="lt-chip-rt" onclick="LT.vGotNo()">Cancel</button></div>'
+          : '<button class="lt-add-btn" style="width:100%;height:46px;margin-top:12px;font-weight:800" onclick="LT.vGotAsk()">Got it. Add to Memorized list</button>') +
+        '</div></div>';
     } else {
       html += '<div class="lt-panel"><div class="lt-panel-head"><h2>Verse of the week</h2><span class="lt-tag">' + queue.length + ' in queue</span></div><div class="lt-panel-body">' +
         '<div class="lt-empty" style="padding:4px 0 10px">' + (queue.length ? "No verse picked yet. The daily 10 practice points need a verse of the week." : "Nothing in the Queue. Add a verse to learn.") + '</div>' +
@@ -3751,6 +3757,9 @@
     },
     vToggleHide: function(){ state.vhide = !state.vhide; render(); },
     vTestLearn: function(){ var lv = vLearning(); if (!lv) return; state.vr = { ids: [lv.id], i: 0, shown: false, mode: "learn" }; render(); },
+    vGotAsk: function(){ state.vsure = true; render(); },
+    vGotNo: function(){ state.vsure = false; render(); },
+    vGotYes: function(){ state.vsure = false; LT.vLearned(); },
     vLearned: function(){
       var lv = vLearning(); if (!lv) { state.vr = null; render(); return; }
       var tk = realToday(), d = todayRec();
