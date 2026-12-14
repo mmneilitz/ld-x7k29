@@ -1974,7 +1974,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 14, 4:30 PM";
+  var APP_BUILD = "Dec 14, 5:25 PM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2235,8 +2235,9 @@
   }
 
   /* ---------- Home tasks ---------- */
-  function hOpen(b){ return state.h.filter(function(t){ return t.bucket === b && !t.done; }); }
-  function hAll(b){ return state.h.filter(function(t){ return t.bucket === b; }); }
+  function hFut(t){ return (t.bucket === "atwork" || t.bucket === "athome") && t.bDate && t.bDate > realToday(); }
+  function hOpen(b){ return state.h.filter(function(t){ return t.bucket === b && !t.done && !hFut(t); }); }
+  function hAll(b){ return state.h.filter(function(t){ return t.bucket === b && !hFut(t); }); }
   function homeFlags(){ return { i: hOpen("inbox").length === 0, w: hOpen("atwork").length === 0, h: hOpen("athome").length === 0 }; }
   function rolloverWorkPlan(){
     var t = realToday(), moved = false;
@@ -2654,13 +2655,13 @@
     var key = dateKey(state.dateObj), left = eodList(kind), when = eodWhen(key);
     var done = kind === "work" ? !!planOf(key).eodDone : !!state.day.hEodDone;
     var rows = left.map(function(t){
-      if (kind === "work") return '<div class="lt-task-row"><div class="lt-check" onclick="LT.planToggle(\'' + key + '\',' + t.id + ')"></div><span class="lt-task-text">' + linkify(t.text) + '</span><span class="lt-pts">' + (+t.pts || 0) + ' pts</span></div>';
-      return trow(t, "home", "", true);
+      if (kind === "work") return '<div class="lt-task-row"><div class="lt-check" onclick="LT.planToggle(\'' + key + '\',' + t.id + ')"></div><span class="lt-task-text">' + linkify(t.text) + '</span><span class="lt-pts">' + (+t.pts || 0) + ' pts</span><button class="lt-rt-btn" onclick="LT.eodOne(\'work\',' + t.id + ')">Move ›</button></div>';
+      return trow(t, "home", '<button class="lt-rt-btn" onclick="LT.eodOne(\'home\',' + t.id + ')">Move ›</button>', true);
     }).join("");
     var big = 'width:100%;height:50px;font-size:15px;font-weight:800;margin:6px 0';
     var cap = kind === "work" ? "Work Plan" : "Home tasks at work";
     return '<main>' + revChecks([[left.length === 0, "Every " + cap + " task is done or moved", left.length ? left.length + " left" : ""]]) +
-      '<div class="lt-panel"><div class="lt-panel-head"><h2>Not done today</h2><span class="lt-tag">' + left.length + '</span></div><div class="lt-panel-body">' +
+      '<div class="lt-panel"><div class="lt-panel-head"><h2>Not done today</h2><span class="lt-tag">' + left.length + '</span></div><div class="lt-panel-body">' + (left.length ? '<div class="lt-hero-sub" style="margin:0 0 6px">Go one by one: tap Move › to send a task to another day, the inbox or a project.</div>' : '') +
         (rows || '<div class="lt-empty">Nothing left. Everything is done ✓</div>') + '</div></div>' +
       (left.length ? '<div class="lt-panel"><div class="lt-panel-head"><h2>Move all of them to ' + when + '</h2></div><div class="lt-panel-body">' +
         '<button class="lt-add-btn" style="' + big + '" onclick="LT.eodMove(\'' + kind + '\',\'work\')">' + when.charAt(0).toUpperCase() + when.slice(1) + '’s Work Plan</button>' +
@@ -4266,6 +4267,45 @@
         saveH();
       }
       render();
+    },
+    eodOne: function(kind, id){
+      var key = dateKey(state.dateObj), nd = nextWorkDay(key), when = eodWhen(key), W = when.charAt(0).toUpperCase() + when.slice(1), opts, it;
+      if (kind === "work") {
+        it = planOf(key).items.filter(function(i){ return i.id === id; })[0]; if (!it) return;
+        opts = [{ label: W + "’s Work Plan", value: "plan", primary: true }, { label: "Work inbox", value: "inbox" }]
+          .concat(state.projects.filter(function(p){ return (p.status || "active") === "active"; }).map(function(p){ return { label: p.name, value: "p" + p.id }; }));
+      } else {
+        it = hAll("atwork").filter(function(t){ return t.id === id; })[0]; if (!it) return;
+        opts = [{ label: "Today’s Home Tasks at Home", value: "athome_today", primary: true }, { label: "Tomorrow’s Home Tasks at Home", value: "athome_tom" },
+          { label: W + "’s Home Tasks at Work", value: "atwork_nd" }, { label: "Home inbox", value: "inbox" }]
+          .concat(hActive().map(function(p){ return { label: p.name, value: "p" + p.id }; }));
+      }
+      uiChoose("Move this to…", it.text, opts, function(v){
+        if (kind === "work") {
+          var p = planOf(key), pr = v.charAt(0) === "p" ? projById(+v.slice(1)) : null, old = it.pid ? projById(it.pid) : null, ot = null;
+          if (old) ot = old.tasks.filter(function(x){ return x.id === it.tid; })[0];
+          p.items = p.items.filter(function(i){ return i.id !== id; }); savePlan(key, p);
+          if (v === "plan") { var np = planOf(nd), c = Object.assign({}, it, { id: uid() }); delete c.done; delete c.rolled; np.items.push(c); savePlan(nd, np); }
+          else if (v === "inbox") {
+            if (old && ot) old.tasks = old.tasks.filter(function(x){ return x !== ot; });
+            state.wi.push(carry(ot || it, { id: uid(), text: it.text })); saveWI(); saveProj();
+          } else if (pr) {
+            if (!(old && old.id === pr.id)) {
+              if (old && ot) old.tasks = old.tasks.filter(function(x){ return x !== ot; });
+              pr.tasks.push(carry(ot || it, { id: uid(), text: it.text, done: false }));
+            }
+            saveProj();
+          }
+        } else {
+          if (v === "athome_today") { it.bucket = "athome"; it.bDate = key; }
+          else if (v === "athome_tom") { it.bucket = "athome"; it.bDate = shiftKey(key, 1); }
+          else if (v === "atwork_nd") { it.bDate = nd; }
+          else if (v === "inbox") { it.bucket = "inbox"; delete it.bDate; delete it.fromPid; }
+          else { var hp = projById(+v.slice(1)); if (!hp) return; hp.tasks.push(carry(it, { id: uid(), text: it.text, done: false })); state.h = state.h.filter(function(t){ return t.id !== id; }); saveProj(); }
+          saveH();
+        }
+        render();
+      });
     },
     eodMark: function(kind){
       var key = dateKey(state.dateObj);
