@@ -213,7 +213,7 @@
   #lt-root .lt-vm-main { flex: 1; min-width: 0; font-size: 15px; }
   #lt-root .lt-man { flex: none; margin-right: 6px; padding: 5px 10px; font-size: 12px; }
   #lt-root .lt-addrow { display: flex; justify-content: flex-end; gap: 8px; margin: -2px 0 6px; }
-  #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 4px; flex-wrap: nowrap; }
+  #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 6px 4px; flex-wrap: wrap; }
   #lt-root .lt-open-1 h2 { white-space: nowrap; flex: none; font-size: 10.5px; letter-spacing: 0.04em; }
   #lt-root .lt-chip-rt.lt-revchip, #lt-root .lt-chip-rt.lt-revchip.on, #lt-root .lt-tasks-home.work .lt-chip-rt.lt-revchip.on { color: var(--text) !important; background: none !important; }
   #lt-root .lt-open-h h2, #lt-root .lt-missed .lt-open-h h2 { display: inline-block; padding: 4px 9px; border-radius: 999px; color: #000 !important; font-weight: 800; }
@@ -651,8 +651,8 @@
   var MIDDAY_ITEMS = [];
   var SMOOTHIE_ITEMS = [["Smoothie 1","smoothie_0800"],["Smoothie 2","smoothie_1100"],["Smoothie 3 (bonus)","smoothie_1500"]];
   var DEFAULT_TARGETS = { calories: 2400, protein: 180, carbs: 220, fat: 80, waterBottles: 6, bottleOz: 20 };
-  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", sibooks: "pillar_mind", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "pillar_spirit", vmornscr: "pillar_spirit", vweekscr: "pillar_spirit", vdayscr: "pillar_spirit", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
-  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", sibooks: "Self-Improvement Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", vmornscr: "Morning Memory Verse", vweekscr: "This Week’s Verse", vdayscr: "Daily Memory Verse", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
+  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", sibooks: "pillar_mind", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "pillar_spirit", eodwork: "today", eodhome: "today", vmornscr: "pillar_spirit", vweekscr: "pillar_spirit", vdayscr: "pillar_spirit", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
+  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", sibooks: "Self-Improvement Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", eodwork: "End of Day Review", eodhome: "End of Day Review", vmornscr: "Morning Memory Verse", vweekscr: "This Week’s Verse", vdayscr: "Daily Memory Verse", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
   var MOOD_OPTIONS = ["Happy","Neutral","Stressed / nervous","Sad","Frustrated","Excited","Other"];
 
   var state = {
@@ -970,7 +970,7 @@
   var PILLARS = [{id:"body",name:"Body"},{id:"mind",name:"Mind"},{id:"soul",name:"Soul"},{id:"spirit",name:"Spirit"}];
   var MEAL_SLOTS = [["Breakfast","07:00"],["Lunch","11:00"],["Dinner","16:00"],["Snack","18:00"]];
   var SECTION_SCREENS = ["wakeup","food","morningwarmup","workout","water","evening","midday"];
-  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", vmornscr:"spirit", vweekscr:"spirit", vdayscr:"spirit", meditbooks:"spirit", sibooks:"mind", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
+  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", eodwork:"work", eodhome:"mind", vmornscr:"spirit", vweekscr:"spirit", vdayscr:"spirit", meditbooks:"spirit", sibooks:"mind", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
   function hasv(v){ return v!==undefined && v!==null && v!==""; }
   function clampN(v,a,b){ return Math.max(a, Math.min(b, v)); }
   function r1d(v){ return Math.round(v*10)/10; }
@@ -1974,7 +1974,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 12, 9:10 AM";
+  var APP_BUILD = "Dec 14, 4:30 PM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2059,7 +2059,7 @@
     var t = state.tab;
     document.getElementById("lt-root").className = SCREEN_PILLAR[t] ? "p-"+SCREEN_PILLAR[t] : "";
     if (SUBSCREEN_PARENT.hasOwnProperty(t)) {
-      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, vmornscr: renderVMornBody, vweekscr: renderVWeekBody, vdayscr: renderVDayBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, sibooks: renderSibBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
+      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, eodwork: function(){ return renderEodBody("work"); }, eodhome: function(){ return renderEodBody("home"); }, vmornscr: renderVMornBody, vweekscr: renderVWeekBody, vdayscr: renderVDayBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, sibooks: renderSibBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
       var parentTab = (state.returnTo && state.returnTo.screen === t) ? state.returnTo.to : SUBSCREEN_PARENT[t];
       var sec = state.res.sec[t];
       var strip = (SECTION_SCREENS.indexOf(t) >= 0 && sec) ? '<div class="lt-ptsstrip">Points on this screen: <b>'+fmt(sec.gain)+' / '+fmt(sec.max)+'</b></div>' : '';
@@ -2101,7 +2101,7 @@
      Work daily plan (70 pts + two 15-pt reviews), Missed Tasks
      =================================================================== */
   var ALERT_DEFAULTS = { vmorn:"09:00", verse:"19:00", wk_meallist:"19:00", wk_shopping:"16:00", wk_mealprep:"10:00", wk_export:"09:00", wk_church:"08:00", wkstart:"07:00", wkend:"16:30", wehome:"05:00", wake:"06:00", mv:"06:00", apollo:"06:00", w1:"06:00", w2:"08:00", w3:"10:00", w4:"14:00", s1:"09:00", s2:"16:00", medsWk:"12:00", medsWe:"06:00", moveWk:"18:00", moveSat:"09:00", nap:"13:00", mind:"19:00" };
-  var ALERT_FIELDS = [["wkstart","Work view starts"],["wkend","Work view ends"],["wehome","Weekend: home tasks start"],["wake","Wake up details by"],["mv","Squat and stretch start (1 min per hour)"],["apollo","Feed Apollo by"],["w1","Water: 1 bottle by"],["w2","Water: 2 bottles by"],["w3","Water: 3 bottles by"],["w4","Water: 4 bottles by"],["s1","Smoothie 1 by"],["s2","Smoothie 2 by"],["medsWk","Medications by (Mon–Fri)"],["medsWe","Medications by (Sat–Sun)"],["moveWk","Run or workout by (Sun–Fri)"],["moveSat","Run or workout by (Sat)"],["nap","Nap by"],["mind","Mind items by"],["vmorn","Morning verse review by"],["verse","Daytime verse reviews by"],["wk_meallist","Weekly: meal list (Thu) by"],["wk_shopping","Weekly: food shopping (Fri) by"],["wk_mealprep","Weekly: meal prep (Sat) by"],["wk_export","Weekly: data export (Sat) by"],["wk_church","Weekly: church and worship (Sun) by"]];
+  var ALERT_FIELDS = [["wkstart","Work view starts (Work Plan and Home tasks at work show)"],["wkend","Work view ends (switches to Home tasks at home)"],["wehome","Weekend: home tasks start"],["wake","Wake up details by"],["mv","Squat and stretch start (1 min per hour)"],["apollo","Feed Apollo by"],["w1","Water: 1 bottle by"],["w2","Water: 2 bottles by"],["w3","Water: 3 bottles by"],["w4","Water: 4 bottles by"],["s1","Smoothie 1 by"],["s2","Smoothie 2 by"],["medsWk","Medications by (Mon–Fri)"],["medsWe","Medications by (Sat–Sun)"],["moveWk","Run or workout by (Sun–Fri)"],["moveSat","Run or workout by (Sat)"],["nap","Nap by"],["mind","Mind items by"],["vmorn","Morning verse review by"],["verse","Daytime verse reviews by"],["wk_meallist","Weekly: meal list (Thu) by"],["wk_shopping","Weekly: food shopping (Fri) by"],["wk_mealprep","Weekly: meal prep (Sat) by"],["wk_export","Weekly: data export (Sat) by"],["wk_church","Weekly: church and worship (Sun) by"]];
   var BUCKETS = [["atwork","At work"],["athome","At home"],["weekend","Weekend"],["someday","Someday"]];
   var WORK_PTS = 90;
 
@@ -2642,6 +2642,33 @@
     return '<div class="lt-panel"><div class="lt-panel-body" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:15px">Weekend day</b>' +
       '<div class="lt-seg" style="width:200px;margin:0"><button class="' + (!on ? "on" : "") + '" onclick="LT.setWeekendToday(false)">Off</button><button class="' + (on ? "on" : "") + '" onclick="LT.setWeekendToday(true)">On</button></div></div></div>';
   }
+  function eodChip(done, call){
+    return '<button class="lt-chip-rt lt-revchip' + (done ? " on" : "") + '" onclick="' + call + '">' + (done ? "☑" : "☐") + ' End of day</button>';
+  }
+  function eodWhen(key){ var nd = nextWorkDay(key); return nd === shiftKey(key, 1) ? "tomorrow" : WK_DAYS[(keyDate(nd).getDay() + 6) % 7]; }
+  function eodList(kind){
+    var key = dateKey(state.dateObj);
+    return kind === "work" ? planOf(key).items.filter(function(i){ return !i.done; }) : hAll("atwork").filter(function(t){ return !t.done && !(t.bDate && t.bDate > key); });
+  }
+  function renderEodBody(kind){
+    var key = dateKey(state.dateObj), left = eodList(kind), when = eodWhen(key);
+    var done = kind === "work" ? !!planOf(key).eodDone : !!state.day.hEodDone;
+    var rows = left.map(function(t){
+      if (kind === "work") return '<div class="lt-task-row"><div class="lt-check" onclick="LT.planToggle(\'' + key + '\',' + t.id + ')"></div><span class="lt-task-text">' + linkify(t.text) + '</span><span class="lt-pts">' + (+t.pts || 0) + ' pts</span></div>';
+      return trow(t, "home", "", true);
+    }).join("");
+    var big = 'width:100%;height:50px;font-size:15px;font-weight:800;margin:6px 0';
+    var cap = kind === "work" ? "Work Plan" : "Home tasks at work";
+    return '<main>' + revChecks([[left.length === 0, "Every " + cap + " task is done or moved", left.length ? left.length + " left" : ""]]) +
+      '<div class="lt-panel"><div class="lt-panel-head"><h2>Not done today</h2><span class="lt-tag">' + left.length + '</span></div><div class="lt-panel-body">' +
+        (rows || '<div class="lt-empty">Nothing left. Everything is done ✓</div>') + '</div></div>' +
+      (left.length ? '<div class="lt-panel"><div class="lt-panel-head"><h2>Move all of them to ' + when + '</h2></div><div class="lt-panel-body">' +
+        '<button class="lt-add-btn" style="' + big + '" onclick="LT.eodMove(\'' + kind + '\',\'work\')">' + when.charAt(0).toUpperCase() + when.slice(1) + '’s Work Plan</button>' +
+        '<button class="lt-add-btn" style="' + big + '" onclick="LT.eodMove(\'' + kind + '\',\'home\')">' + when.charAt(0).toUpperCase() + when.slice(1) + '’s Home Tasks at Work</button>' +
+        '<div class="lt-hero-sub">Leave them alone and they follow the normal rule: work plan items go back to the inbox, home tasks return to where they came from.</div></div></div>' : '') +
+      '<button class="lt-add-btn" style="width:100%;height:56px;font-size:16px;font-weight:800;margin:12px 0 4px;background:#1f6fe5;color:#000;border-color:#1f6fe5" onclick="LT.eodFinish(\'' + kind + '\')">' + (done ? "✓ End of Day Complete · back to main page" : "End of Day Complete") + '</button>' +
+      (done ? '<button class="lt-rt-btn" style="display:block;margin:0 auto 12px" onclick="LT.eodUndo(\'' + kind + '\')">Undo end of day</button>' : '<div style="height:8px"></div>') + '</main>';
+  }
   function revChip(done, call){
     return '<button class="lt-chip-rt lt-revchip' + (done ? " on" : "") + '" onclick="' + call + '">' + (done ? "☑" : "☐") + ' Morning review</button>';
   }
@@ -2649,7 +2676,7 @@
     if (!workViewNow()) return "";
     var all = hAll("atwork"), open = all.filter(function(t){ return !t.done; }), done = all.filter(function(t){ return t.done; });
     var rows = open.map(function(t, i){ return trow(t, "home", "", true, { lk: "h:atwork", rank: i + 1 }); }).join("");
-    return '<div class="lt-tasks-home p-mind"><div class="lt-open-h lt-open-1"><h2>Home tasks at work</h2>' + revChip(!!state.day.hMornDone, "LT.goFrom('hplan','today')") + '<button class="lt-seeall mind" onclick="LT.goTo(\'tasks\')">' + done.length + '/' + all.length + ' · 5 pts ›</button></div>' +
+    return '<div class="lt-tasks-home p-mind"><div class="lt-open-h lt-open-1"><h2>Home tasks at work</h2>' + revChip(!!state.day.hMornDone, "LT.goFrom('hplan','today')") + eodChip(!!state.day.hEodDone, "LT.goFrom('eodhome','today')") + '<button class="lt-seeall mind" onclick="LT.goTo(\'tasks\')">' + done.length + '/' + all.length + ' · 5 pts ›</button></div>' +
       (rows || '<div class="lt-empty" style="padding:6px 0">' + (all.length ? "All done ✓" : "Nothing sorted for work hours") + '</div>') + '</div>';
   }
   function workPlanPanelHtml(force){
@@ -2665,7 +2692,7 @@
         '<span class="lt-task-text' + (i.done ? " done" : "") + '" onclick="' + tcall("editTask", "plan:" + key, i.id) + '">' + linkify(i.text) + ftag(i) + (i.proj ? ' <span class="lt-rt-sub">' + esc(i.proj) + '</span>' : '') + '</span>' + dd.btn +
         '<span class="lt-pts' + (i.done ? " full" : "") + '">' + (+i.pts || 0) + ' pts</span></div>' + dd.panel;
     }).join("") || '<div class="lt-empty">' + (p.items.length ? "All planned tasks done ✓" : "No plan for this day yet. Use the morning review to plan it.") + '</div>';
-    return '<div class="lt-tasks-home work"><div class="lt-open-h lt-open-1"><h2>Work plan</h2>' + revChip(!!p.mornDone, "LT.openPlan('morn','today')") +
+    return '<div class="lt-tasks-home work"><div class="lt-open-h lt-open-1"><h2>Work plan</h2>' + revChip(!!p.mornDone, "LT.openPlan('morn','today')") + eodChip(!!p.eodDone, "LT.goFrom('eodwork','today')") +
       (tot !== WORK_PTS && p.items.length ? '<span class="lt-warn lt-warn-in" title="Plan adds up to ' + tot + ', not ' + WORK_PTS + '">⚠ ' + tot + '≠' + WORK_PTS + '</span>' : '') +
       '<button class="lt-seeall work" onclick="LT.goTo(\'pillar_work\')">' + fmt(done) + ' / ' + tot + ' pts ›</button></div>' + rows + '</div>';
   }
@@ -2786,6 +2813,11 @@
     var sub = done ? "done · 20 pts" : (n ? n + " to sort first" : "+20 pts");
     return '<button class="lt-rt-link" style="border-left-color:' + (home ? "var(--violet)" : "var(--slate)") + '" onclick="' + call + '"><span class="t">' + (done ? "✓ " : "") + 'Morning review</span><span class="c">' + sub + '</span><span class="go">›</span></button>';
   }
+  function tasksEodRow(home, key){
+    if (!isWorkDay(key)) return "";
+    var done = home ? !!state.day.hEodDone : !!planOf(key).eodDone, n = eodList(home ? "home" : "work").length;
+    return '<button class="lt-rt-link" style="border-left-color:' + (home ? "var(--violet)" : "var(--slate)") + '" onclick="LT.goFrom(\'' + (home ? "eodhome" : "eodwork") + '\',\'' + (home ? "tasks" : "worktasks") + '\')"><span class="t">' + (done ? "✓ " : "") + 'End of day review' + (home ? " (at work)" : "") + '</span><span class="c">' + (done ? "done" : (n ? n + " not done" : "all done")) + '</span><span class="go">›</span></button>';
+  }
   function pinnedProj(id, title, tag, body){
     var open = isOpenSec("pin" + id, true);
     return '<div class="lt-proj"><div class="lt-proj-h"><button class="lt-proj-name" onclick="LT.toggleSec(\'pin' + id + '\',true)"><span class="lt-coll-arrow">' + (open ? "▾" : "▸") + '</span>' + title + ' <span class="lt-rt-sub">' + tag + '</span></button></div>' + (open ? body : "") + '</div>';
@@ -2859,7 +2891,7 @@
     }
     var review = (!home && !wd)
       ? '<button class="lt-rt-link" style="border-left-color:var(--slate)" onclick="LT.goTo(\'pillar_work\')"><span class="t">Work day: Off</span><span class="c">tap to change</span><span class="go">›</span></button>'
-      : tasksReviewRow(home, key);
+      : tasksReviewRow(home, key) + tasksEodRow(home, key);
     function plist(list){
       return list.map(function(p){
         return '<div class="lt-task-row"><span class="lt-task-text">' + esc(p.name) + ' <span class="lt-rt-sub">' + p.tasks.filter(function(x){ return !x.done; }).length + ' open</span></span><button class="lt-rt-btn" onclick="LT.openProject(' + p.id + ')">Edit</button></div>';
@@ -4212,6 +4244,51 @@
       }
       if (miss.length) { uiDialog(miss.join(". ") + ".", { cancel: false, ok: "OK" }); return; }
       d.hMornDone = true; saveDay(dateKey(state.dateObj), d); LT.goTo("today");
+    },
+    eodMove: function(kind, dest){
+      var key = dateKey(state.dateObj), nd = nextWorkDay(key), left = eodList(kind), n = left.length;
+      if (!n) return;
+      if (kind === "work") {
+        var p = planOf(key), np = planOf(nd);
+        left.forEach(function(i){
+          if (dest === "work") { var c = Object.assign({}, i, { id: uid() }); delete c.done; delete c.rolled; np.items.push(c); }
+          else state.h.push({ id: uid(), text: i.text, bucket: "atwork", done: false, bDate: nd });
+        });
+        p.items = p.items.filter(function(i){ return i.done; }); savePlan(key, p);
+        if (dest === "work") savePlan(nd, np); else saveH();
+      } else {
+        var np2 = planOf(nd), ids = {};
+        left.forEach(function(t){
+          if (dest === "home") t.bDate = nd;
+          else { np2.items.push({ id: uid(), text: t.text, pts: 0 }); ids[t.id] = 1; }
+        });
+        if (dest === "work") { state.h = state.h.filter(function(t){ return !ids[t.id]; }); savePlan(nd, np2); }
+        saveH();
+      }
+      render();
+    },
+    eodMark: function(kind){
+      var key = dateKey(state.dateObj);
+      if (kind === "work") { var p = planOf(key); p.eodDone = true; savePlan(key, p); }
+      else { var d = state.day; d.hEodDone = true; saveDay(key, d); }
+      LT.goTo("today");
+    },
+    eodFinish: function(kind){
+      var left = eodList(kind), when = eodWhen(dateKey(state.dateObj));
+      if (!left.length) { LT.eodMark(kind); return; }
+      uiChoose(left.length + (left.length === 1 ? " task is" : " tasks are") + " not done", "", [
+        { label: "Move to " + when + "’s Work Plan", value: "work" },
+        { label: "Move to " + when + "’s Home Tasks at Work", value: "home" },
+        { label: "Leave them where they are", value: "leave" }], function(v){
+        if (v !== "leave") LT.eodMove(kind, v);
+        LT.eodMark(kind);
+      });
+    },
+    eodUndo: function(kind){
+      var key = dateKey(state.dateObj);
+      if (kind === "work") { var p = planOf(key); p.eodDone = false; savePlan(key, p); }
+      else { var d = state.day; d.hEodDone = false; saveDay(key, d); }
+      render();
     },
     hplanUndo: function(){ var d = state.day; d.hMornDone = false; saveDay(dateKey(state.dateObj), d); render(); },
     planUndo: function(){ var cur = dateKey(state.dateObj), cp = planOf(cur); cp.mornDone = false; savePlan(cur, cp); render(); },
