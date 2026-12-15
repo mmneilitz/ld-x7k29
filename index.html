@@ -212,6 +212,8 @@
   #lt-root .lt-vm-row:last-child { border-bottom: 0; }
   #lt-root .lt-vm-main { flex: 1; min-width: 0; font-size: 15px; }
   #lt-root .lt-man { flex: none; margin-right: 6px; padding: 5px 10px; font-size: 12px; }
+  #lt-root .lt-task-row:has(> .lt-addrow.lt-in) { flex-wrap: wrap !important; row-gap: 4px; }
+  #lt-root .lt-addrow.lt-in { flex: 0 0 100%; margin: 0 0 2px; order: 9; }
   #lt-root .lt-addrow { display: flex; justify-content: flex-end; gap: 8px; margin: -2px 0 6px; }
   #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 6px 4px; flex-wrap: wrap; }
   #lt-root .lt-open-1 h2 { white-space: nowrap; flex: none; font-size: 10.5px; letter-spacing: 0.04em; }
@@ -488,6 +490,12 @@
   #lt-root .lt-ibx-row select.lt-mv { padding: 3px 6px; font-size: 12px; }
   #lt-root .lt-tk-inbox .lt-panel-body { max-height: 46dvh; overflow-y: auto; }
   #lt-root .lt-rt-links { margin-top: 0; }
+  /* review screens: everything on one line, bigger controls */
+  #lt-root .lt-task-row:has(> .lt-addrow.lt-in) { flex-wrap: nowrap !important; }
+  #lt-root .lt-addrow.lt-in { flex: none; margin: 0; order: 0; }
+  #lt-root .lt-ibx-row:has(> .lt-addrow.lt-in) .lt-task-text { font-size: 15px; }
+  #lt-root .lt-ibx-row:has(> .lt-addrow.lt-in) select.lt-mv { max-width: 150px; padding: 7px 10px; font-size: 14px; }
+  #lt-root .lt-ibx-row:has(> .lt-addrow.lt-in) .lt-rt-btn { padding: 7px 14px; font-size: 14px; }
 }
 /* three independent columns on a full-size laptop screen (columns are built by a small script) */
 @media (min-width: 1150px) and (min-height: 520px) {
@@ -1974,7 +1982,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 14, 5:25 PM";
+  var APP_BUILD = "Dec 15, 9:20 AM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2871,12 +2879,12 @@
       }
       function addRow(x){
         if (!rev) return "";
-        if (home) return '<div class="lt-addrow"><button class="lt-rt-btn" onclick="LT.moveFromProj(' + p.id + ',' + x.id + ',\'atwork\')">+ Work</button><button class="lt-rt-btn" onclick="LT.moveFromProj(' + p.id + ',' + x.id + ',\'athome\')">+ Home</button></div>';
+        if (home) return '<div class="lt-addrow lt-in"><button class="lt-rt-btn" onclick="LT.moveFromProj(' + p.id + ',' + x.id + ',\'atwork\')">+ Work</button><button class="lt-rt-btn" onclick="LT.moveFromProj(' + p.id + ',' + x.id + ',\'athome\')">+ Home</button></div>';
         var inPlan = planOf(key).items.some(function(i){ return i.pid === p.id && i.tid === x.id; });
-        return '<div class="lt-addrow">' + (inPlan ? '<span class="lt-rt-sub">✓ in today’s plan</span>' : '<button class="lt-rt-btn" onclick="LT.planAdd(' + p.id + ',' + x.id + ')">+ Add to plan</button>') + '</div>';
+        return '<div class="lt-addrow lt-in">' + (inPlan ? '<span class="lt-rt-sub">✓ in today’s plan</span>' : '<button class="lt-rt-btn" onclick="LT.planAdd(' + p.id + ',' + x.id + ')">+ Add to plan</button>') + '</div>';
       }
       var head = '<div class="lt-panel-head lt-proj-hd' + (open.length ? " has" : "") + '" onclick="LT.toggleSec(\'' + sid + '\',false)"><h2><span class="lt-coll-arrow">' + (isOpen ? "▾" : "▸") + '</span>' + esc(p.name) + '</h2><span class="lt-tag">' + open.length + '</span></div>';
-      var body = isOpen ? ((open.map(function(x, i){ return trow(x, pk, mvp(x), false, { pid: p.id, rank: i + 1 }) + addRow(x); }).join("") + done.map(function(x){ return trow(x, pk, ""); }).join("")) || '<div class="lt-empty" style="padding:6px 0">No tasks yet</div>') : "";
+      var body = isOpen ? ((open.map(function(x, i){ return trow(x, pk, mvp(x) + addRow(x), false, { pid: p.id, rank: i + 1 }); }).join("") + done.map(function(x){ return trow(x, pk, ""); }).join("")) || '<div class="lt-empty" style="padding:6px 0">No tasks yet</div>') : "";
       return '<div class="lt-proj lt-panel" data-pid="' + p.id + '">' + head + (isOpen ? '<div class="lt-panel-body">' + body + '</div>' : '') + '</div>';
     }).join("");
     var pins = "";
