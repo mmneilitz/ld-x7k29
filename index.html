@@ -659,8 +659,8 @@
   var MIDDAY_ITEMS = [];
   var SMOOTHIE_ITEMS = [["Smoothie 1","smoothie_0800"],["Smoothie 2","smoothie_1100"],["Smoothie 3 (bonus)","smoothie_1500"]];
   var DEFAULT_TARGETS = { calories: 2400, protein: 180, carbs: 220, fat: 80, waterBottles: 6, bottleOz: 20 };
-  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", sibooks: "pillar_mind", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "pillar_spirit", eodwork: "today", eodhome: "today", vmornscr: "pillar_spirit", vweekscr: "pillar_spirit", vdayscr: "pillar_spirit", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
-  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", sibooks: "Self-Improvement Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", eodwork: "End of Day Review", eodhome: "End of Day Review", vmornscr: "Morning Memory Verse", vweekscr: "This Week’s Verse", vdayscr: "Daily Memory Verse", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
+  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", sibooks: "pillar_mind", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "pillar_spirit", eodwork: "today", eodhome: "today", music: "today", musiclist: "music", vmornscr: "pillar_spirit", vweekscr: "pillar_spirit", vdayscr: "pillar_spirit", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
+  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", sibooks: "Self-Improvement Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", eodwork: "End of Day Review", eodhome: "End of Day Review", music: "Music Tracking", musiclist: "Playlist", vmornscr: "Morning Memory Verse", vweekscr: "This Week’s Verse", vdayscr: "Daily Memory Verse", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
   var MOOD_OPTIONS = ["Happy","Neutral","Stressed / nervous","Sad","Frustrated","Excited","Other"];
 
   var state = {
@@ -978,7 +978,7 @@
   var PILLARS = [{id:"body",name:"Body"},{id:"mind",name:"Mind"},{id:"soul",name:"Soul"},{id:"spirit",name:"Spirit"}];
   var MEAL_SLOTS = [["Breakfast","07:00"],["Lunch","11:00"],["Dinner","16:00"],["Snack","18:00"]];
   var SECTION_SCREENS = ["wakeup","food","morningwarmup","workout","water","evening","midday"];
-  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", eodwork:"work", eodhome:"mind", vmornscr:"spirit", vweekscr:"spirit", vdayscr:"spirit", meditbooks:"spirit", sibooks:"mind", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
+  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", eodwork:"work", eodhome:"mind", music:"soul", musiclist:"soul", vmornscr:"spirit", vweekscr:"spirit", vdayscr:"spirit", meditbooks:"spirit", sibooks:"mind", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
   function hasv(v){ return v!==undefined && v!==null && v!==""; }
   function clampN(v,a,b){ return Math.max(a, Math.min(b, v)); }
   function r1d(v){ return Math.round(v*10)/10; }
@@ -1571,7 +1571,7 @@
       bubbleCol("Mini-Meditate", +cn.miniMeditate||0, null, "", "addCount('miniMeditate')", "removeCount('miniMeditate')") +
       bubbleCol("Classical Song", +cn.classical||0, null, "", "addCount('classical')", "removeCount('classical')") +
       '</div>';
-    return '<div class="lt-rt-links">' + strip + '<div class="lt-rt-row3">' + rtMini("morningroutine", "Morning Routine", rtCount(d.morn)) + rtMini("eveningroutine", "Evening Routine", rtCount(d.eve)) + rtMini("weeklybonus", "Weekly Bonus", weeklyCount()) + '</div></div>';
+    return '<div class="lt-rt-links">' + strip + '<div class="lt-rt-row3">' + rtMini("morningroutine", "Morning Routine", rtCount(d.morn)) + rtMini("eveningroutine", "Evening Routine", rtCount(d.eve)) + rtMini("weeklybonus", "Weekly Bonus", weeklyCount()) + '</div><div class="lt-rt-row3"><button class="lt-rt-mini" onclick="LT.goFrom(\'music\',\'today\')">♪ Music Tracking</button></div></div>';
   }
   function renderMorningRoutineBody(){
     var d = routineData();
@@ -1987,7 +1987,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 17, 9:40 AM";
+  var APP_BUILD = "Dec 17, 5:20 PM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2072,7 +2072,7 @@
     var t = state.tab;
     document.getElementById("lt-root").className = SCREEN_PILLAR[t] ? "p-"+SCREEN_PILLAR[t] : "";
     if (SUBSCREEN_PARENT.hasOwnProperty(t)) {
-      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, eodwork: function(){ return renderEodBody("work"); }, eodhome: function(){ return renderEodBody("home"); }, vmornscr: renderVMornBody, vweekscr: renderVWeekBody, vdayscr: renderVDayBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, sibooks: renderSibBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
+      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, music: renderMusicBody, musiclist: renderMusicListBody, eodwork: function(){ return renderEodBody("work"); }, eodhome: function(){ return renderEodBody("home"); }, vmornscr: renderVMornBody, vweekscr: renderVWeekBody, vdayscr: renderVDayBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, sibooks: renderSibBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
       var parentTab = (state.returnTo && state.returnTo.screen === t) ? state.returnTo.to : SUBSCREEN_PARENT[t];
       var sec = state.res.sec[t];
       var strip = (SECTION_SCREENS.indexOf(t) >= 0 && sec) ? '<div class="lt-ptsstrip">Points on this screen: <b>'+fmt(sec.gain)+' / '+fmt(sec.max)+'</b></div>' : '';
@@ -2216,6 +2216,9 @@
     if (!Array.isArray(vs)) { vs = seedVerses(); lsSet("lt:verses", vs); }
     state.verses = vs;
     state.ll = lsGet("lt:lovelangs", {});
+    var mu0 = lsGet("lt:music", null);
+    if (!Array.isArray(mu0) || !mu0.length) { mu0 = muSeed(); lsSet("lt:music", mu0); }
+    state.mu = mu0; state.muId = null; state.muEdit = null; state.muDraft = { title: "", artist: "", link: "", note: "" }; state.muEd = {};
     state.sp = { med: lsGet("lt:meditations", []), book: lsGet("lt:books", []), sib: lsGet("lt:sibooks", []), pray: lsGet("lt:prayers", []) };
     ["med","book","sib","pray"].forEach(function(k){ if (!Array.isArray(state.sp[k])) state.sp[k] = []; });
     var vw = lsGet("lt:vweek", {});
@@ -2655,6 +2658,57 @@
     var key = realToday(), on = !isWorkDay(key);
     return '<div class="lt-panel"><div class="lt-panel-body" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:15px">Weekend day</b>' +
       '<div class="lt-seg" style="width:200px;margin:0"><button class="' + (!on ? "on" : "") + '" onclick="LT.setWeekendToday(false)">Off</button><button class="' + (on ? "on" : "") + '" onclick="LT.setWeekendToday(true)">On</button></div></div></div>';
+  }
+  var MU_SEED = [["wk_class","Work background: classical"],["run","Running music"],["road","Road trip / easy listening"],["wk_jazz","Work background: jazz"],["good","Good mood songs"],["sad","Sad songs"]];
+  var MU_SUGGEST = ["Morning wake-up (gentle)","Pump-up / confidence","Workout: lifting","Evening wind-down","Calm / stress relief","Worship / spiritual","Family and kids favorites","Focus: instrumental (not classical)","Cooking and chores","Afternoon energy boost","Nostalgia / throwbacks","Creative / brainstorming"];
+  var MU_STARTER = [["Goldberg Variations","J.S. Bach"],["The Well-Tempered Clavier, Book 1","J.S. Bach"],["Prelude in C Major","J.S. Bach"],["Air on the G String","J.S. Bach"],["Gymnopédie No. 1","Erik Satie"],["Clair de lune","Claude Debussy"],["Canon in D","Johann Pachelbel"],["Études","Frédéric Chopin"],["Piano Sonatas (Moonlight, etc.)","Ludwig van Beethoven"],["String Quartets K421 and K465","W. A. Mozart"]];
+  function muSave(){ lsSet("lt:music", state.mu); }
+  function muSeed(){
+    return MU_SEED.map(function(s){
+      return { id: s[0], name: s[1], items: s[0] === "wk_class" ? MU_STARTER.map(function(m){ return { id: uid(), title: m[0], artist: m[1], link: "", note: "" }; }) : [] };
+    });
+  }
+  function muList(id){ return state.mu.filter(function(l){ return l.id === id; })[0]; }
+  function muFixLink(u){ u = String(u || "").trim(); if (!u) return ""; if (!/^https?:\/\//i.test(u)) u = "https://" + u; return u; }
+  function muFields(d, fn){
+    return '<div class="lt-field"><label>Song or piece</label><input value="' + escA(d.title) + '" placeholder="Title" oninput="LT.' + fn + '(\'title\',this.value)"></div>' +
+      '<div class="lt-field" style="margin-top:8px"><label>Artist or composer</label><input value="' + escA(d.artist) + '" oninput="LT.' + fn + '(\'artist\',this.value)"></div>' +
+      '<div class="lt-field" style="margin-top:8px"><label>Link (OneDrive, YouTube, etc.)</label><input value="' + escA(d.link) + '" placeholder="Paste a link to play it" autocapitalize="none" oninput="LT.' + fn + '(\'link\',this.value)"></div>' +
+      '<div class="lt-field" style="margin-top:8px"><label>Note</label><input value="' + escA(d.note) + '" placeholder="e.g. great for writing" oninput="LT.' + fn + '(\'note\',this.value)"></div>';
+  }
+  function renderMusicBody(){
+    var rows = state.mu.map(function(l){
+      return '<button class="lt-rt-link" style="border-left-color:var(--teal)" onclick="LT.musicOpen(\'' + l.id + '\')"><span class="t">' + esc(l.name) + '</span><span class="c">' + l.items.length + '</span><span class="go">›</span></button>';
+    }).join("");
+    return '<main><div class="lt-hero-sub" style="margin:12px 0 6px">Your playlists. Tap one to see and edit its songs.</div>' + rows +
+      '<button class="lt-add-btn" style="width:100%;height:50px;font-size:15px;font-weight:800;margin:14px 0 6px" onclick="LT.musicAddList()">+ Add playlist</button></main>';
+  }
+  function renderMusicListBody(){
+    var l = muList(state.muId);
+    if (!l) return '<main><div class="lt-empty">Playlist not found.</div></main>';
+    var others = state.mu.filter(function(x){ return x.id !== l.id; });
+    var rows = l.items.map(function(it, i){
+      if (state.muEdit === it.id) {
+        return '<div style="padding:12px 0;border-bottom:1px solid var(--hair)">' + muFields(state.muEd, "muEd") +
+          '<div style="display:flex;gap:8px;margin-top:10px"><button class="lt-add-btn" style="flex:1;height:44px;font-weight:800" onclick="LT.muEditSave()">Save</button><button class="lt-rt-btn" style="flex:1;height:44px" onclick="LT.muEditCancel()">Cancel</button></div></div>';
+      }
+      var sub = [it.artist, it.note].filter(function(x){ return x; }).map(esc).join(" · ");
+      var play = it.link ? '<a class="lt-rt-btn" style="text-decoration:none;white-space:nowrap" href="' + escA(it.link) + '" target="_blank" rel="noopener">▶ Play</a>' : '';
+      var mv = others.length ? '<select class="lt-mv" onchange="LT.muMove(' + it.id + ',this.value)"><option value="">Move…</option>' + others.map(function(o){ return '<option value="' + o.id + '">' + esc(o.name) + '</option>'; }).join("") + '</select>' : '';
+      return '<div style="padding:10px 0;border-bottom:1px solid var(--hair)"><div style="display:flex;gap:8px;align-items:flex-start"><span style="font-weight:800;opacity:.55;min-width:22px">' + (i + 1) + '</span>' +
+        '<div style="flex:1;min-width:0"><div style="font-weight:700;overflow-wrap:anywhere">' + esc(it.title) + '</div>' + (sub ? '<div class="lt-hero-sub" style="margin:2px 0 0">' + sub + '</div>' : '') + '</div>' + play + '</div>' +
+        '<div style="display:flex;gap:6px;margin:8px 0 0 30px;flex-wrap:wrap;align-items:center">' +
+          '<button class="lt-rt-btn" onclick="LT.muUp(' + it.id + ')"' + (i === 0 ? ' disabled style="opacity:.35"' : '') + '>▲</button>' +
+          '<button class="lt-rt-btn" onclick="LT.muDown(' + it.id + ')"' + (i === l.items.length - 1 ? ' disabled style="opacity:.35"' : '') + '>▼</button>' +
+          '<button class="lt-rt-btn" onclick="LT.muEditStart(' + it.id + ')">✎ Edit</button>' + mv +
+          '<button class="lt-rt-btn" style="color:#e5484d" onclick="LT.muDel(' + it.id + ')">✕</button></div></div>';
+    }).join("");
+    return '<main>' +
+      '<div class="lt-panel"><div class="lt-panel-head"><h2>' + esc(l.name) + '</h2><span class="lt-tag">' + l.items.length + '</span></div><div class="lt-panel-body">' +
+        '<div style="display:flex;gap:8px"><button class="lt-rt-btn" onclick="LT.musicRename()">Rename playlist</button><button class="lt-rt-btn" style="color:#e5484d" onclick="LT.musicDeleteList()">Delete playlist</button></div></div></div>' +
+      '<div class="lt-panel"><div class="lt-panel-head"><h2>Add a song</h2></div><div class="lt-panel-body">' + muFields(state.muDraft, "muDraft") +
+        '<button class="lt-add-btn" style="width:100%;height:48px;font-size:15px;font-weight:800;margin-top:12px" onclick="LT.muAdd()">+ Add to this playlist</button></div></div>' +
+      '<div class="lt-panel"><div class="lt-panel-head"><h2>Songs</h2></div><div class="lt-panel-body">' + (rows || '<div class="lt-empty">No songs yet. Add your first one above.</div>') + '</div></div></main>';
   }
   function eodChip(done, call){
     return '<button class="lt-chip-rt lt-revchip' + (done ? " on" : "") + '" onclick="' + call + '">' + (done ? "☑" : "☐") + ' End of day</button>';
@@ -4280,6 +4334,62 @@
         saveH();
       }
       render();
+    },
+    musicOpen: function(id){ state.muId = id; state.muDraft = { title: "", artist: "", link: "", note: "" }; state.muEdit = null; LT.goFrom("musiclist", "music"); },
+    musicAddList: function(){
+      var have = {}; state.mu.forEach(function(l){ have[l.name] = 1; });
+      var opts = MU_SUGGEST.filter(function(n){ return !have[n]; }).map(function(n){ return { label: n, value: n }; });
+      opts.push({ label: "Type my own name…", value: "__c" });
+      function add(nm){ nm = String(nm || "").trim(); if (!nm) return; state.mu.push({ id: "m" + uid(), name: nm, items: [] }); muSave(); render(); }
+      uiChoose("Add a playlist", "", opts, function(v){
+        if (v === "__c") uiDialog("New playlist name", { input: true, ok: "Create", placeholder: "Playlist name", onOk: add });
+        else add(v);
+      });
+    },
+    musicRename: function(){
+      var l = muList(state.muId); if (!l) return;
+      uiDialog("Rename “" + l.name + "”", { input: true, ok: "Save", placeholder: l.name, onOk: function(v){ v = String(v || "").trim(); if (v) { l.name = v; muSave(); render(); } } });
+    },
+    musicDeleteList: function(){
+      var l = muList(state.muId); if (!l) return;
+      uiDialog("Delete the playlist “" + l.name + "” and its " + l.items.length + " songs? This can’t be undone.", { ok: "Delete", danger: true, onOk: function(){
+        state.mu = state.mu.filter(function(x){ return x.id !== l.id; }); muSave(); LT.goFrom("music", "today"); } });
+    },
+    muDraft: function(f, v){ state.muDraft[f] = v; },
+    muEd: function(f, v){ state.muEd[f] = v; },
+    muAdd: function(){
+      var l = muList(state.muId), d = state.muDraft; if (!l) return;
+      if (!String(d.title || "").trim()) { uiDialog("Enter a song title first.", { cancel: false }); return; }
+      l.items.push({ id: uid(), title: d.title.trim(), artist: String(d.artist || "").trim(), link: muFixLink(d.link), note: String(d.note || "").trim() });
+      state.muDraft = { title: "", artist: "", link: "", note: "" }; muSave(); render();
+    },
+    muEditStart: function(id){
+      var l = muList(state.muId), it = l && l.items.filter(function(x){ return x.id === id; })[0]; if (!it) return;
+      state.muEdit = id; state.muEd = { title: it.title, artist: it.artist, link: it.link, note: it.note }; render();
+    },
+    muEditSave: function(){
+      var l = muList(state.muId), it = l && l.items.filter(function(x){ return x.id === state.muEdit; })[0]; if (!it) return;
+      if (!String(state.muEd.title || "").trim()) { uiDialog("The title can’t be blank.", { cancel: false }); return; }
+      it.title = state.muEd.title.trim(); it.artist = String(state.muEd.artist || "").trim(); it.link = muFixLink(state.muEd.link); it.note = String(state.muEd.note || "").trim();
+      state.muEdit = null; muSave(); render();
+    },
+    muEditCancel: function(){ state.muEdit = null; render(); },
+    muDel: function(id){
+      var l = muList(state.muId), it = l && l.items.filter(function(x){ return x.id === id; })[0]; if (!it) return;
+      uiDialog("Remove “" + it.title + "” from this playlist?", { ok: "Remove", danger: true, onOk: function(){ l.items = l.items.filter(function(x){ return x.id !== id; }); muSave(); render(); } });
+    },
+    muUp: function(id){ LT.muShift(id, -1); },
+    muDown: function(id){ LT.muShift(id, 1); },
+    muShift: function(id, d){
+      var l = muList(state.muId); if (!l) return;
+      var i = l.items.map(function(x){ return x.id; }).indexOf(id), j = i + d;
+      if (i < 0 || j < 0 || j >= l.items.length) return;
+      var t = l.items[i]; l.items[i] = l.items[j]; l.items[j] = t; muSave(); render();
+    },
+    muMove: function(id, to){
+      var l = muList(state.muId), dest = muList(to); if (!l || !dest) return;
+      var it = l.items.filter(function(x){ return x.id === id; })[0]; if (!it) return;
+      l.items = l.items.filter(function(x){ return x.id !== id; }); dest.items.push(it); muSave(); render();
     },
     eodOne: function(kind, id){
       var key = dateKey(state.dateObj), nd = nextWorkDay(key), when = eodWhen(key), W = when.charAt(0).toUpperCase() + when.slice(1), opts, it;
