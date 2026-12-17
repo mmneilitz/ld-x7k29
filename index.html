@@ -698,7 +698,7 @@
       nap:{time:"",minutes:""},
       run:{timeStarted:"",footwear:"",surface:"",surfaceOther:"",workoutType:"",totalMiles:"",totalRunTime:"",details:"",coolDownTime:"",coolDownMiles:"",
            startingPace:"",paceIntervalTime:"",paceIntervalSpeed:"",
-           intervalCount:"",intervalTime:"",intervalSpeed:"",
+           intervalCount:"",intervalTime:"",intervalTimeSec:"",intervalsPerSet:"",restRepMin:"",restRepSec:"",restSetMin:"",restSetSec:"",intervalSpeed:"",
            totalRunSeconds:"",startingPaceMin:"",startingPaceSec:"",
            paceChangeMin:"",paceChangeSec:"",intervalPaceMin:"",intervalPaceSec:"",intervalMph:"",
            paceIntervalSec:"",paceChangeMph:""},
@@ -1693,7 +1693,7 @@
               '<div class="lt-field"><label>Total time</label>'+minuteSelect("oa-minutes", oa.minutes, "LT.updateOtherActivity('minutes',this.value)")+'</div>' +
             '</div>' +
           '</div>' +
-          '<button class="lt-btn-sm" style="margin-top:16px" onclick="LT.goTo(\'run\')">+ Log Run Details</button>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px"><button class="lt-btn-sm" style="margin-top:0" onclick="LT.goTo(\'run\')">' + (runLogged(day) ? "Edit Run Details" : "+ Log Run Details") + '</button>' + (runLogged(day) ? '<span style="font-size:14px;font-weight:700;color:var(--teal)">✓ Run complete</span>' : '') + '</div>' +
         '</div>' +
       '</div>' +
     '</main>';
@@ -1780,7 +1780,12 @@
       conditionalHtml =
         '<div class="lt-field-row">' +
           '<div class="lt-field"><label># of Intervals</label><input inputmode="numeric" value="'+esc(r.intervalCount)+'" oninput="LT.updateRun(\'intervalCount\',this.value.replace(/[^0-9]/g,\'\'))"></div>' +
-          '<div class="lt-field"><label>Interval Time (min)</label><input inputmode="numeric" value="'+esc(r.intervalTime)+'" oninput="LT.updateRun(\'intervalTime\',this.value.replace(/[^0-9]/g,\'\'))"></div>' +
+          '<div class="lt-field"><label># of Intervals per Set</label><input inputmode="numeric" value="'+esc(r.intervalsPerSet)+'" oninput="LT.updateRun(\'intervalsPerSet\',this.value.replace(/[^0-9]/g,\'\'))"></div>' +
+        '</div>' +
+        '<div class="lt-field" style="margin-top:10px"><label>Interval Time (min:sec)</label>'+minSecBoxes("intervalTime","intervalTimeSec",r)+'</div>' +
+        '<div class="lt-field-row" style="margin-top:10px;align-items:end">' +
+          '<div class="lt-field"><label>Rest between Reps (min:sec)</label>'+minSecBoxes("restRepMin","restRepSec",r)+'</div>' +
+          '<div class="lt-field"><label>Rest between Sets (min:sec)</label>'+minSecBoxes("restSetMin","restSetSec",r)+'</div>' +
         '</div>' +
         '<div class="lt-field-row" style="margin-top:10px;align-items:end">' +
           '<div class="lt-field"><label>Interval Pace (min:sec per mile)</label>'+minSecBoxes("intervalPaceMin","intervalPaceSec",r)+'</div>' +
@@ -1982,7 +1987,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 15, 9:20 AM";
+  var APP_BUILD = "Dec 17, 9:40 AM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
