@@ -214,6 +214,21 @@
   #lt-root .lt-man { flex: none; margin-right: 6px; padding: 5px 10px; font-size: 12px; }
   #lt-root .lt-task-row:has(> .lt-addrow.lt-in) { flex-wrap: wrap !important; row-gap: 4px; }
   #lt-root .lt-addrow.lt-in { flex: 0 0 100%; margin: 0 0 2px; order: 9; }
+  #lt-root .bk { font-size: var(--bkfs, 17px); padding-top: 0; }
+  #lt-root .bk-top { display: flex; gap: 6px; align-items: center; margin: 8px 0; position: sticky; top: 0; z-index: 2; padding: 6px 0; background: var(--bg); box-shadow: 0 1px 0 var(--hair); }
+  #lt-root .bk-h2 { font-size: 1.25em; margin: 10px 0 4px; line-height: 1.25; }
+  #lt-root .bk-h3 { font-size: 1.08em; margin: 22px 0 6px; line-height: 1.3; color: var(--amber, #f0b429); }
+  #lt-root .bk-p { line-height: 1.65; margin: 0 0 12px; padding: 2px 6px 2px 8px; border-left: 3px solid transparent; border-radius: 3px; }
+  #lt-root .bk-li { margin-left: 8px; }
+  #lt-root .bk-has { border-left-color: #facc15; }
+  #lt-root .bk-flash { background: rgba(250,204,21,.18); }
+  #lt-root .bk-bar { margin: -6px 0 12px 8px; }
+  #lt-root .bk-ed { margin: -4px 0 12px 8px; }
+  #lt-root .bk-ed textarea, #lt-root .bk-note textarea { width: 100%; box-sizing: border-box; font-size: 16px; padding: 8px; border-radius: 8px; border: 1px solid var(--hair, #444); background: rgba(255,255,255,.05); color: inherit; font-family: inherit; }
+  #lt-root .bk-note { margin: -4px 0 12px 8px; padding: 8px 10px; background: rgba(250,204,21,.10); border-left: 3px solid #facc15; border-radius: 6px; font-size: .92em; line-height: 1.45; }
+  #lt-root .bk-nm { font-size: .8em; opacity: .75; margin-top: 4px; }
+  #lt-root .bk-nm a { text-decoration: underline; cursor: pointer; }
+  #lt-root .bk-q { font-size: .82em; opacity: .75; font-style: italic; margin-bottom: 3px; }
   #lt-root .lt-addrow { display: flex; justify-content: flex-end; gap: 8px; margin: -2px 0 6px; }
   #lt-root .lt-open-1 { justify-content: flex-start; align-items: center; gap: 6px 4px; flex-wrap: wrap; }
   #lt-root .lt-open-1 h2 { white-space: nowrap; flex: none; font-size: 10.5px; letter-spacing: 0.04em; }
@@ -659,8 +674,8 @@
   var MIDDAY_ITEMS = [];
   var SMOOTHIE_ITEMS = [["Smoothie 1","smoothie_0800"],["Smoothie 2","smoothie_1100"],["Smoothie 3 (bonus)","smoothie_1500"]];
   var DEFAULT_TARGETS = { calories: 2400, protein: 180, carbs: 220, fat: 80, waterBottles: 6, bottleOz: 20 };
-  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", sibooks: "pillar_mind", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "pillar_spirit", eodwork: "today", eodhome: "today", music: "today", musiclist: "music", vmornscr: "pillar_spirit", vweekscr: "pillar_spirit", vdayscr: "pillar_spirit", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
-  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", sibooks: "Self-Improvement Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", eodwork: "End of Day Review", eodhome: "End of Day Review", music: "Music Tracking", musiclist: "Playlist", vmornscr: "Morning Memory Verse", vweekscr: "This Week’s Verse", vdayscr: "Daily Memory Verse", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
+  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", sibooks: "pillar_mind", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "pillar_spirit", eodwork: "today", eodhome: "today", music: "today", musiclist: "music", book: "today", bookread: "book", booknotes: "book", vmornscr: "pillar_spirit", vweekscr: "pillar_spirit", vdayscr: "pillar_spirit", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
+  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", sibooks: "Self-Improvement Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", eodwork: "End of Day Review", eodhome: "End of Day Review", music: "Music Tracking", musiclist: "Playlist", book: "Daily Reading", bookread: "Reading", booknotes: "My Reading Notes", vmornscr: "Morning Memory Verse", vweekscr: "This Week’s Verse", vdayscr: "Daily Memory Verse", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
   var MOOD_OPTIONS = ["Happy","Neutral","Stressed / nervous","Sad","Frustrated","Excited","Other"];
 
   var state = {
@@ -978,7 +993,7 @@
   var PILLARS = [{id:"body",name:"Body"},{id:"mind",name:"Mind"},{id:"soul",name:"Soul"},{id:"spirit",name:"Spirit"}];
   var MEAL_SLOTS = [["Breakfast","07:00"],["Lunch","11:00"],["Dinner","16:00"],["Snack","18:00"]];
   var SECTION_SCREENS = ["wakeup","food","morningwarmup","workout","water","evening","midday"];
-  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", eodwork:"work", eodhome:"mind", music:"soul", musiclist:"soul", vmornscr:"spirit", vweekscr:"spirit", vdayscr:"spirit", meditbooks:"spirit", sibooks:"mind", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
+  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", eodwork:"work", eodhome:"mind", music:"soul", musiclist:"soul", book:"spirit", bookread:"spirit", booknotes:"spirit", vmornscr:"spirit", vweekscr:"spirit", vdayscr:"spirit", meditbooks:"spirit", sibooks:"mind", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
   function hasv(v){ return v!==undefined && v!==null && v!==""; }
   function clampN(v,a,b){ return Math.max(a, Math.min(b, v)); }
   function r1d(v){ return Math.round(v*10)/10; }
@@ -1571,7 +1586,7 @@
       bubbleCol("Mini-Meditate", +cn.miniMeditate||0, null, "", "addCount('miniMeditate')", "removeCount('miniMeditate')") +
       bubbleCol("Classical Song", +cn.classical||0, null, "", "addCount('classical')", "removeCount('classical')") +
       '</div>';
-    return '<div class="lt-rt-links">' + strip + '<div class="lt-rt-row3">' + rtMini("morningroutine", "Morning Routine", rtCount(d.morn)) + rtMini("eveningroutine", "Evening Routine", rtCount(d.eve)) + rtMini("weeklybonus", "Weekly Bonus", weeklyCount()) + '</div><div class="lt-rt-row3"><button class="lt-rt-mini" onclick="LT.goFrom(\'music\',\'today\')">♪ Music Tracking</button></div></div>';
+    return '<div class="lt-rt-links">' + strip + '<div class="lt-rt-row3">' + rtMini("morningroutine", "Morning Routine", rtCount(d.morn)) + rtMini("eveningroutine", "Evening Routine", rtCount(d.eve)) + rtMini("weeklybonus", "Weekly Bonus", weeklyCount()) + '</div><div class="lt-rt-row3"><button class="lt-rt-mini" onclick="LT.goFrom(\'music\',\'today\')">♪ Music Tracking</button><button class="lt-rt-mini" onclick="LT.goFrom(\'book\',\'today\')">📖 Daily Reading</button></div></div>';
   }
   function renderMorningRoutineBody(){
     var d = routineData();
@@ -1987,7 +2002,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 17, 5:20 PM";
+  var APP_BUILD = "Dec 24, 2:40 PM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2072,7 +2087,7 @@
     var t = state.tab;
     document.getElementById("lt-root").className = SCREEN_PILLAR[t] ? "p-"+SCREEN_PILLAR[t] : "";
     if (SUBSCREEN_PARENT.hasOwnProperty(t)) {
-      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, music: renderMusicBody, musiclist: renderMusicListBody, eodwork: function(){ return renderEodBody("work"); }, eodhome: function(){ return renderEodBody("home"); }, vmornscr: renderVMornBody, vweekscr: renderVWeekBody, vdayscr: renderVDayBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, sibooks: renderSibBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
+      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, music: renderMusicBody, musiclist: renderMusicListBody, book: renderBookHub, bookread: renderBookRead, booknotes: renderBookNotes, eodwork: function(){ return renderEodBody("work"); }, eodhome: function(){ return renderEodBody("home"); }, vmornscr: renderVMornBody, vweekscr: renderVWeekBody, vdayscr: renderVDayBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, sibooks: renderSibBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
       var parentTab = (state.returnTo && state.returnTo.screen === t) ? state.returnTo.to : SUBSCREEN_PARENT[t];
       var sec = state.res.sec[t];
       var strip = (SECTION_SCREENS.indexOf(t) >= 0 && sec) ? '<div class="lt-ptsstrip">Points on this screen: <b>'+fmt(sec.gain)+' / '+fmt(sec.max)+'</b></div>' : '';
@@ -2219,6 +2234,14 @@
     var mu0 = lsGet("lt:music", null);
     if (!Array.isArray(mu0) || !mu0.length) { mu0 = muSeed(); lsSet("lt:music", mu0); }
     state.mu = mu0; state.muId = null; state.muEdit = null; state.muDraft = { title: "", artist: "", link: "", note: "" }; state.muEd = {};
+    var rd0 = lsGet("lt:reading", null) || {}; rd0.read = rd0.read || {}; rd0.comments = rd0.comments || []; rd0.pos = rd0.pos || {}; rd0.fs = rd0.fs || 17; state.rd = rd0;
+    state.book = null; state.bookLoaded = false; state.bkIdx = 0; state.bkMsg = "";
+    bkGet().then(function(b){ state.book = b; state.bookLoaded = true; if (/^book/.test(state.tab || "")) render(); });
+    var bkT = null;
+    document.addEventListener("scroll", function(){
+      if (state.tab !== "bookread") return;
+      clearTimeout(bkT); bkT = setTimeout(function(){ var els = document.querySelectorAll(".bk-p"); for (var q = 0; q < els.length; q++) { if (els[q].getBoundingClientRect().bottom > 120) { state.rd.pos[state.bkIdx] = +els[q].getAttribute("data-i"); rdSave(); break; } } }, 500);
+    }, true);
     state.sp = { med: lsGet("lt:meditations", []), book: lsGet("lt:books", []), sib: lsGet("lt:sibooks", []), pray: lsGet("lt:prayers", []) };
     ["med","book","sib","pray"].forEach(function(k){ if (!Array.isArray(state.sp[k])) state.sp[k] = []; });
     var vw = lsGet("lt:vweek", {});
@@ -2252,6 +2275,7 @@
 
   /* ---------- Home tasks ---------- */
   function hFut(t){ return (t.bucket === "atwork" || t.bucket === "athome") && t.bDate && t.bDate > realToday(); }
+  function hShow(t, key){ return !t.done || t.bDate === key; }
   function hOpen(b){ return state.h.filter(function(t){ return t.bucket === b && !t.done && !hFut(t); }); }
   function hAll(b){ return state.h.filter(function(t){ return t.bucket === b && !hFut(t); }); }
   function homeFlags(){ return { i: hOpen("inbox").length === 0, w: hOpen("atwork").length === 0, h: hOpen("athome").length === 0 }; }
@@ -2636,7 +2660,7 @@
   }
   function homeTodayPanelHtml(){
     function grp(b, title, pts){
-      var all = hAll(b), open = all.filter(function(t){ return !t.done; }), done = all.filter(function(t){ return t.done; });
+      var all = hAll(b).filter(function(t){ return hShow(t, dateKey(state.dateObj)); }), open = all.filter(function(t){ return !t.done; }), done = all.filter(function(t){ return t.done; });
       var rows = open.concat(done).map(function(t){ return trow(t, "home", "", true); }).join("");
       return '<div class="lt-grp-title" style="margin-top:8px">' + title + ' <span class="lt-rt-sub">' + done.length + ' / ' + all.length + ' done · ' + pts + ' pts when all done</span></div>' +
         (rows || '<div class="lt-empty" style="padding:6px 0">Nothing sorted for this</div>');
@@ -2649,7 +2673,7 @@
     if (isWorkDay(key)) show = isT && n > timeToMin(state.alerts.wkend);
     else show = !isT || n >= timeToMin(state.alerts.wehome || "05:00");
     if (!show) return "";
-    var all = hAll("athome"), open = all.filter(function(t){ return !t.done; }), done = all.filter(function(t){ return t.done; });
+    var all = hAll("athome").filter(function(t){ return hShow(t, key); }), open = all.filter(function(t){ return !t.done; }), done = all.filter(function(t){ return t.done; });
     var rows = open.map(function(t, i){ return trow(t, "home", "", true, { lk: "h:athome", rank: i + 1 }); }).join("") + done.map(function(t){ return trow(t, "home", "", true); }).join("");
     return '<div class="lt-tasks-home p-mind"><div class="lt-open-h lt-open-1"><h2>Home tasks at home</h2>' + revChip(!!state.day.hMornDone, "LT.goFrom('hplan','today')") + '<button class="lt-seeall mind" onclick="LT.goTo(\'tasks\')">' + done.length + '/' + all.length + ' · 10 pts ›</button></div>' +
       (rows || '<div class="lt-empty" style="padding:6px 0">Nothing sorted for home</div>') + '</div>';
@@ -2710,6 +2734,120 @@
         '<button class="lt-add-btn" style="width:100%;height:48px;font-size:15px;font-weight:800;margin-top:12px" onclick="LT.muAdd()">+ Add to this playlist</button></div></div>' +
       '<div class="lt-panel"><div class="lt-panel-head"><h2>Songs</h2></div><div class="lt-panel-body">' + (rows || '<div class="lt-empty">No songs yet. Add your first one above.</div>') + '</div></div></main>';
   }
+  /* ---------- Daily Reading (book stays on the device in IndexedDB, never synced) ---------- */
+  function bkDB(){ return new Promise(function(res, rej){ var q = indexedDB.open("ltbook", 1); q.onupgradeneeded = function(){ q.result.createObjectStore("kv"); }; q.onsuccess = function(){ res(q.result); }; q.onerror = function(){ rej(q.error); }; }); }
+  function bkGet(){ return bkDB().then(function(db){ return new Promise(function(res){ var r = db.transaction("kv").objectStore("kv").get("book"); r.onsuccess = function(){ res(r.result || null); }; r.onerror = function(){ res(null); }; }); }).catch(function(){ return null; }); }
+  function bkPut(v){ return bkDB().then(function(db){ return new Promise(function(res, rej){ var tx = db.transaction("kv", "readwrite"), st = tx.objectStore("kv"); if (v) st.put(v, "book"); else st.delete("book"); tx.oncomplete = function(){ res(); }; tx.onerror = function(){ rej(tx.error); }; }); }); }
+  function rdSave(){ lsSet("lt:reading", state.rd); }
+  function bkPlain(h){ return String(h || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\""); }
+  function bkZipText(buf, want){
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), i = buf.byteLength - 22;
+    while (i >= 0 && dv.getUint32(i, true) !== 0x06054b50) i--;
+    if (i < 0) throw new Error("That file is not a Word document.");
+    var n = dv.getUint16(i + 10, true), off = dv.getUint32(i + 16, true);
+    for (var k = 0; k < n; k++) {
+      if (dv.getUint32(off, true) !== 0x02014b50) break;
+      var meth = dv.getUint16(off + 10, true), csz = dv.getUint32(off + 20, true), nl = dv.getUint16(off + 28, true), el = dv.getUint16(off + 30, true), cl = dv.getUint16(off + 32, true), lo = dv.getUint32(off + 42, true);
+      var name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nl));
+      off += 46 + nl + el + cl;
+      if (name !== want) continue;
+      var ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), data = u8.subarray(ds, ds + csz);
+      if (meth === 0) return Promise.resolve(new TextDecoder().decode(data));
+      if (typeof DecompressionStream === "undefined") throw new Error("This browser can't open Word files. Update iOS, or ask me for the book.json version.");
+      return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer().then(function(b){ return new TextDecoder().decode(b); });
+    }
+    throw new Error("Could not find the text inside that Word document.");
+  }
+  function bkParse(xml){
+    var W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main", doc = new DOMParser().parseFromString(xml, "application/xml");
+    var body = doc.getElementsByTagNameNS(W, "body")[0], ps = body.getElementsByTagNameNS(W, "p"), units = [], cur = null, front = [];
+    function flag(rpr, tag){ if (!rpr) return false; var e = rpr.getElementsByTagNameNS(W, tag)[0]; if (!e) return false; var v = e.getAttributeNS(W, "val"); return v !== "0" && v !== "false"; }
+    for (var pi = 0; pi < ps.length; pi++) {
+      var p = ps[pi], st = p.getElementsByTagNameNS(W, "pStyle")[0], style = st ? st.getAttributeNS(W, "val") : "";
+      if (/^TOC/i.test(style)) continue;
+      var runs = p.getElementsByTagNameNS(W, "r"), html = "", lastB = null, lastI = null, buf = "";
+      function flush(){ if (!buf) return; var t = esc(buf); if (lastB) t = "<b>" + t + "</b>"; if (lastI) t = "<i>" + t + "</i>"; html += t; buf = ""; }
+      for (var ri = 0; ri < runs.length; ri++) {
+        var r = runs[ri], anc = r.parentNode, skip = false;
+        while (anc && anc !== p) { if (anc.localName === "del") { skip = true; break; } anc = anc.parentNode; }
+        if (skip) continue;
+        var rpr = r.getElementsByTagNameNS(W, "rPr")[0], b = flag(rpr, "b"), it = flag(rpr, "i"), tx = "";
+        for (var c = r.firstChild; c; c = c.nextSibling) { if (c.localName === "t") tx += c.textContent; else if (c.localName === "tab" || c.localName === "br") tx += " "; }
+        if (!tx) continue;
+        if (b !== lastB || it !== lastI) { flush(); lastB = b; lastI = it; }
+        buf += tx;
+      }
+      flush();
+      var plain = bkPlain(html).trim();
+      if (!plain) continue;
+      if (style === "Heading2") { cur = { t: plain, items: [] }; units.push(cur); continue; }
+      if (!cur) { front.push(plain); continue; }
+      if (style === "Heading3") cur.items.push({ k: "h", h: esc(plain) });
+      else cur.items.push({ k: (style === "ListParagraph" || p.getElementsByTagNameNS(W, "numPr").length) ? "li" : "p", h: html.trim() });
+    }
+    if (!units.length) throw new Error("I couldn't find any chapters (Heading 2 titles) in that file.");
+    units.forEach(function(u){ u.w = u.items.reduce(function(a, x){ return a + bkPlain(x.h).split(/\s+/).length; }, 0); });
+    return { title: front[0] || "Book", author: (front[1] || "").replace(/^By\s+/i, ""), units: units, imported: realToday() };
+  }
+  function bkNoteHtml(c){
+    var d = new Date(c.at), ds = isNaN(d) ? "" : d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    return '<div class="bk-note" id="bkc-' + c.id + '"><div class="bk-nt">' + esc(c.text).replace(/\n/g, "<br>") + '</div><div class="bk-nm">' + ds +
+      ' · <a onclick="LT.bkEditN(' + c.id + ')">Edit</a> · <a onclick="LT.bkDelN(' + c.id + ')">Delete</a></div></div>';
+  }
+  function bkNotesFor(u, i){ return state.rd.comments.filter(function(c){ return c.u === u && c.p === i; }).map(bkNoteHtml).join(""); }
+  function bkNextUnit(){
+    if (!state.book) return -1;
+    for (var i = 0; i < state.book.units.length; i++) if (!state.rd.read[i]) return i;
+    return -1;
+  }
+  function renderBookHub(){
+    var b = state.book, msg = state.bkMsg ? '<div class="lt-hero-sub" style="margin:8px 0;color:var(--amber)">' + esc(state.bkMsg) + '</div>' : "";
+    var picker = '<label class="lt-add-btn" style="display:block;text-align:center;line-height:48px;height:48px;font-size:15px;font-weight:800;margin:10px 0;cursor:pointer">' + (b ? "Load a different version of the book" : "Load the book (Word file)") +
+      '<input type="file" accept=".docx,.json" style="display:none" onchange="LT.bkImport(this)"></label>';
+    if (!state.bookLoaded) return '<main><div class="lt-empty">Loading…</div></main>';
+    if (!b) return '<main><div class="lt-panel"><div class="lt-panel-head"><h2>Daily Reading</h2></div><div class="lt-panel-body"><div class="lt-hero-sub">Pick the book’s Word file (.docx) from your phone’s Files or OneDrive. It is saved on this device only. It is not uploaded to GitHub and not synced. Your progress and comments do sync.</div>' + picker + msg + '</div></div></main>';
+    var next = bkNextUnit(), today = realToday(), doneToday = Object.keys(state.rd.read).some(function(k){ return state.rd.read[k] === today; });
+    var nu = next >= 0 ? b.units[next] : null;
+    var hero = nu ? '<div class="lt-panel"><div class="lt-panel-head"><h2>' + (doneToday ? "✓ Today’s reading is done" : "Today’s reading") + '</h2></div><div class="lt-panel-body"><div style="font-size:17px;font-weight:800;margin-bottom:4px">' + esc(nu.t) + '</div><div class="lt-hero-sub" style="margin:0 0 10px">About ' + Math.max(1, Math.round(nu.w / 220)) + ' min' + (doneToday ? ' · next up, whenever you’re ready' : '') + '</div>' +
+      '<button class="lt-add-btn" style="width:100%;height:52px;font-size:16px;font-weight:800" onclick="LT.bkOpen(' + next + ')">' + ((state.rd.pos[next] || 0) > 0 ? "Continue reading" : "Start reading") + '</button></div></div>' : '<div class="lt-panel"><div class="lt-panel-body"><b>You’ve finished the whole book. 🎉</b></div></div>';
+    var rows = b.units.map(function(u, i){
+      var n = state.rd.comments.filter(function(c){ return c.u === i; }).length, done = !!state.rd.read[i];
+      return '<button class="lt-rt-link" style="border-left-color:' + (done ? "var(--teal)" : "var(--slate)") + '" onclick="LT.bkOpen(' + i + ')"><span class="t">' + (done ? "✓ " : "") + esc(u.t) + '</span><span class="c">' + (n ? "💬 " + n : "") + '</span><span class="go">›</span></button>';
+    }).join("");
+    var nn = state.rd.comments.length;
+    return '<main><div class="lt-hero-sub" style="margin:10px 0 0"><b>' + esc(b.title) + '</b>' + (b.author ? " · " + esc(b.author) : "") + '</div>' + hero +
+      '<button class="lt-add-btn" style="width:100%;height:46px;font-size:15px;font-weight:800;margin:4px 0 10px" onclick="LT.goFrom(\'booknotes\',\'book\')">My notes and comments (' + nn + ')</button>' +
+      '<div class="lt-grp-title">All chapters</div>' + rows + picker + msg +
+      '<div style="text-align:center;margin:6px 0 14px"><button class="lt-rt-btn" onclick="LT.bkRemove()">Remove the book from this device</button></div></main>';
+  }
+  function renderBookRead(){
+    var b = state.book, u = b && b.units[state.bkIdx];
+    if (!u) return '<main><div class="lt-empty">Open a chapter from Daily Reading.</div></main>';
+    var idx = state.bkIdx, rows = u.items.map(function(it, i){
+      if (it.k === "h") return '<h3 class="bk-h3">' + it.h + '</h3>';
+      var has = state.rd.comments.some(function(c){ return c.u === idx && c.p === i; });
+      return '<div class="bk-p' + (has ? " bk-has" : "") + (it.k === "li" ? " bk-li" : "") + '" id="bkp-' + i + '" data-i="' + i + '" onclick="LT.bkTap(' + i + ')">' + (it.k === "li" ? "• " : "") + it.h + '</div>' +
+        '<div class="bk-bar" id="bkbar-' + i + '" style="display:none"><button class="lt-rt-btn" onclick="LT.bkAdd(' + i + ')">💬 Add a comment here</button></div>' +
+        '<div class="bk-ed" id="bked-' + i + '" style="display:none"><textarea id="bkta-' + i + '" rows="3" placeholder="Your comment"></textarea><div style="display:flex;gap:8px;margin-top:6px"><button class="lt-add-btn" style="flex:1;height:42px;font-weight:800" onclick="LT.bkSave(' + i + ')">Save comment</button><button class="lt-rt-btn" style="flex:1;height:42px" onclick="LT.bkCancel(' + i + ')">Cancel</button></div></div>' +
+        '<div id="bkn-' + i + '">' + bkNotesFor(idx, i) + '</div>';
+    }).join("");
+    var read = state.rd.read[idx], last = idx >= b.units.length - 1;
+    return '<main class="bk" style="--bkfs:' + (state.rd.fs || 17) + 'px"><div class="bk-top"><button class="lt-rt-btn" onclick="LT.bkNav(-1)"' + (idx === 0 ? " disabled" : "") + '>‹ Prev</button><span style="flex:1"></span><button class="lt-rt-btn" onclick="LT.bkFs(-1)">A−</button><button class="lt-rt-btn" onclick="LT.bkFs(1)">A+</button><span style="flex:1"></span><button class="lt-rt-btn" onclick="LT.bkNav(1)"' + (last ? " disabled" : "") + '>Next ›</button></div>' +
+      '<h2 class="bk-h2">' + esc(u.t) + '</h2><div class="lt-hero-sub" style="margin:0 0 10px">Tap any paragraph to add a comment.</div>' + rows +
+      '<div style="margin:22px 0 8px">' + (read ? '<div style="text-align:center;font-weight:800;margin-bottom:8px">✓ Marked read</div><button class="lt-rt-btn" style="display:block;margin:0 auto 10px" onclick="LT.bkUnread()">Mark as not read</button>' :
+      '<button class="lt-add-btn" style="width:100%;height:56px;font-size:16px;font-weight:800" onclick="LT.bkDone()">Finished this chapter</button>') +
+      '<button class="lt-rt-btn" style="display:block;margin:10px auto" onclick="LT.goFrom(\'book\',\'today\')">Back to the chapter list</button></div></main>';
+  }
+  function renderBookNotes(){
+    var b = state.book, cs = state.rd.comments.slice().sort(function(a, c){ return a.u - c.u || a.p - c.p || a.id - c.id; });
+    if (!cs.length) return '<main><div class="lt-empty">No comments yet. Open a chapter and tap a paragraph.</div></main>';
+    var out = '', lastU = -1;
+    cs.forEach(function(c){
+      if (c.u !== lastU) { out += '<div class="lt-grp-title" style="margin-top:12px">' + esc((b && b.units[c.u] ? b.units[c.u].t : "Chapter " + (c.u + 1))) + '</div>'; lastU = c.u; }
+      out += '<div class="bk-note" style="margin:6px 0"><div class="bk-q">“' + esc(c.q) + '…”</div><div class="bk-nt">' + esc(c.text).replace(/\n/g, "<br>") + '</div><div class="bk-nm"><a onclick="LT.bkOpen(' + c.u + ',' + c.p + ')">Open in the chapter ›</a></div></div>';
+    });
+    return '<main><button class="lt-add-btn" style="width:100%;height:46px;font-size:15px;font-weight:800;margin:10px 0" onclick="LT.bkCopy()">Copy all my notes</button>' + out + '</main>';
+  }
   function eodChip(done, call){
     return '<button class="lt-chip-rt lt-revchip' + (done ? " on" : "") + '" onclick="' + call + '">' + (done ? "☑" : "☐") + ' End of day</button>';
   }
@@ -2742,7 +2880,7 @@
   }
   function homeAtWorkPanelHtml(){
     if (!workViewNow()) return "";
-    var all = hAll("atwork"), open = all.filter(function(t){ return !t.done; }), done = all.filter(function(t){ return t.done; });
+    var all = hAll("atwork").filter(function(t){ return hShow(t, dateKey(state.dateObj)); }), open = all.filter(function(t){ return !t.done; }), done = all.filter(function(t){ return t.done; });
     var rows = open.map(function(t, i){ return trow(t, "home", "", true, { lk: "h:atwork", rank: i + 1 }); }).join("");
     return '<div class="lt-tasks-home p-mind"><div class="lt-open-h lt-open-1"><h2>Home tasks at work</h2>' + revChip(!!state.day.hMornDone, "LT.goFrom('hplan','today')") + eodChip(!!state.day.hEodDone, "LT.goFrom('eodhome','today')") + '<button class="lt-seeall mind" onclick="LT.goTo(\'tasks\')">' + done.length + '/' + all.length + ' · 5 pts ›</button></div>' +
       (rows || '<div class="lt-empty" style="padding:6px 0">' + (all.length ? "All done ✓" : "Nothing sorted for work hours") + '</div>') + '</div>';
@@ -4390,6 +4528,64 @@
       var l = muList(state.muId), dest = muList(to); if (!l || !dest) return;
       var it = l.items.filter(function(x){ return x.id === id; })[0]; if (!it) return;
       l.items = l.items.filter(function(x){ return x.id !== id; }); dest.items.push(it); muSave(); render();
+    },
+    bkImport: function(inp){
+      var f = inp.files && inp.files[0]; if (!f) return;
+      state.bkMsg = "Reading the file…"; render();
+      var fr = new FileReader();
+      fr.onload = function(){
+        var p = /\.json$/i.test(f.name) ? Promise.resolve(JSON.parse(new TextDecoder().decode(fr.result))) : Promise.resolve().then(function(){ return bkZipText(fr.result, "word/document.xml"); }).then(bkParse);
+        p.then(function(bk){ if (!bk || !bk.units || !bk.units.length) throw new Error("No chapters found."); return bkPut(bk).then(function(){ state.book = bk; state.bkMsg = ""; render(); }); })
+         .catch(function(e){ state.bkMsg = "Could not load that file: " + (e && e.message ? e.message : e); render(); });
+      };
+      fr.onerror = function(){ state.bkMsg = "Could not read that file."; render(); };
+      fr.readAsArrayBuffer(f);
+    },
+    bkRemove: function(){ uiDialog("Remove the book from this device? Your reading progress and comments stay.", { ok: "Remove", danger: true, onOk: function(){ bkPut(null).then(function(){ state.book = null; render(); }); } }); },
+    bkOpen: function(i, par){
+      state.bkIdx = i; LT.goFrom("bookread", "book");
+      setTimeout(function(){ var t = (par != null) ? par : (state.rd.pos[i] || 0), el = t ? document.getElementById("bkp-" + t) : null; if (el) el.scrollIntoView({ block: "center" }); if (par != null && el) { el.classList.add("bk-flash"); LT.bkTap(par); } }, 60);
+    },
+    bkNav: function(d){ var n = state.bkIdx + d; if (state.book && n >= 0 && n < state.book.units.length) { state.bkIdx = n; render(); var mm = document.querySelector("main.bk"); if (mm) mm.scrollTop = 0; } },
+    bkFs: function(d){ state.rd.fs = Math.max(14, Math.min(26, (state.rd.fs || 17) + d)); rdSave(); var m = document.querySelector(".bk"); if (m) m.style.setProperty("--bkfs", state.rd.fs + "px"); },
+    bkTap: function(i){
+      var bar = document.getElementById("bkbar-" + i), open = bar && bar.style.display !== "none";
+      document.querySelectorAll(".bk-bar").forEach(function(x){ x.style.display = "none"; });
+      if (bar && !open && document.getElementById("bked-" + i).style.display === "none") bar.style.display = "block";
+    },
+    bkAdd: function(i){ document.getElementById("bkbar-" + i).style.display = "none"; document.getElementById("bked-" + i).style.display = "block"; var t = document.getElementById("bkta-" + i); t.focus(); },
+    bkCancel: function(i){ document.getElementById("bkta-" + i).value = ""; document.getElementById("bked-" + i).style.display = "none"; },
+    bkSave: function(i){
+      var ta = document.getElementById("bkta-" + i), txt = ta.value.trim(); if (!txt) return;
+      var it = state.book.units[state.bkIdx].items[i];
+      state.rd.comments.push({ id: uid(), u: state.bkIdx, p: i, q: bkPlain(it.h).slice(0, 70), text: txt, at: new Date().toISOString() }); rdSave();
+      ta.value = ""; document.getElementById("bked-" + i).style.display = "none";
+      document.getElementById("bkn-" + i).innerHTML = bkNotesFor(state.bkIdx, i); document.getElementById("bkp-" + i).classList.add("bk-has");
+    },
+    bkEditN: function(cid){
+      var c = state.rd.comments.filter(function(x){ return x.id === cid; })[0], el = document.getElementById("bkc-" + cid); if (!c || !el) return;
+      el.innerHTML = '<textarea id="bketa-' + cid + '" rows="3">' + esc(c.text) + '</textarea><div style="display:flex;gap:8px;margin-top:6px"><button class="lt-add-btn" style="flex:1;height:40px;font-weight:800" onclick="LT.bkEditSave(' + cid + ')">Save</button><button class="lt-rt-btn" style="flex:1;height:40px" onclick="LT.bkEditCancel(' + cid + ')">Cancel</button></div>';
+    },
+    bkEditCancel: function(cid){ var c = state.rd.comments.filter(function(x){ return x.id === cid; })[0]; if (c) document.getElementById("bkn-" + c.p).innerHTML = bkNotesFor(c.u, c.p); },
+    bkEditSave: function(cid){
+      var c = state.rd.comments.filter(function(x){ return x.id === cid; })[0], t = document.getElementById("bketa-" + cid); if (!c || !t) return;
+      var v = t.value.trim(); if (v) { c.text = v; rdSave(); } LT.bkEditCancel(cid);
+    },
+    bkDelN: function(cid){
+      var c = state.rd.comments.filter(function(x){ return x.id === cid; })[0]; if (!c) return;
+      uiDialog("Delete this comment?", { ok: "Delete", danger: true, onOk: function(){
+        state.rd.comments = state.rd.comments.filter(function(x){ return x.id !== cid; }); rdSave();
+        var n = document.getElementById("bkn-" + c.p); if (n) { n.innerHTML = bkNotesFor(c.u, c.p); if (!bkNotesFor(c.u, c.p)) { var pe = document.getElementById("bkp-" + c.p); if (pe) pe.classList.remove("bk-has"); } }
+      } });
+    },
+    bkDone: function(){ state.rd.read[state.bkIdx] = realToday(); delete state.rd.pos[state.bkIdx]; rdSave(); LT.goFrom("book", "today"); },
+    bkUnread: function(){ delete state.rd.read[state.bkIdx]; rdSave(); render(); },
+    bkCopy: function(){
+      var b = state.book, cs = state.rd.comments.slice().sort(function(a, c){ return a.u - c.u || a.p - c.p || a.id - c.id; }), lastU = -1, out = (b ? b.title : "Reading") + " — my notes\n";
+      cs.forEach(function(c){ if (c.u !== lastU) { out += "\n" + (b && b.units[c.u] ? b.units[c.u].t : "Chapter " + (c.u + 1)) + "\n"; lastU = c.u; } out += "\n“" + c.q + "…”\n" + c.text + "\n"; });
+      function ok(){ uiDialog("Copied. Paste it into Word, Notes or an email.", { cancel: false }); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out).then(ok, function(){ uiDialog("Could not copy automatically.", { cancel: false }); });
+      else { var ta = document.createElement("textarea"); ta.value = out; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (e) {} ta.remove(); }
     },
     eodOne: function(kind, id){
       var key = dateKey(state.dateObj), nd = nextWorkDay(key), when = eodWhen(key), W = when.charAt(0).toUpperCase() + when.slice(1), opts, it;
