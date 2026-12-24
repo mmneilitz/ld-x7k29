@@ -674,8 +674,8 @@
   var MIDDAY_ITEMS = [];
   var SMOOTHIE_ITEMS = [["Smoothie 1","smoothie_0800"],["Smoothie 2","smoothie_1100"],["Smoothie 3 (bonus)","smoothie_1500"]];
   var DEFAULT_TARGETS = { calories: 2400, protein: 180, carbs: 220, fat: 80, waterBottles: 6, bottleOz: 20 };
-  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", sibooks: "pillar_mind", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "pillar_spirit", eodwork: "today", eodhome: "today", music: "today", musiclist: "music", book: "today", bookread: "book", booknotes: "book", vmornscr: "pillar_spirit", vweekscr: "pillar_spirit", vdayscr: "pillar_spirit", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
-  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", sibooks: "Self-Improvement Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", eodwork: "End of Day Review", eodhome: "End of Day Review", music: "Music Tracking", musiclist: "Playlist", book: "Daily Reading", bookread: "Reading", booknotes: "My Reading Notes", vmornscr: "Morning Memory Verse", vweekscr: "This Week’s Verse", vdayscr: "Daily Memory Verse", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
+  var SUBSCREEN_PARENT = { meditbooks: "pillar_spirit", sibooks: "pillar_mind", prayerlist: "pillar_spirit", spedit: "pillar_spirit", versemgr: "pillar_spirit", eodwork: "today", eodhome: "today", music: "today", musiclist: "music", eyes: "today", book: "today", bookread: "book", booknotes: "book", vmornscr: "pillar_spirit", vweekscr: "pillar_spirit", vdayscr: "pillar_spirit", search: "today", food: "pillar_body", water: "pillar_body", workout: "pillar_body", wakeup: "pillar_body", run: "workout", tasks: "today", void: "pillar_mind", morningwarmup: "pillar_body", midday: "pillar_body", evening: "pillar_body", openall: "today", people: "pillar_soul", weeklybonus: "today", worktasks: "today", morningroutine: "today", morningspirit: "morningroutine", eveningroutine: "today", pillar_body: "today", pillar_mind: "today", pillar_soul: "today", pillar_spirit: "today", hplan: "today", hinbox: "today", winbox: "today", projects: "today", project: "worktasks", plan: "today", pillar_work: "today", future: "today", verses: "pillar_spirit", verse: "verses", healthlog: "morningroutine", lifelog: "morningroutine" };
+  var SUBSCREEN_TITLE = { meditbooks: "Meditation and Books", sibooks: "Self-Improvement Books", prayerlist: "Prayer Requests", spedit: "Edit", versemgr: "Verse Management", eodwork: "End of Day Review", eodhome: "End of Day Review", music: "Music Tracking", musiclist: "Playlist", eyes: "Eye Exercises", book: "Daily Reading", bookread: "Reading", booknotes: "My Reading Notes", vmornscr: "Morning Memory Verse", vweekscr: "This Week’s Verse", vdayscr: "Daily Memory Verse", search: "Search tasks", food: "Food", water: "Water", workout: "Workout", wakeup: "Wake Up", run: "Run Details", tasks: "Home Tasks", void: "Time in the Void", morningwarmup: "Mobility & Recovery", midday: "Mid Day", evening: "Evening", openall: "All Open Items", people: "People", weeklybonus: "Weekly Bonus", worktasks: "Work Tasks", morningroutine: "Morning Routine", morningspirit: "Morning Spirit Routine", eveningroutine: "Evening Routine", pillar_body: "Body", pillar_mind: "Mind", pillar_soul: "Soul", pillar_spirit: "Spirit", hplan: "Home Morning Review", hinbox: "Home Tasks", winbox: "Work Tasks", projects: "Work Tasks", project: "Project", plan: "Work Plan", pillar_work: "Work", future: "Future Tasks", verses: "Memory Verses", verse: "Verse", healthlog: "Health Notes", lifelog: "Life Events" };
   var MOOD_OPTIONS = ["Happy","Neutral","Stressed / nervous","Sad","Frustrated","Excited","Other"];
 
   var state = {
@@ -993,7 +993,7 @@
   var PILLARS = [{id:"body",name:"Body"},{id:"mind",name:"Mind"},{id:"soul",name:"Soul"},{id:"spirit",name:"Spirit"}];
   var MEAL_SLOTS = [["Breakfast","07:00"],["Lunch","11:00"],["Dinner","16:00"],["Snack","18:00"]];
   var SECTION_SCREENS = ["wakeup","food","morningwarmup","workout","water","evening","midday"];
-  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", eodwork:"work", eodhome:"mind", music:"soul", musiclist:"soul", book:"spirit", bookread:"spirit", booknotes:"spirit", vmornscr:"spirit", vweekscr:"spirit", vdayscr:"spirit", meditbooks:"spirit", sibooks:"mind", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
+  var SCREEN_PILLAR = { search: "mind", wakeup:"body", morningspirit:"spirit", versemgr:"spirit", eodwork:"work", eodhome:"mind", music:"soul", musiclist:"soul", eyes:"body", book:"spirit", bookread:"spirit", booknotes:"spirit", vmornscr:"spirit", vweekscr:"spirit", vdayscr:"spirit", meditbooks:"spirit", sibooks:"mind", prayerlist:"spirit", spedit:"spirit", food:"body", morningwarmup:"body", workout:"body", run:"body", water:"body", evening:"body", midday:"body", pillar_body:"body", pillar_mind:"mind", tasks:"mind", void:"mind", pillar_soul:"soul", pillar_spirit:"spirit", people:"soul", future:"mind", verses:"spirit", verse:"spirit", healthlog:"body", lifelog:"soul", hinbox:"mind", hplan:"mind", pillar_work:"work", winbox:"work", projects:"work", project:"work", plan:"work", worktasks:"work" };
   function hasv(v){ return v!==undefined && v!==null && v!==""; }
   function clampN(v,a,b){ return Math.max(a, Math.min(b, v)); }
   function r1d(v){ return Math.round(v*10)/10; }
@@ -1026,7 +1026,7 @@
     {id:"sauna",p:"body",g:"Mobility",screen:"evening",key:"sauna_evening",label:"Sauna",max:3,gain:function(d){ return (d.workoutChecks.sauna_evening||d.workoutChecks.sauna_morning)?3:0; }},
     {id:"pettibon",p:"body",g:"Mobility",screen:"morningwarmup",key:"pettibon",label:"Pettibon Back / Posture",max:2,gain:chk("pettibon",2)},
     {id:"lymph",p:"body",g:"Mobility",screen:"morningwarmup",key:"lymphatic",label:"Lymphatic Flow",max:3,gain:chk("lymphatic",3)},
-    {id:"eyes",p:"body",g:"Mobility",screen:"morningwarmup",key:"eyes",label:"Eye exercises (10 min)",max:3,gain:chk("eyes",3)},
+    {id:"eyes",p:"body",g:"Mobility",screen:"eyes",label:"Eye exercises (today’s 5-minute block)",max:3,gain:function(d){ return eyeBlocksDone(d) >= 1 ? 3 : 0; }},
     {id:"meds",p:"body",g:"Midday",screen:"midday",key:"medications",label:"Take medications",max:1,gain:chk("medications",1)},
     {id:"nap",p:"body",g:"Midday",screen:"midday",label:"Take a nap (log the minutes)",max:5,gain:function(d){ return (+d.nap.minutes>0) ? 5 : 0; }},
     {id:"move",p:"body",g:"Movement",screen:"workout",label:"Run, lift, or a 15-min walk",max:15,
@@ -1536,7 +1536,6 @@
     var spiritN = spiritMorningCount();
     morn.push(rtNav(spiritN===5, "Morning Spirit Routine", spiritN+" / 5", "morningspirit", "morningroutine"));
     morn.push(rtChips(day, "", [["Pettibon","pettibon"],["Lymphatic Flow","lymphatic"],["Yoga","yogastretch"]]));
-    morn.push(rtCheck(day, "Eye Exercises", "eyes"));
     morn.push(rtCheck(day, "Journal", "journal"));
     morn.push(rtNav(!!day.hMornDone, "Home: morning review", (!day.hMornDone && hOpen("inbox").length) ? hOpen("inbox").length + " to sort first" : "+20 pts", "hplan", "morningroutine"));
 
@@ -1586,7 +1585,7 @@
       bubbleCol("Mini-Meditate", +cn.miniMeditate||0, null, "", "addCount('miniMeditate')", "removeCount('miniMeditate')") +
       bubbleCol("Classical Song", +cn.classical||0, null, "", "addCount('classical')", "removeCount('classical')") +
       '</div>';
-    return '<div class="lt-rt-links">' + strip + '<div class="lt-rt-row3">' + rtMini("morningroutine", "Morning Routine", rtCount(d.morn)) + rtMini("eveningroutine", "Evening Routine", rtCount(d.eve)) + rtMini("weeklybonus", "Weekly Bonus", weeklyCount()) + '</div><div class="lt-rt-row3"><button class="lt-rt-mini" onclick="LT.goFrom(\'music\',\'today\')">♪ Music Tracking</button><button class="lt-rt-mini" onclick="LT.goFrom(\'book\',\'today\')">📖 Daily Reading</button></div></div>';
+    return '<div class="lt-rt-links">' + strip + '<div class="lt-rt-row3">' + rtMini("morningroutine", "Morning Routine", rtCount(d.morn)) + rtMini("eveningroutine", "Evening Routine", rtCount(d.eve)) + rtMini("weeklybonus", "Weekly Bonus", weeklyCount()) + '</div><div class="lt-rt-row3"><button class="lt-rt-mini" onclick="LT.goFrom(\'music\',\'today\')">♪ Music Tracking</button><button class="lt-rt-mini" onclick="LT.goFrom(\'book\',\'today\')">📖 Daily Reading</button><button class="lt-rt-mini" onclick="LT.goFrom(\'eyes\',\'today\')">👁 Eye Exercises</button></div></div>';
   }
   function renderMorningRoutineBody(){
     var d = routineData();
@@ -2002,7 +2001,7 @@
       '<button class="lt-export-btn" style="margin-bottom:10px;color:var(--rust)" onclick="LT.dlogPurge()">Permanently delete old tasks…</button>' +
       '<div id="lt-dlog-res">' + dlogHtml() + '</div></div></div>';
   }
-  var APP_BUILD = "Dec 24, 2:40 PM";
+  var APP_BUILD = "Dec 24, 6:00 PM";
   function renderSettings(){
     var t = state.targets;
     var P_T = '<div class="lt-panel">' +
@@ -2087,7 +2086,7 @@
     var t = state.tab;
     document.getElementById("lt-root").className = SCREEN_PILLAR[t] ? "p-"+SCREEN_PILLAR[t] : "";
     if (SUBSCREEN_PARENT.hasOwnProperty(t)) {
-      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, music: renderMusicBody, musiclist: renderMusicListBody, book: renderBookHub, bookread: renderBookRead, booknotes: renderBookNotes, eodwork: function(){ return renderEodBody("work"); }, eodhome: function(){ return renderEodBody("home"); }, vmornscr: renderVMornBody, vweekscr: renderVWeekBody, vdayscr: renderVDayBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, sibooks: renderSibBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
+      var bodyFn = { food: renderFoodBody, water: renderWaterBody, workout: renderWorkoutBody, wakeup: renderWakeUpBody, run: renderRunBody, tasks: renderHomeTasksBody, void: renderVoidBody, morningwarmup: renderMorningWarmupBody, midday: renderMidDayBody, evening: renderEveningBody, openall: renderOpenAllBody, search: renderSearchBody, people: renderPeopleBody, weeklybonus: renderWeeklyBody, worktasks: renderWorkTasksBody, hinbox: renderHomeTasksBody, hplan: renderHPlanBody, winbox: renderWorkTasksBody, projects: renderWorkTasksBody, project: renderProjectBody, plan: renderPlanBody, pillar_work: renderWorkPillarBody, future: renderFutureBody, verses: renderVersesBody, music: renderMusicBody, musiclist: renderMusicListBody, eyes: renderEyesBody, book: renderBookHub, bookread: renderBookRead, booknotes: renderBookNotes, eodwork: function(){ return renderEodBody("work"); }, eodhome: function(){ return renderEodBody("home"); }, vmornscr: renderVMornBody, vweekscr: renderVWeekBody, vdayscr: renderVDayBody, verse: renderVerseBody, morningspirit: renderMorningSpiritBody, versemgr: renderVerseMgrBody, meditbooks: renderMedBooksBody, sibooks: renderSibBody, prayerlist: renderPrayerBody, spedit: renderSpEditBody, healthlog: renderHealthLogBody, lifelog: renderLifeLogBody, logentry: renderLogEntryBody, morningroutine: renderMorningRoutineBody, eveningroutine: renderEveningRoutineBody, pillar_body: renderPillarBody, pillar_mind: renderPillarBody, pillar_soul: renderPillarBody, pillar_spirit: renderPillarBody }[t];
       var parentTab = (state.returnTo && state.returnTo.screen === t) ? state.returnTo.to : SUBSCREEN_PARENT[t];
       var sec = state.res.sec[t];
       var strip = (SECTION_SCREENS.indexOf(t) >= 0 && sec) ? '<div class="lt-ptsstrip">Points on this screen: <b>'+fmt(sec.gain)+' / '+fmt(sec.max)+'</b></div>' : '';
@@ -2128,8 +2127,8 @@
      PHASE 2: capture boxes, inboxes, Home task buckets, Work Projects,
      Work daily plan (70 pts + two 15-pt reviews), Missed Tasks
      =================================================================== */
-  var ALERT_DEFAULTS = { vmorn:"09:00", verse:"19:00", wk_meallist:"19:00", wk_shopping:"16:00", wk_mealprep:"10:00", wk_export:"09:00", wk_church:"08:00", wkstart:"07:00", wkend:"16:30", wehome:"05:00", wake:"06:00", mv:"06:00", apollo:"06:00", w1:"06:00", w2:"08:00", w3:"10:00", w4:"14:00", s1:"09:00", s2:"16:00", medsWk:"12:00", medsWe:"06:00", moveWk:"18:00", moveSat:"09:00", nap:"13:00", mind:"19:00" };
-  var ALERT_FIELDS = [["wkstart","Work view starts (Work Plan and Home tasks at work show)"],["wkend","Work view ends (switches to Home tasks at home)"],["wehome","Weekend: home tasks start"],["wake","Wake up details by"],["mv","Squat and stretch start (1 min per hour)"],["apollo","Feed Apollo by"],["w1","Water: 1 bottle by"],["w2","Water: 2 bottles by"],["w3","Water: 3 bottles by"],["w4","Water: 4 bottles by"],["s1","Smoothie 1 by"],["s2","Smoothie 2 by"],["medsWk","Medications by (Mon–Fri)"],["medsWe","Medications by (Sat–Sun)"],["moveWk","Run or workout by (Sun–Fri)"],["moveSat","Run or workout by (Sat)"],["nap","Nap by"],["mind","Mind items by"],["vmorn","Morning verse review by"],["verse","Daytime verse reviews by"],["wk_meallist","Weekly: meal list (Thu) by"],["wk_shopping","Weekly: food shopping (Fri) by"],["wk_mealprep","Weekly: meal prep (Sat) by"],["wk_export","Weekly: data export (Sat) by"],["wk_church","Weekly: church and worship (Sun) by"]];
+  var ALERT_DEFAULTS = { vmorn:"09:00", verse:"19:00", wk_meallist:"19:00", wk_shopping:"16:00", wk_mealprep:"10:00", wk_export:"09:00", wk_church:"08:00", eyes:"12:00", wkstart:"07:00", wkend:"16:30", wehome:"05:00", wake:"06:00", mv:"06:00", apollo:"06:00", w1:"06:00", w2:"08:00", w3:"10:00", w4:"14:00", s1:"09:00", s2:"16:00", medsWk:"12:00", medsWe:"06:00", moveWk:"18:00", moveSat:"09:00", nap:"13:00", mind:"19:00" };
+  var ALERT_FIELDS = [["wkstart","Work view starts (Work Plan and Home tasks at work show)"],["wkend","Work view ends (switches to Home tasks at home)"],["wehome","Weekend: home tasks start"],["wake","Wake up details by"],["mv","Squat and stretch start (1 min per hour)"],["apollo","Feed Apollo by"],["w1","Water: 1 bottle by"],["w2","Water: 2 bottles by"],["w3","Water: 3 bottles by"],["w4","Water: 4 bottles by"],["s1","Smoothie 1 by"],["s2","Smoothie 2 by"],["medsWk","Medications by (Mon–Fri)"],["medsWe","Medications by (Sat–Sun)"],["moveWk","Run or workout by (Sun–Fri)"],["moveSat","Run or workout by (Sat)"],["nap","Nap by"],["eyes","Eye exercises by (work days)"],["mind","Mind items by"],["vmorn","Morning verse review by"],["verse","Daytime verse reviews by"],["wk_meallist","Weekly: meal list (Thu) by"],["wk_shopping","Weekly: food shopping (Fri) by"],["wk_mealprep","Weekly: meal prep (Sat) by"],["wk_export","Weekly: data export (Sat) by"],["wk_church","Weekly: church and worship (Sun) by"]];
   var BUCKETS = [["atwork","At work"],["athome","At home"],["weekend","Weekend"],["someday","Someday"]];
   var WORK_PTS = 90;
 
@@ -2589,6 +2588,7 @@
     if (now >= due(medsK) && !c.medications) out.push({ k: "meds", t: due(medsK), label: "Take medications", sub: "due " + A[medsK], btn: "Done", call: "LT.toggleWorkout('medications')" });
     var mvK = state.dateObj.getDay() === 6 ? "moveSat" : "moveWk", mvr = res.byId.move;
     if (mvr && now >= due(mvK) && mvr.gain < mvr.item.max - 0.01) out.push({ k: "move", t: due(mvK), label: "Run or workout", sub: "Body · due " + A[mvK], btn: "Log ›", call: "LT.goTo('workout')" });
+    if (isWorkDay(realToday()) && now >= due("eyes") && eyeBlocksDone(day) < 1) out.push({ k: "eyes", t: due("eyes"), label: "Eye exercises: Block " + (eyeCur()+1) + " of " + EYE_BLOCKS.length, sub: "Body · due " + A.eyes, btn: "Open ›", call: "LT.goTo('eyes')" });
     if (now >= due("nap") && !(+day.nap.minutes > 0)) out.push({ k: "nap", t: due("nap"), label: "Take a nap", sub: "due " + A.nap, btn: "Log ›", call: "LT.goTo('midday')" });
     if (now >= due("mind")) {
       [["asl","10 Minutes of ASL","LT.toggleWorkout('asl')","Done"],["journal","Journaling","LT.toggleWorkout('journal')","Done"],["email","Personal email: zero unread","LT.toggleWorkout('emailzero')","Done"],
@@ -2734,6 +2734,60 @@
         '<button class="lt-add-btn" style="width:100%;height:48px;font-size:15px;font-weight:800;margin-top:12px" onclick="LT.muAdd()">+ Add to this playlist</button></div></div>' +
       '<div class="lt-panel"><div class="lt-panel-head"><h2>Songs</h2></div><div class="lt-panel-body">' + (rows || '<div class="lt-empty">No songs yet. Add your first one above.</div>') + '</div></div></main>';
   }
+
+  /* ---------- Eye Exercises: 5-minute blocks, each with a checklist ---------- */
+  var EYE_BLOCKS = [
+    {t:"Exercises + Hydrotherapy", items:[["Clock rotations", "1 min", "Look at 1:00 for 2 seconds, back to center, then 2:00, and all the way around. Stretch each direction.", 0, 0], ["Eye rolls", "1 min", "Roll eyes in a circle. Change direction every rotation.", 0, 0], ["Pumping", "1 min", "Near object (finger or pencil) about 6 inches away, then a far object. Look at small details.", 0, 0], ["Squeeze blinking", "1 min", "Look at something slightly blurred. Squeeze eyes shut, hold to a count of 3. Open and look at a small detail.", 0, 0], ["Hydrotherapy", "1 min", "30 seconds hot, 30 seconds cold.", 0, 1]]},
+    {t:"Exercises + Zan Zhu (BL2)", items:[["Slow blinking", "1 min", "Exhale, close eyes 3 seconds, say “relax”. Look at the object again.", 0, 0], ["Fast blinking", "1 min", "Inhale looking at a slightly blurred object. Exhale, open and close eyes rapidly. Repeat.", 0, 0], ["Scanning chart", "1 min", "Chart just inside the blur zone. Jump dot to dot, from A to B.", 0, 0], ["Tromboning", "1 min", "Object at arm’s length. Inhale, touch tip of nose. Exhale, back out to arm’s length.", 0, 0], ["Zan Zhu (BL2)", "1 min", "Where: inner ends of the eyebrows, in the small hollow next to the bridge of the nose. How: press with your index fingers or thumbs, firm but gentle, and hold. Breathe slowly. Good for: eye strain, redness, frontal headaches, sinus pressure.", 0, 1]]},
+    {t:"Exercises + Jingming (BL1)", items:[["Nose fusion", "1 min", "Inhale, look at the tip of your nose, cross eyes. Exhale, look at a distant object.", 0, 0], ["Fusion chart", "1 min", "Laptop: Fusion Chart. Arm’s length, top row of faces. Cross eyes to see 4 faces, uncross to 3 with the middle one darker. Stabilize, bring chart toward nose until it breaks up. Next row.", 1, 0], ["Word chart", "1 min", "Laptop: Word Chart. Just inside blur zone. Find the smallest line you can read, then go to the line above. Run gaze along it, breathe, blink.", 1, 0], ["Clock rotations", "1 min", "Look at 1:00 for 2 seconds, back to center, then 2:00, and all the way around. Stretch each direction.", 0, 0], ["Jingming (BL1)", "1 min", "Where: just above and inside the inner corners of the eyes, along the nasal bone. How: pinch lightly with thumb and index finger, or press with a fingertip, and hold. Breathe slowly. Good for: tired, dry or blurred eyes from reading or screens.", 0, 1]]},
+    {t:"Exercises + Si Zhu Kong (TE23)", items:[["Eye rolls", "1 min", "Roll eyes in a circle. Change direction every rotation.", 0, 0], ["Pumping", "1 min", "Near object (finger or pencil) about 6 inches away, then a far object. Look at small details.", 0, 0], ["Blur reading", "1 min", "Magazine upside down in the blur zone. Slowly run gaze around words and letters. Relax, don’t force it.", 0, 0], ["Blur zoning", "1 min", "Follow the edges of an object just inside the blur zone. Go to the smallest detail, run eyes around its edge.", 0, 0], ["Si Zhu Kong (TE23)", "1 min", "Where: outer tips of the eyebrows, in the small dent toward the temples. How: press with your index or middle fingers and hold, or make tiny slow circles. Good for: tension headaches, tight brow muscles.", 0, 1]]},
+    {t:"Exercises + Cheng Qi (ST1)", items:[["Squeeze blinking", "1 min", "Look at something slightly blurred. Squeeze eyes shut, hold to a count of 3. Open and look at a small detail.", 0, 0], ["Fast blinking", "1 min", "Inhale looking at a slightly blurred object. Exhale, open and close eyes rapidly. Repeat.", 0, 0], ["Fusion pumping", "1 min", "Laptop: Fusion Chart. Fuse faces, look away to a small far detail, then back and fuse again. Move down a row when good.", 1, 0], ["Tromboning", "1 min", "Object at arm’s length. Inhale, touch tip of nose. Exhale, back out to arm’s length.", 0, 0], ["Cheng Qi (ST1)", "1 min", "Where: directly under the pupils, on the bony ridge at the bottom of the eye socket. How: eyes closed, rest fingertips on the bone (never on the eyeball), press gently upward and hold. Good for: eye twitching, swelling, eye fatigue.", 0, 1]]},
+    {t:"Exercises + Light therapy", items:[["Scanning chart", "1 min", "Chart just inside the blur zone. Jump dot to dot, from A to B.", 0, 0], ["Nose fusion", "1 min", "Inhale, look at the tip of your nose, cross eyes. Exhale, look at a distant object.", 0, 0], ["Fusion chart", "1 min", "Laptop: Fusion Chart. Arm’s length, top row of faces. Cross eyes to see 4 faces, uncross to 3 with the middle one darker. Stabilize, bring chart toward nose until it breaks up. Next row.", 1, 0], ["Slow blinking", "1 min", "Exhale, close eyes 3 seconds, say “relax”. Look at the object again.", 0, 0], ["Light therapy", "1 min", "Sit 6 inches from the 150 watt bulb, eyes closed. Move head side to side so each eye gets equal light.", 0, 1]]},
+    {t:"Exercises + Palming", items:[["Word chart", "1 min", "Laptop: Word Chart. Just inside blur zone. Find the smallest line you can read, then go to the line above. Run gaze along it, breathe, blink.", 1, 0], ["Blur zoning", "1 min", "Follow the edges of an object just inside the blur zone. Go to the smallest detail, run eyes around its edge.", 0, 0], ["Clock rotations", "1 min", "Look at 1:00 for 2 seconds, back to center, then 2:00, and all the way around. Stretch each direction.", 0, 0], ["Eye rolls", "1 min", "Roll eyes in a circle. Change direction every rotation.", 0, 0], ["Palming", "1 min", "", 0, 1]]},
+    {t:"Exercises + Yang Bai (GB14)", items:[["Pumping", "1 min", "Near object (finger or pencil) about 6 inches away, then a far object. Look at small details.", 0, 0], ["Fusion pumping", "1 min", "Laptop: Fusion Chart. Fuse faces, look away to a small far detail, then back and fuse again. Move down a row when good.", 1, 0], ["Blur reading", "1 min", "Magazine upside down in the blur zone. Slowly run gaze around words and letters. Relax, don’t force it.", 0, 0], ["Tromboning", "1 min", "Object at arm’s length. Inhale, touch tip of nose. Exhale, back out to arm’s length.", 0, 0], ["Yang Bai (GB14)", "1 min", "Where: on the forehead, about one thumb-width above the center of each eyebrow. How: press with your thumbs or fingertips, firm but gentle, and hold. Breathe slowly. Good for: forehead tightness, eye twitching, tension headaches.", 0, 1]]}
+  ];
+  function eyeKey(b,i){ return "eye_" + b + "_" + i; }
+  function eyeBlockDone(day, b){ var c = day.workoutChecks; return EYE_BLOCKS[b].items.every(function(_,i){ return !!c[eyeKey(b,i)]; }); }
+  function eyeBlocksDone(day){ var n = 0; EYE_BLOCKS.forEach(function(_,b){ if (eyeBlockDone(day,b)) n++; }); return n; }
+  function eyeState(){ var e = lsGet("lt:eye", null); return e && typeof e === "object" ? e : {cur:0, doneDate:null}; }
+  function eyeViewKey(){ return dateKey(state.dateObj); }
+  function eyeCurFor(v){
+    var e = eyeState(), c = +e.cur; if (!(c >= 0 && c < EYE_BLOCKS.length)) c = 0;
+    if (e.log && e.log[v] >= 0 && e.log[v] < EYE_BLOCKS.length) return +e.log[v];
+    if (e.doneDate && v > e.doneDate) c = (c + 1) % EYE_BLOCKS.length;
+    return c;
+  }
+  function eyeCur(){ return eyeCurFor(eyeViewKey()); }
+  function eyeSync(){
+    var v = eyeViewKey(), e = eyeState(), cur = eyeCurFor(v);
+    if (e.doneDate && v > e.doneDate) { e.cur = cur; e.doneDate = null; }
+    else e.cur = cur;
+    var done = eyeBlockDone(state.day, cur);
+    if (done) e.doneDate = v; else if (e.doneDate === v) e.doneDate = null;
+    e.log = e.log || {}; if (done) e.log[v] = cur; else delete e.log[v];
+    lsSet("lt:eye", e);
+  }
+  function renderEyesBody(){
+    var day = state.day, cur = eyeCur(), blk = EYE_BLOCKS[cur], c = day.workoutChecks;
+    var n = blk.items.filter(function(_,i){ return c[eyeKey(cur,i)]; }).length, all = n === blk.items.length;
+    var rows = blk.items.map(function(it,i){
+      var on = !!c[eyeKey(cur,i)];
+      var sub = '<span class="lt-rt-sub">' + esc(it[1]) + (it[4] ? ' · massage' : '') + (it[3] ? ' · 💻' : '') + (it[2] ? ' · ' + esc(it[2]) : '') + '</span>';
+      return rtRow(on, '<span class="lt-rt-lbl">' + esc(it[0]) + '</span>' + sub, "LT.toggleWorkout('" + eyeKey(cur,i) + "')");
+    }).join("");
+    var head = '<div class="lt-panel" style="margin-top:12px' + (all ? ';border-color:var(--green)' : '') + '"><div class="lt-panel-head"><h2>' + (all ? '✓ Done for today' : 'Today’s 5 minutes') + '</h2><span class="lt-hero-sub">Block ' + (cur+1) + ' of ' + EYE_BLOCKS.length + '</span></div><div class="lt-panel-body">' +
+      '<div style="font-size:18px;font-weight:800;margin-bottom:6px">' + esc(blk.t) + '</div>' + rows +
+      '<div class="lt-hero-sub" style="margin-top:8px">💻 = needs the chart on your laptop. ' + (all ? 'Tomorrow you move on to Block ' + ((cur+1) % EYE_BLOCKS.length + 1) + '.' : 'Finish all of them and tomorrow moves on to the next block.') + '</div>' +
+      '<div style="text-align:right;margin-top:6px"><a href="#" style="font-size:13px;color:var(--dim)" onclick="LT.eyeAll(' + cur + ');return false">' + (all ? 'Clear this block' : 'Check all') + '</a></div></div></div>';
+    var list = EYE_BLOCKS.map(function(b, k){
+      var isCur = k === cur, past = k < cur || (isCur && all);
+      return '<div class="lt-rt-row' + (past ? ' done' : '') + '"><div class="lt-check' + (past ? ' done' : '') + '">' + (past ? '✓' : '') + '</div><div class="lt-rt-body"><span class="lt-rt-lbl">Block ' + (k+1) + ': ' + esc(b.t) + (b.items.some(function(it){ return it[3]; }) ? ' 💻' : '') + (isCur ? ' (today)' : '') + '</span><span class="lt-rt-sub">' + esc(b.items.map(function(it){ return it[0]; }).join(", ")) + '</span></div>' +
+        (isCur ? '' : '<button class="lt-rt-mini" style="width:auto;padding:0 12px;flex:none" onclick="LT.eyePick(' + k + ')">Do this</button>') + '</div>';
+    }).join("");
+    return '<main>' + head + '<div class="lt-sec-lbl" style="margin:18px 4px 6px">THE 8-BLOCK CYCLE (ONE BLOCK PER WORK DAY)</div><div class="lt-hero-sub" style="margin:0 4px 8px">💻 = needs the laptop charts. No laptop today? Tap “Do this” on a block without 💻.</div>' + list +
+      '<div class="lt-hero-sub" style="margin:8px 4px 0">After Block 8 it starts over at Block 1. Reminder: 12:00 on work days.</div></main>';
+  }
+
   /* ---------- Daily Reading (book stays on the device in IndexedDB, never synced) ---------- */
   function bkDB(){ return new Promise(function(res, rej){ var q = indexedDB.open("ltbook", 1); q.onupgradeneeded = function(){ q.result.createObjectStore("kv"); }; q.onsuccess = function(){ res(q.result); }; q.onerror = function(){ rej(q.error); }; }); }
   function bkGet(){ return bkDB().then(function(db){ return new Promise(function(res){ var r = db.transaction("kv").objectStore("kv").get("book"); r.onsuccess = function(){ res(r.result || null); }; r.onerror = function(){ res(null); }; }); }).catch(function(){ return null; }); }
@@ -3441,7 +3495,7 @@
       }
       html += '<div class="lt-panel"><div class="lt-panel-head"><h2>Verse of the week</h2><span class="lt-tag">' + (d.vpractice ? "practiced today ✓" : "not yet today") + '</span></div><div class="lt-panel-body">' +
         '<div class="lt-vcite">' + esc(lv.cite) + '</div>' + (lv.title ? '<div class="lt-rt-sub" style="margin-bottom:8px">' + esc(lv.title) + '</div>' : '') +
-        (state.vhide ? '<div class="lt-vtext hidden">Text hidden. Say it out loud, then tap Show text to check.</div>' : '<div class="lt-vtext">' + esc(lv.text) + '</div>') +
+        (state.vhide ? '<div class="lt-vtext hidden">Text hidden. Say it out loud, then tap Show text to check.</div>' : '<div class="lt-vtext">' + vFmt(lv.text) + '</div>') +
         '<div class="lt-vdots">' + dots + '</div>' +
         '<div class="lt-ibox-btns" style="margin-top:12px">' +
           '<button class="lt-chip-rt vs' + (d.vpractice ? " on" : "") + '" onclick="LT.vPractice()">' + (d.vpractice ? "✓ Practiced today" : "Practiced today") + '</button>' +
@@ -3629,7 +3683,7 @@
       body += '<div class="lt-vtext hidden" style="text-align:center;margin:18px 0">Say the verse out loud, then reveal it.</div>' +
         '<button class="lt-add-btn" style="width:100%" onclick="LT.vReveal()">Reveal</button>';
     } else {
-      body += '<div class="lt-vtext" style="margin:14px 0">' + esc(v.text) + '</div>';
+      body += '<div class="lt-vtext" style="margin:14px 0">' + vFmt(v.text) + '</div>';
       if (vr.mode === "learn") {
         body += '<div class="lt-dlg-btns" style="gap:10px"><button class="lt-export-btn" style="flex:1" onclick="LT.vStop()">Not yet</button><button class="lt-add-btn" style="flex:1" onclick="LT.vLearned()">I know it</button></div>';
       } else if (vr.mode === "peek") {
@@ -3748,6 +3802,20 @@
       '<button class="lt-add-btn" style="width:100%;margin-top:12px" onclick="LT.logSave()">' + (isNew ? "Add" : "Save changes") + '</button>' +
       (isNew ? '' : '<button class="lt-export-btn" style="color:var(--deepred);margin-top:10px" onclick="LT.logDelete()">Delete this entry</button>') +
       '</div></div></main>';
+  }
+
+  /* verse text: each sentence on its own line; after a semicolon the next part is indented below */
+  function vFmt(t){
+    var out = [];
+    String(t == null ? "" : t).split(/\r?\n/).forEach(function(line){
+      var ind = /^\s+/.test(line); line = line.trim(); if (!line) return;
+      line = line.replace(/([.!?]["”’)]*)\s+(?=["“‘(]?[A-Z0-9])/g, "$1\n").replace(/;\s+/g, ";\n\t");
+      line.split("\n").forEach(function(p, i){
+        var tab = p.charAt(0) === "\t"; p = p.replace(/^\t/, "").trim(); if (!p) return;
+        out.push('<div style="' + ((tab || (ind && i === 0)) ? 'padding-left:26px;' : '') + 'margin:2px 0">' + esc(p) + '</div>');
+      });
+    });
+    return out.join("");
   }
 
   /* ---------- Settings: reminder times ---------- */
@@ -5099,7 +5167,9 @@
       saveDay(dateKey(state.dateObj), state.day);
       render();
     },
-    toggleWorkout: function(key){ state.day.workoutChecks[key] = !state.day.workoutChecks[key]; saveDay(dateKey(state.dateObj), state.day); render(); },
+    eyePick: function(k){ var e = eyeState(); e.cur = k; e.doneDate = null; lsSet("lt:eye", e); render(); },
+    eyeAll: function(b){ var c = state.day.workoutChecks, on = !eyeBlockDone(state.day, b); EYE_BLOCKS[b].items.forEach(function(_,i){ c[eyeKey(b,i)] = on; }); saveDay(dateKey(state.dateObj), state.day); eyeSync(); render(); },
+    toggleWorkout: function(key){ state.day.workoutChecks[key] = !state.day.workoutChecks[key]; saveDay(dateKey(state.dateObj), state.day); if (key.indexOf("eye_") === 0) eyeSync(); render(); },
     addSquatMin: function(){ state.day.squatMinutes += 1; saveDay(dateKey(state.dateObj), state.day); render(); },
     removeSquatMin: function(){ state.day.squatMinutes = Math.max(0, state.day.squatMinutes-1); saveDay(dateKey(state.dateObj), state.day); render(); },
     voidTotalInput: function(val){
